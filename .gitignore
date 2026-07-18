@@ -1,0 +1,11 @@
+# Private source material and local work files
+/谭理乐-厦门大学-税务专硕-会计本科.pdf
+/素材库/
+/tmp/
+/output/
+/.agents/
+/.codex/
+
+# Operating-system files
+Thumbs.db
+.DS_Store
