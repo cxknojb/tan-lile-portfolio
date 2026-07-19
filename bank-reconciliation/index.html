@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="使用完全虚构数据演示银行流水与银行存款总账明细的一对一匹配、异常分类和后续核查思路。">
+  <meta name="theme-color" content="#09090d">
+  <title>银行流水与总账明细对账演示工具｜谭理乐</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="../" aria-label="返回谭理乐个人主页">
+      <span class="brand-mark">TL</span>
+      <span><strong>银企对账演示</strong><small>Finance Process Lab</small></span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span><span class="sr-only">打开导航</span>
+    </button>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="页面导航">
+      <a href="#scenario">场景介绍</a>
+      <a href="#process">业务流程</a>
+      <a href="#case-study">案例拆解</a>
+      <a href="#knowledge">知识说明</a>
+      <a href="#tool">实操工具</a>
+      <a href="#results">核对结果</a>
+    </nav>
+
+    <a class="home-link" href="../">返回个人主页</a>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="scenario" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow eyebrow-light"><span></span> BANK RECONCILIATION · DEMO</p>
+          <h1 id="hero-title">银行流水与总账明细<br><em>对账演示工具</em></h1>
+          <p class="hero-lead">基于虚构数据模拟企业月度银行对账流程，识别未匹配银行流水与未匹配总账明细，并形成认领、核查与账务跟进建议。</p>
+
+          <ul class="hero-tags" aria-label="工具特点">
+            <li>虚构案例</li>
+            <li>一对一匹配</li>
+            <li>规则可解释</li>
+            <li>浏览器本地运行</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#process">查看业务流程</a>
+            <a class="button button-ghost" href="#tool">进入简化对账</a>
+          </div>
+
+          <p class="hero-disclaimer">本页面全部数据均为虚构示例，仅用于学习与求职作品展示。工具输出为简化规则结果，不构成正式财务核对或会计处理结论。</p>
+        </div>
+
+        <div class="flow-visual" data-reveal aria-label="银行流水与总账明细经过规则匹配后形成已匹配和待复核结果的示意图">
+          <div class="flow-visual-head">
+            <span>MONTHLY RECON / JUL 2026</span>
+            <span class="live-indicator"><i></i> 演示数据</span>
+          </div>
+
+          <div class="flow-board">
+            <div class="flow-source">
+              <div class="flow-source-title"><img src="./assets/icons/landmark.svg" alt="" width="18" height="18"><span>银行流水</span></div>
+              <div class="mini-row"><span>B001</span><strong>+5,000</strong></div>
+              <div class="mini-row"><span>B002</span><strong>−2,000</strong></div>
+              <div class="mini-row mini-row-muted"><span>B003</span><strong>+3,200</strong></div>
+            </div>
+
+            <div class="flow-engine">
+              <span class="engine-line"></span>
+              <div class="engine-core"><img src="./assets/icons/scan-search.svg" alt="" width="24" height="24"><strong>规则匹配</strong><small>方向 · 金额 · 日期 · 摘要</small></div>
+              <span class="engine-line"></span>
+            </div>
+
+            <div class="flow-source">
+              <div class="flow-source-title"><img src="./assets/icons/database.svg" alt="" width="18" height="18"><span>总账明细</span></div>
+              <div class="mini-row"><span>G001</span><strong>借 5,000</strong></div>
+              <div class="mini-row"><span>G002</span><strong>贷 2,000</strong></div>
+              <div class="mini-row mini-row-muted"><span>G003</span><strong>借 6,000</strong></div>
+            </div>
+          </div>
+
+          <div class="flow-outcomes">
+            <div><img src="./assets/icons/badge-check.svg" alt="" width="18" height="18"><span>已匹配</span><strong>2</strong></div>
+            <div><img src="./assets/icons/circle-alert.svg" alt="" width="18" height="18"><span>待人工复核</span><strong>6</strong></div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#process" aria-label="继续查看业务流程"><span></span></a>
+    </section>
+
+    <section class="section process-section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-heading heading-row" data-reveal>
+          <div><p class="eyebrow"><span></span> BUSINESS PROCESS</p><h2 id="process-title">从两类数据，到两类后续动作</h2></div>
+          <p>先统一数据口径，再运行规则；异常项按银行端与账面端分别跟进。</p>
+        </div>
+
+        <ol class="process-grid">
+          <li data-reveal><span class="step-number">01</span><img src="./assets/icons/landmark.svg" alt="" width="24" height="24"><h3>数据导出</h3><p>从银行端导出流水，从财务系统导出银行存款明细。</p></li>
+          <li data-reveal><span class="step-number">02</span><img src="./assets/icons/file-spreadsheet.svg" alt="" width="24" height="24"><h3>模板整理</h3><p>统一日期、方向、金额、摘要和参考号等字段。</p></li>
+          <li data-reveal><span class="step-number">03</span><img src="./assets/icons/scan-search.svg" alt="" width="24" height="24"><h3>规则匹配</h3><p>按方向和金额筛选，再用日期、摘要辅助排序。</p></li>
+          <li data-reveal><span class="step-number">04</span><img src="./assets/icons/arrow-left-right.svg" alt="" width="24" height="24"><h3>结果生成</h3><p>输出已匹配记录和银行端、账面端异常清单。</p></li>
+          <li data-reveal><span class="step-number">05</span><img src="./assets/icons/list-checks.svg" alt="" width="24" height="24"><h3>业务认领</h3><p>收入类流水确认客户、项目、合同和款项性质。</p></li>
+          <li data-reveal><span class="step-number">06</span><img src="./assets/icons/badge-check.svg" alt="" width="24" height="24"><h3>账务跟进</h3><p>结合回单、付款状态和凭证资料判断后续处理。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section case-section" id="case-study" aria-labelledby="case-title">
+      <div class="container">
+        <div class="section-heading heading-row" data-reveal>
+          <div><p class="eyebrow"><span></span> CASE STUDY</p><h2 id="case-title">某物业服务公司 7 月综合案例</h2></div>
+          <p>两张表各 5 条记录，覆盖四种最需要区分的结果。</p>
+        </div>
+
+        <div class="case-overview" data-reveal>
+          <div><span>银行流水</span><strong>5</strong><small>收入 3 笔 · 支出 2 笔</small></div>
+          <div class="case-bridge"><img src="./assets/icons/arrow-left-right.svg" alt="" width="28" height="28"><span>一对一规则</span></div>
+          <div><span>总账明细</span><strong>5</strong><small>借方 3 笔 · 贷方 2 笔</small></div>
+        </div>
+
+        <div class="case-grid">
+          <details class="case-card case-card-matched" data-reveal>
+            <summary><span class="case-index">01</span><div><small>MATCHED</small><h3>正常匹配</h3><p>B001↔G001，B002↔G002</p></div><span class="expand-icon">+</span></summary>
+            <div class="case-detail"><p>银行端收付款与账面记录在方向、金额、日期和摘要上相互对应。</p><strong>下一步</strong><p>保留匹配依据，仍需结合凭证附件和业务实质完成常规复核。</p></div>
+          </details>
+
+          <details class="case-card case-card-bank" data-reveal>
+            <summary><span class="case-index">02</span><div><small>BANK RECEIPT</small><h3>银行已收，企业账未匹配</h3><p>B003 车位管理费 · B005 银行利息</p></div><span class="expand-icon">+</span></summary>
+            <div class="case-detail"><p>银行端已经收到款项，但总账暂未找到对应借方记录。</p><strong>下一步</strong><p>客户款进入认领清单；银行利息等事项由财务核实依据并补充入账。</p></div>
+          </details>
+
+          <details class="case-card case-card-bank" data-reveal>
+            <summary><span class="case-index">03</span><div><small>BANK PAYMENT</small><h3>银行已付，企业账未匹配</h3><p>B004 银行手续费扣款</p></div><span class="expand-icon">+</span></summary>
+            <div class="case-detail"><p>银行端发生扣款，但总账暂未找到对应贷方记录。</p><strong>下一步</strong><p>核实扣款性质和银行回单，确认费用或往来科目后补充账务处理。</p></div>
+          </details>
+
+          <details class="case-card case-card-ledger" data-reveal>
+            <summary><span class="case-index">04</span><div><small>LEDGER EXCEPTION</small><h3>企业已记账，银行未匹配</h3><p>G003 · G004 · G005</p></div><span class="expand-icon">+</span></summary>
+            <div class="case-detail"><p>账面已经记录银行存款增减，但银行流水暂未找到对应记录。</p><strong>下一步</strong><p>核查是否跨期、付款失败、记错账户、金额日期不一致或凭证录入错误。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section knowledge-section" id="knowledge" aria-labelledby="knowledge-title">
+      <div class="container">
+        <div class="section-heading heading-row" data-reveal>
+          <div><p class="eyebrow"><span></span> KNOWLEDGE NOTES</p><h2 id="knowledge-title">读懂结果之前，先统一口径</h2></div>
+          <p>匹配是工具动作，核查和会计判断仍然属于财务工作。</p>
+        </div>
+
+        <div class="knowledge-grid">
+          <article data-reveal><span>01</span><h3>方向对应</h3><p>银行流水收入对应银行存款借方；银行流水支出对应银行存款贷方。</p><div class="formula"><strong>收入</strong><i>≈</i><strong>借方</strong><b></b><strong>支出</strong><i>≈</i><strong>贷方</strong></div></article>
+          <article data-reveal><span>02</span><h3>未匹配流水不都等于未认领</h3><p>收入类更接近业务认领；支出类往往需要核查手续费、自动扣款或付款资料。</p></article>
+          <article data-reveal><span>03</span><h3>未匹配总账不是未入账</h3><p>账面已经记录，重点应转向到账状态、付款状态、银行账户和跨期情况。</p></article>
+          <article data-reveal><span>04</span><h3>规则结果不等于最终结论</h3><p>真实判断还要结合回单、合同、发票、收付款通知、审批和业务反馈。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tool-section" id="tool" aria-labelledby="tool-title">
+      <div class="container tool-container">
+        <div class="section-heading heading-row heading-light" data-reveal>
+          <div><p class="eyebrow eyebrow-light"><span></span> INTERACTIVE LAB</p><h2 id="tool-title">简化对账演示</h2></div>
+          <p>编辑两张表后运行规则。所有操作仅发生在当前浏览器页面。</p>
+        </div>
+
+        <div class="tool-toolbar" data-reveal>
+          <label for="case-select"><span>内置案例</span><select id="case-select"><option value="propertyJuly">某物业服务公司 · 2026年7月</option></select></label>
+          <p id="case-description">包含正常匹配、银行端未匹配收入、银行端未匹配支出和总账端未匹配记录。</p>
+          <button class="button button-tool-secondary" type="button" id="reset-case"><img src="./assets/icons/refresh-cw.svg" alt="" width="17" height="17">重置案例</button>
+        </div>
+
+        <div class="editor-card" data-reveal>
+          <div class="editor-heading">
+            <div><span class="editor-icon"><img src="./assets/icons/landmark.svg" alt="" width="22" height="22"></span><div><small>TABLE A</small><h3>银行流水</h3><p>收入表示账户资金增加，支出表示账户资金减少。</p></div></div>
+            <div class="editor-actions"><button type="button" class="text-button" data-action="delete-bank">删除选中</button><button type="button" class="small-button" data-action="add-bank">新增流水</button></div>
+          </div>
+          <div class="table-scroll">
+            <table class="editor-table" aria-label="可编辑的银行流水表">
+              <thead><tr><th scope="col" class="select-column"><span class="sr-only">选择</span></th><th scope="col">流水ID</th><th scope="col">日期</th><th scope="col">方向</th><th scope="col" class="amount-column">金额</th><th scope="col">对方户名</th><th scope="col">摘要</th><th scope="col">流水号</th></tr></thead>
+              <tbody id="bank-editor-body"></tbody>
+            </table>
+          </div>
+          <div class="editor-footer"><span id="bank-count">5 / 5 条</span><span>金额必须大于 0 · 日期与摘要不能为空</span></div>
+        </div>
+
+        <div class="direction-note" data-reveal><span><strong>方向换算</strong>银行收入 → 总账借方</span><img src="./assets/icons/arrow-left-right.svg" alt="" width="20" height="20"><span>银行支出 → 总账贷方</span></div>
+
+        <div class="editor-card" data-reveal>
+          <div class="editor-heading">
+            <div><span class="editor-icon"><img src="./assets/icons/database.svg" alt="" width="22" height="22"></span><div><small>TABLE B</small><h3>银行存款总账明细</h3><p>借方表示银行存款增加，贷方表示银行存款减少。</p></div></div>
+            <div class="editor-actions"><button type="button" class="text-button" data-action="delete-ledger">删除选中</button><button type="button" class="small-button" data-action="add-ledger">新增明细</button></div>
+          </div>
+          <div class="table-scroll">
+            <table class="editor-table" aria-label="可编辑的总账明细表">
+              <thead><tr><th scope="col" class="select-column"><span class="sr-only">选择</span></th><th scope="col">明细ID</th><th scope="col">日期</th><th scope="col">凭证号</th><th scope="col">方向</th><th scope="col" class="amount-column">金额</th><th scope="col">摘要</th><th scope="col">辅助信息</th></tr></thead>
+              <tbody id="ledger-editor-body"></tbody>
+            </table>
+          </div>
+          <div class="editor-footer"><span id="ledger-count">5 / 5 条</span><span>每条记录在本次核对中最多匹配一次</span></div>
+        </div>
+
+        <div class="rule-strip" data-reveal aria-label="首版匹配规则">
+          <div><span>01</span><strong>方向一致</strong></div><i></i>
+          <div><span>02</span><strong>金额一致</strong></div><i></i>
+          <div><span>03</span><strong>日期更近</strong></div><i></i>
+          <div><span>04</span><strong>摘要辅助</strong></div>
+        </div>
+
+        <div class="run-panel" data-reveal>
+          <div><small>READY TO RECONCILE</small><h3>运行一对一匹配规则</h3><p>工具会先检查必填项，再生成匹配记录和两类待复核清单。</p></div>
+          <button class="button run-button" type="button" id="run-reconciliation"><img src="./assets/icons/play.svg" alt="" width="18" height="18">开始核对</button>
+        </div>
+        <p class="tool-message" id="tool-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-heading heading-row" data-reveal>
+          <div><p class="eyebrow"><span></span> RECONCILIATION RESULT</p><h2 id="results-title">核对结果</h2></div>
+          <p id="result-status">运行工具后，这里会依次显示总览、明细与后续动作。</p>
+        </div>
+
+        <div class="empty-results" id="empty-results" data-reveal>
+          <img src="./assets/icons/scan-search.svg" alt="" width="34" height="34">
+          <h3>尚未运行核对</h3>
+          <p>保留或编辑内置案例，然后点击“开始核对”。</p>
+          <a href="#tool">返回实操工具</a>
+        </div>
+
+        <div class="result-content" id="result-content" hidden>
+          <div class="metric-grid" aria-label="对账总览">
+            <article><span>银行流水</span><strong id="metric-bank">0</strong><small>笔</small></article>
+            <article><span>总账明细</span><strong id="metric-ledger">0</strong><small>笔</small></article>
+            <article class="metric-matched"><span>已匹配</span><strong id="metric-matched">0</strong><small>组</small></article>
+            <article class="metric-bank-unmatched"><span>未匹配银行流水</span><strong id="metric-bank-unmatched">0</strong><small>笔</small></article>
+            <article class="metric-ledger-unmatched"><span>未匹配总账明细</span><strong id="metric-ledger-unmatched">0</strong><small>笔</small></article>
+            <article class="metric-rate"><span>银行流水匹配率</span><strong id="metric-rate">0%</strong><small>已匹配流水 ÷ 流水总数</small></article>
+          </div>
+
+          <article class="result-narrative">
+            <div><img src="./assets/icons/list-checks.svg" alt="" width="24" height="24"><span>本次核对解读</span></div>
+            <p id="result-narrative-text"></p>
+          </article>
+
+          <article class="result-table-card result-table-matched">
+            <div class="result-table-heading"><div><span class="status-dot"></span><h3>已匹配记录</h3></div><p>展示规则依据，不代表附件和业务实质已经复核。</p></div>
+            <div class="table-scroll"><table class="result-table"><thead><tr><th scope="col">银行流水</th><th scope="col">总账明细</th><th scope="col">方向</th><th scope="col" class="amount-column">金额</th><th scope="col">银行摘要</th><th scope="col">总账摘要</th><th scope="col">匹配理由</th></tr></thead><tbody id="matched-body"></tbody></table></div>
+          </article>
+
+          <article class="result-table-card result-table-bank">
+            <div class="result-table-heading"><div><span class="status-dot"></span><h3>未匹配银行流水</h3></div><p>收入类偏向业务认领，支出类偏向扣款依据核查。</p></div>
+            <div class="table-scroll"><table class="result-table"><thead><tr><th scope="col">流水ID</th><th scope="col">日期</th><th scope="col">方向</th><th scope="col" class="amount-column">金额</th><th scope="col">对方户名</th><th scope="col">系统判断</th><th scope="col">建议处理</th></tr></thead><tbody id="unmatched-bank-body"></tbody></table></div>
+          </article>
+
+          <article class="result-table-card result-table-ledger">
+            <div class="result-table-heading"><div><span class="status-dot"></span><h3>未匹配总账明细</h3></div><p>账面已经记录，重点核查到账、付款状态、账户和跨期情况。</p></div>
+            <div class="table-scroll"><table class="result-table"><thead><tr><th scope="col">明细ID</th><th scope="col">日期</th><th scope="col">凭证号</th><th scope="col">方向</th><th scope="col" class="amount-column">金额</th><th scope="col">系统判断</th><th scope="col">建议处理</th></tr></thead><tbody id="unmatched-ledger-body"></tbody></table></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section boundary-section" aria-labelledby="boundary-title">
+      <div class="container boundary-layout">
+        <div data-reveal><p class="eyebrow eyebrow-light"><span></span> SCOPE & ROADMAP</p><h2 id="boundary-title">知道工具能做什么，也知道它暂时不能做什么</h2><p>首版把重点放在流程理解和规则解释上，不以功能数量冒充专业深度。</p></div>
+        <div class="boundary-columns" data-reveal>
+          <article><span>当前版本</span><ul><li>完全虚构的 5×5 案例</li><li>浏览器本地编辑与计算</li><li>一对一方向、金额匹配</li><li>两类异常及后续建议</li></ul></article>
+          <article><span>规划中</span><ul><li>日期容差和关键词配置</li><li>一对多与多对一匹配</li><li>本地 Excel 导入导出</li><li>独立余额调节表模块</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-summary-section" aria-labelledby="case-summary-title">
+      <div class="container case-summary-card" data-reveal>
+        <div class="case-summary-copy">
+          <p class="eyebrow"><span></span> CASE CONCLUSION</p>
+          <h2 id="case-summary-title">案例总结</h2>
+          <p>本案例仅用于学习和求职作品展示，通过完全虚构的银行流水与总账明细，帮助理解方向口径转换、一对一匹配、未匹配项分类以及后续人工复核思路。</p>
+          <p>它展示的是基础交易核对流程，不是正式银行余额调节表，也不能替代对凭证、回单、合同和业务实质的专业判断。</p>
+          <div class="case-summary-actions">
+            <a class="button summary-primary" href="../">查看个人简历主页</a>
+            <a class="button summary-secondary" href="https://github.com/cxknojb/tan-lile-portfolio" target="_blank" rel="noreferrer">GitHub 简历仓库</a>
+          </div>
+        </div>
+        <div class="case-learning-grid" aria-label="案例学习重点">
+          <article><span>01</span><strong>统一数据口径</strong><p>理解银行收入、支出与银行存款借方、贷方的对应关系。</p></article>
+          <article><span>02</span><strong>区分异常来源</strong><p>分别识别银行端未匹配和账面端未匹配，避免混用处理逻辑。</p></article>
+          <article><span>03</span><strong>保留人工判断</strong><p>规则负责筛选线索，最终结论仍需结合业务资料复核。</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>谭理乐 · Finance · Accounting · Taxation</p><div><a href="#top">返回顶部</a><a href="../">个人主页</a><a href="https://github.com/cxknojb" target="_blank" rel="noreferrer">GitHub</a></div></div>
+  </footer>
+
+  <noscript><p class="noscript-message">本演示工具需要 JavaScript 才能编辑案例并生成核对结果。</p></noscript>
+  <script src="./data/cases.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
