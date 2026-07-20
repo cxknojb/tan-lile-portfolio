@@ -646,9 +646,11 @@ h1, h2, h3 { line-height: 1.14; letter-spacing: -0.035em; }
   .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-  .primary-nav { position: fixed; inset: var(--header-height) 0 auto; display: grid; max-height: 0; overflow: hidden; background: rgba(9, 9, 13, 0.97); border-bottom: 1px solid rgba(255, 255, 255, 0.1); transition: max-height 240ms ease; }
-  .primary-nav.is-open { max-height: 430px; padding-block: 12px; }
-  .primary-nav a, .primary-nav a:nth-child(3), .primary-nav a:nth-child(4) { display: block; padding: 12px 24px; }
+  .primary-nav { position: fixed; inset: var(--header-height) 0 auto; width: 100vw; height: calc(100svh - var(--header-height)); display: grid; grid-auto-rows: min-content; align-content: start; justify-content: stretch; gap: 8px; max-height: none; padding: 22px 16px 36px; overflow-y: auto; transform: translateY(-12px); color: #fff; background: radial-gradient(circle at 92% 5%,rgba(118,88,255,.16),transparent 34%),rgba(8,8,12,.995); border-top: 1px solid rgba(255,255,255,.08); border-bottom: 0; opacity: 0; visibility: hidden; pointer-events: none; backdrop-filter: blur(24px); transition: transform 220ms ease, opacity 220ms ease, visibility 220ms ease; }
+  .primary-nav::before { display: block; margin: 3px 4px 9px; color: rgba(255,255,255,.38); font-size: 9px; font-weight: 750; letter-spacing: .16em; content: "LEARNING MENU / 学习导航"; }
+  .primary-nav.is-open { max-height: none; padding: 22px 16px 36px; transform: none; opacity: 1; visibility: visible; pointer-events: auto; }
+  .primary-nav a, .primary-nav a:nth-child(3), .primary-nav a:nth-child(4) { display: block; padding: 14px 16px; color: rgba(255,255,255,.78); background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); border-radius: 12px; font-size: 14px; }
+  .primary-nav a:hover, .primary-nav a.is-active { color: #fff; background: rgba(118,88,255,.13); border-color: rgba(169,149,255,.28); }
   .primary-nav a::after { display: none; }
   .hero-layout { padding-top: 120px; }
   .hero h1 { font-size: clamp(42px, 12vw, 66px); }

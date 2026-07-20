@@ -443,19 +443,29 @@
 
   const navToggle = document.querySelector(".nav-toggle");
   const primaryNav = document.querySelector(".primary-nav");
+  function closeNavigation() {
+    navToggle?.setAttribute("aria-expanded", "false");
+    const label = navToggle?.querySelector(".sr-only");
+    if (label) label.textContent = "打开导航";
+    primaryNav?.classList.remove("is-open");
+    document.body.classList.remove("nav-open");
+  }
   navToggle?.addEventListener("click", () => {
-    const open = navToggle.getAttribute("aria-expanded") === "true";
-    navToggle.setAttribute("aria-expanded", String(!open));
-    primaryNav.classList.toggle("is-open", !open);
-    document.body.classList.toggle("nav-open", !open);
+    const willOpen = navToggle.getAttribute("aria-expanded") !== "true";
+    navToggle.setAttribute("aria-expanded", String(willOpen));
+    const label = navToggle.querySelector(".sr-only");
+    if (label) label.textContent = willOpen ? "关闭导航" : "打开导航";
+    primaryNav.classList.toggle("is-open", willOpen);
+    document.body.classList.toggle("nav-open", willOpen);
   });
 
   primaryNav?.addEventListener("click", (event) => {
     if (!event.target.matches("a")) return;
-    navToggle?.setAttribute("aria-expanded", "false");
-    primaryNav.classList.remove("is-open");
-    document.body.classList.remove("nav-open");
+    closeNavigation();
   });
+
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeNavigation(); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 820) closeNavigation(); });
 
   const header = document.querySelector(".site-header");
   window.addEventListener("scroll", () => header?.classList.toggle("scrolled", window.scrollY > 12), { passive: true });

@@ -16,6 +16,8 @@ function updateHeader() {
 
 function closeNavigation() {
   navToggle?.setAttribute("aria-expanded", "false");
+  const label = navToggle?.querySelector(".sr-only");
+  if (label) label.textContent = "打开导航菜单";
   primaryNav?.classList.remove("is-open");
   document.body.classList.remove("nav-open");
 }
@@ -24,6 +26,8 @@ function toggleNavigation() {
   if (!navToggle || !primaryNav) return;
   const willOpen = navToggle.getAttribute("aria-expanded") !== "true";
   navToggle.setAttribute("aria-expanded", String(willOpen));
+  const label = navToggle.querySelector(".sr-only");
+  if (label) label.textContent = willOpen ? "关闭导航菜单" : "打开导航菜单";
   primaryNav.classList.toggle("is-open", willOpen);
   document.body.classList.toggle("nav-open", willOpen);
 }

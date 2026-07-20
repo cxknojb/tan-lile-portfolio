@@ -6,7 +6,8 @@
 
 - 纯 HTML、CSS、JavaScript，不依赖框架、数据库或后端。
 - 包含首页、关于我、教育背景、实践经历、能力结构、项目经历、知识展示、生活切面和联系方式。
-- 新增“银行流水与总账明细对账演示工具”子页面，支持虚构案例编辑、一对一匹配、异常分类与结果解释。
+- 新增“银企对账学习站”子页面，支持虚构案例编辑、一对一匹配、异常分类与结果解释。
+- 新增“税法知识学习站”子页面，以税种地图、重点知识、申报时间和计算练习组织学习内容。
 - 杜邦分析体系支持鼠标悬停、点击和键盘聚焦交互。
 - 支持桌面端与移动端导航、滚动高亮、卡片淡入和减少动态效果偏好。
 - 规划中项目均已明确标注，没有写成已完成成果。
@@ -26,7 +27,9 @@ assets/
 
 在线版本：[https://cxknojb.github.io/tan-lile-portfolio/](https://cxknojb.github.io/tan-lile-portfolio/)
 
-银企对账演示：[https://cxknojb.github.io/tan-lile-portfolio/bank-reconciliation/](https://cxknojb.github.io/tan-lile-portfolio/bank-reconciliation/)
+银企对账学习站：[https://cxknojb.github.io/tan-lile-portfolio/bank-reconciliation/](https://cxknojb.github.io/tan-lile-portfolio/bank-reconciliation/)
+
+税法知识学习站：[https://cxknojb.github.io/tan-lile-portfolio/tax-law-navigator/](https://cxknojb.github.io/tan-lile-portfolio/tax-law-navigator/)
 
 本地可直接用浏览器打开 `index.html` 查看。后续如需提供简历下载，应在 `assets/files/` 中放入脱敏后的公开版简历。
 

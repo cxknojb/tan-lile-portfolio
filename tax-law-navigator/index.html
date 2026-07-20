@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="面向税法初学者的知识学习站，包含重点税种、小税种、申报时间、基础计算器和业务案例。">
+  <meta name="theme-color" content="#0a090e">
+  <title>税法知识学习站｜从概念到业务判断｜谭理乐</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="../" aria-label="返回谭理乐个人主页">
+      <span class="brand-mark">TL</span>
+      <span><strong>税法学习站</strong><small>Tax Learning Lab</small></span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span><span class="sr-only">打开导航</span>
+    </button>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="页面导航">
+      <a href="#system">税种地图</a>
+      <a href="#focus">重点税种</a>
+      <a href="#calendar">申报时间</a>
+      <a href="#small-taxes">小税种</a>
+      <a href="#calculators">计算工具</a>
+      <a href="#cases">业务案例</a>
+    </nav>
+
+    <a class="home-link" href="../">返回个人主页</a>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-flow hero-flow-one" aria-hidden="true"></div>
+      <div class="hero-flow hero-flow-two" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow eyebrow-light"><span></span> TAX LEARNING · KNOWLEDGE NAVIGATOR</p>
+          <h1 id="hero-title">税法知识学习，<br><em>从概念到业务判断</em></h1>
+          <p class="hero-lead">面向希望系统了解税法概念与基础业务逻辑的学习者：从税种地图进入增值税、企业所得税、个人所得税和消费税，再延伸到申报节点、基础计算与业务案例。</p>
+          <ul class="hero-tags" aria-label="页面特点">
+            <li>14 个学习入口</li>
+            <li>4 个重点税种</li>
+            <li>申报时间导航</li>
+            <li>3 个基础计算器</li>
+            <li>公开资料整理</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#system">开始税法学习</a>
+            <a class="button button-ghost" href="#calculators">进入计算练习</a>
+          </div>
+          <p class="hero-disclaimer">内容按 2026 年 7 月公开政策口径整理，是面向知识理解的学习型网站；不构成正式纳税申报、税务筹划或法律意见。</p>
+        </div>
+
+        <div class="hero-console" data-reveal aria-label="税法知识结构示意图">
+          <div class="console-head"><span>TAX MAP / CN</span><span class="status"><i></i> 2026.07 核验</span></div>
+          <div class="tax-orbit">
+            <div class="orbit-ring orbit-ring-one"></div>
+            <div class="orbit-ring orbit-ring-two"></div>
+            <div class="orbit-core"><small>BUSINESS</small><strong>业务事实</strong><span>合同 · 发票 · 账簿 · 申报</span></div>
+            <div class="orbit-node node-vat"><small>01</small><strong>增值税</strong><span>交易与抵扣</span></div>
+            <div class="orbit-node node-cit"><small>02</small><strong>企业所得税</strong><span>利润与调整</span></div>
+            <div class="orbit-node node-iit"><small>03</small><strong>个人所得税</strong><span>所得与扣除</span></div>
+            <div class="orbit-node node-ct"><small>04</small><strong>消费税</strong><span>税目与环节</span></div>
+          </div>
+          <div class="console-foot"><span>先判断业务事实</span><i></i><span>再匹配税法规则</span><i></i><span>最后完成申报</span></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#system" aria-label="继续查看税种地图"><span></span></a>
+    </section>
+
+    <section class="section system-section" id="system" aria-labelledby="system-title">
+      <div class="container">
+        <div class="section-heading heading-row" data-reveal>
+          <div><p class="eyebrow"><span></span> TAX SYSTEM</p><h2 id="system-title">14 个学习入口，一张业务税种地图</h2></div>
+          <p>分类用于学习检索，不等同于唯一法定分类。重点税种深入展开，小税种保持轻量。</p>
+        </div>
+
+        <div class="system-logic" data-reveal aria-label="学习税种的统一顺序">
+          <span>业务事实</span><i>→</i><span>纳税人</span><i>→</i><span>征税对象</span><i>→</i><span>计税依据</span><i>→</i><span>税率</span><i>→</i><span>申报缴纳</span>
+        </div>
+
+        <div class="tax-map" id="tax-map" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section focus-section" id="focus" aria-labelledby="focus-title">
+      <div class="container">
+        <div class="section-heading heading-row" data-reveal>
+          <div><p class="eyebrow"><span></span> FOCUS TAXES</p><h2 id="focus-title">四个重点税种的判断框架</h2></div>
+          <p>不把规则堆成教材，而是先回答“什么业务、怎么算、什么时候报、如何报”。</p>
+        </div>
+
+        <div class="focus-tabs" role="tablist" aria-label="重点税种切换" data-reveal>
+          <button type="button" role="tab" aria-selected="true" aria-controls="panel-vat" id="tab-vat" data-tax-tab="vat"><span>01</span>增值税</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="panel-cit" id="tab-cit" data-tax-tab="cit" tabindex="-1"><span>02</span>企业所得税</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="panel-iit" id="tab-iit" data-tax-tab="iit" tabindex="-1"><span>03</span>个人所得税</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="panel-ct" id="tab-ct" data-tax-tab="ct" tabindex="-1"><span>04</span>消费税</button>
+        </div>
+
+        <div class="focus-panels" data-reveal>
+          <article class="focus-panel is-active" id="panel-vat" role="tabpanel" aria-labelledby="tab-vat" data-tax-panel="vat">
+            <div class="focus-intro"><div><span>VALUE-ADDED TAX</span><h3>增值税</h3><p>围绕境内应税交易与进口货物征税。一般计税的核心是销项税额与可抵扣进项税额的匹配。</p></div><strong>交易税</strong></div>
+            <div class="fact-grid">
+              <div><small>主要税率</small><strong>13% / 9% / 6% / 0%</strong><p>简易计税基础征收率为 3%，具体优惠征收率属于政策敏感字段。</p></div>
+              <div><small>一般计税</small><strong>销项税额 − 进项税额</strong><p>取得扣税凭证不等于必然可抵扣，还要核对用途与限制情形。</p></div>
+              <div><small>申报时间</small><strong>期满后 15 日内</strong><p>以月或季度为纳税期的，在期满之日起 15 日内申报；法定节假日可顺延。</p></div>
+              <div><small>常用入口</small><strong>电子税务局</strong><p>税费申报及缴纳 → 增值税及附加税费申报 → 确认数据 → 申报缴款。</p></div>
+            </div>
+            <details class="knowledge-note"><summary>展开：申报前核对清单 <span>+</span></summary><div><ol><li>确认销售额含税/不含税口径及适用税率。</li><li>核对开票收入、未开票收入、视同销售和价外费用。</li><li>核对进项发票用途、认证确认和不得抵扣事项。</li><li>计算应纳税额并与账面税金、申报表勾稽。</li><li>提交申报并在期限内完成税款缴纳。</li></ol></div></details>
+          </article>
+
+          <article class="focus-panel" id="panel-cit" role="tabpanel" aria-labelledby="tab-cit" data-tax-panel="cit" hidden>
+            <div class="focus-intro"><div><span>CORPORATE INCOME TAX</span><h3>企业所得税</h3><p>从会计利润出发，经税法允许扣除、限额扣除和不得扣除项目调整，形成应纳税所得额。</p></div><strong>所得税</strong></div>
+            <div class="fact-grid">
+              <div><small>基本税率</small><strong>25%</strong><p>特定优惠税率与小型微利企业政策需要结合资格和有效期判断。</p></div>
+              <div><small>基础公式</small><strong>利润 + 调增 − 调减 − 亏损</strong><p>业务招待费、职工福利费、广告费和研发费用是常见调整项目。</p></div>
+              <div><small>预缴时间</small><strong>月/季后 15 日内</strong><p>企业所得税分月或分季预缴，实践中居民企业常见按季预缴。</p></div>
+              <div><small>年度汇算</small><strong>年度终了后 5 个月内</strong><p>填报年度纳税申报表，结清应补或应退税款，并留存调整依据。</p></div>
+            </div>
+            <details class="knowledge-note"><summary>展开：纳税调整的证据链 <span>+</span></summary><div><p>从“会计确认—税法口径—限额或资格—凭证资料—申报表行次”逐层核对。正式汇算不能只把会计利润直接乘以 25%。</p></div></details>
+          </article>
+
+          <article class="focus-panel" id="panel-iit" role="tabpanel" aria-labelledby="tab-iit" data-tax-panel="iit" hidden>
+            <div class="focus-intro"><div><span>INDIVIDUAL INCOME TAX</span><h3>个人所得税</h3><p>先识别居民身份和所得类型。工资薪金通常按月累计预扣，综合所得符合条件时按年汇算。</p></div><strong>所得税</strong></div>
+            <div class="fact-grid">
+              <div><small>综合所得税率</small><strong>3%—45%</strong><p>年度七级超额累进税率；分类所得和经营所得适用不同规则。</p></div>
+              <div><small>基础减除费用</small><strong>60,000 元/年</strong><p>另可按规定扣除专项扣除、专项附加扣除及其他扣除。</p></div>
+              <div><small>扣缴申报</small><strong>次月 15 日内</strong><p>扣缴义务人将预扣、代扣税款缴入国库并报送扣缴申报表。</p></div>
+              <div><small>综合所得汇算</small><strong>次年 3 月 1 日—6 月 30 日</strong><p>符合办理条件的居民个人可通过个人所得税 APP 等渠道办理。</p></div>
+            </div>
+            <details class="knowledge-note"><summary>展开：为什么月度预扣不等于年度税额 <span>+</span></summary><div><p>月度工资薪金采用累计预扣法；年度还可能合并劳务报酬、稿酬、特许权使用费，并受全年扣除和已预缴税款影响。</p></div></details>
+          </article>
+
+          <article class="focus-panel" id="panel-ct" role="tabpanel" aria-labelledby="tab-ct" data-tax-panel="ct" hidden>
+            <div class="focus-intro"><div><span>CONSUMPTION TAX</span><h3>消费税</h3><p>只对法定应税消费品在特定环节征收，判断顺序是税目、纳税环节、计税方法和计税价格。</p></div><strong>特定商品税</strong></div>
+            <div class="fact-grid">
+              <div><small>计税方法</small><strong>从价 / 从量 / 复合</strong><p>白酒、卷烟等部分税目采用从价与从量相结合的复合计税。</p></div>
+              <div><small>核心判断</small><strong>税目 + 环节</strong><p>生产销售、委托加工、进口及部分零售或批发环节的口径不同。</p></div>
+              <div><small>申报时间</small><strong>期满后 15 日内</strong><p>以月或季度为纳税期的，在期满之日起 15 日内申报缴纳。</p></div>
+              <div><small>常用入口</small><strong>电子税务局</strong><p>税费申报及缴纳 → 消费税申报 → 选择税目 → 填报计税数量/销售额。</p></div>
+            </div>
+            <details class="knowledge-note"><summary>展开：白酒复合计税示例 <span>+</span></summary><div><p>简化示例：应纳税额 = 不含增值税销售额 × 20% + 销售数量 × 0.5 元/500 毫升。实际业务还需核查最低计税价格、关联销售和包装物等事项。</p></div></details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section calendar-section" id="calendar" aria-labelledby="calendar-title">
+      <div class="container">
+        <div class="section-heading heading-row" data-reveal>
+          <div><p class="eyebrow"><span></span> FILING CALENDAR</p><h2 id="calendar-title">按发生频率查申报时间</h2></div>
+          <p>具体月份遇法定节假日可能顺延，应以当月税务机关发布的申报纳税期限为准。</p>
+        </div>
+        <div class="calendar-filter" role="group" aria-label="筛选申报频率" data-reveal>
+          <button type="button" class="is-active" data-calendar-filter="all">全部节点</button>
+          <button type="button" data-calendar-filter="monthly">月度</button>
+          <button type="button" data-calendar-filter="quarterly">季度</button>
+          <button type="button" data-calendar-filter="annual">年度</button>
+          <button type="button" data-calendar-filter="event">按次/事项</button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+        <div class="filing-path" data-reveal>
+          <div><small>COMMON ONLINE PATH</small><h3>常见线上申报路径</h3></div>
+          <ol><li><span>01</span>登录电子税务局</li><li><span>02</span>进入税费申报及缴纳</li><li><span>03</span>选择税种与所属期</li><li><span>04</span>核对预填数据和附表</li><li><span>05</span>提交申报并完成缴款</li></ol>
+          <p>不同地区电子税务局菜单名称可能略有差异；个人综合所得汇算通常通过个人所得税 APP 或自然人电子税务局办理。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section small-section" id="small-taxes" aria-labelledby="small-title">
+      <div class="container">
+        <div class="section-heading heading-row" data-reveal>
+          <div><p class="eyebrow"><span></span> COMPACT TAX CARDS</p><h2 id="small-title">小税种：保留实务中最常用的信息</h2></div>
+          <p>每张卡只展示概览、计税依据、计算方式和申报时间。复杂优惠不展开。</p>
+        </div>
+        <div class="small-tax-grid" id="small-tax-grid"></div>
+        <p class="policy-note" data-reveal><strong>统一口径：</strong>小税种优惠略。地方税率、税额标准、申报频率及阶段性优惠，以纳税义务发生地和主管税务机关现行规定为准。</p>
+      </div>
+    </section>
+
+    <section class="section calculator-section" id="calculators" aria-labelledby="calculator-title">
+      <div class="container">
+        <div class="section-heading heading-row heading-light" data-reveal>
+          <div><p class="eyebrow eyebrow-light"><span></span> TAX WORKBENCH</p><h2 id="calculator-title">从一笔数字，走完整条计税判断链</h2></div>
+          <p>计算只是入口。三套工作台把纳税人身份、计税依据、税率、扣除、预缴与优惠边界放在同一页面中。</p>
+        </div>
+
+        <div class="workbench-notice" data-reveal>
+          <span>2026 口径</span>
+          <p>增值税部分已按 2026 年起施行的增值税法及实施条例更新；带有效期的优惠均单独标注。</p>
+          <strong>虚构数据 · 学习演示 · 不替代申报判断</strong>
+        </div>
+
+        <div class="calculator-shell">
+          <div class="calculator-tabs" role="tablist" aria-label="税种工作台切换">
+            <button type="button" role="tab" aria-selected="true" aria-controls="calc-vat-panel" id="calc-tab-vat" data-calc-tab="vat"><small>01</small> 增值税</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="calc-cit-panel" id="calc-tab-cit" data-calc-tab="cit" tabindex="-1"><small>02</small> 企业所得税</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="calc-iit-panel" id="calc-tab-iit" data-calc-tab="iit" tabindex="-1"><small>03</small> 个人所得税</button>
+          </div>
+
+          <article class="calculator-panel is-active" id="calc-vat-panel" data-calc-panel="vat" aria-labelledby="calc-tab-vat">
+            <form class="calculator-workbench" id="calc-vat">
+              <div class="calculator-form">
+                <div class="calculator-copy"><small>VAT · CALCULATOR 01</small><h3>先判断计税方法，再计算税额</h3><p>同一笔含税收入，在一般计税、简易计税和小规模优惠口径下，计算链并不相同。</p></div>
+                <label class="field-wide"><span>计税情形</span><select name="vatMethod"><option value="general">一般纳税人 · 一般计税</option><option value="small1">小规模纳税人 · 3%减按1%（至2027年底）</option><option value="small3">小规模纳税人 · 3%征收率</option><option value="exempt">小规模纳税人 · 起征点内免税</option></select></label>
+                <label><span>含税销售额（元）</span><input type="number" min="0" step="0.01" name="vatAmount" value="113000"></label>
+                <label data-vat-rate-row><span>一般计税适用税率</span><select name="vatRate"><option value="0.13">13% · 货物等</option><option value="0.09">9% · 交通运输等</option><option value="0.06">6% · 现代服务等</option><option value="0">0% · 符合条件跨境交易</option></select></label>
+                <label class="field-wide" data-vat-input-row><span>允许抵扣的进项税额（元）</span><input type="number" min="0" step="0.01" name="vatInput" value="8000"><small>只有一般计税才在本演示中抵扣进项税额。</small></label>
+                <button class="button calculate-button" type="submit">运行计税链 <span>→</span></button>
+              </div>
+              <output class="calculator-result" id="vat-result" aria-live="polite">
+                <div class="result-heading"><span>GENERAL METHOD</span><em>一般计税</em></div>
+                <p class="result-label">本期应纳税额</p><strong>5,000.00 <small>元</small></strong>
+                <ol class="calculation-ledger"><li><span>01 换算销售额</span><b>113,000 ÷ (1 + 13%)</b><em>100,000.00 元</em></li><li><span>02 计算销项</span><b>100,000 × 13%</b><em>13,000.00 元</em></li><li><span>03 抵扣进项</span><b>销项 − 允许抵扣进项</b><em>− 8,000.00 元</em></li><li class="ledger-total"><span>04 得出税额</span><b>13,000 − 8,000</b><em>5,000.00 元</em></li></ol>
+                <p class="result-footnote">若销项小于进项，本演示仅显示本期应纳为 0；留抵处理仍需结合现行规则。</p>
+              </output>
+            </form>
+
+            <div class="tax-deep-dive">
+              <div class="deep-intro"><p class="eyebrow"><span></span> VAT KNOWLEDGE SYSTEM</p><h3>增值税：身份、税率、抵扣与优惠</h3><p>增值税的核心不是记住一个税率，而是先识别纳税人身份和交易性质，再判断能否抵扣、是否适用简易计税或免税。</p></div>
+
+              <section class="knowledge-block">
+                <div class="knowledge-title"><span>01</span><div><small>TAXPAYER STATUS</small><h4>一般纳税人与小规模纳税人怎么区分</h4></div></div>
+                <div class="comparison-grid">
+                  <article><b>一般纳税人</b><h5>销项税额 − 进项税额</h5><ul><li>年应征增值税销售额超过 500 万元，原则上应办理一般纳税人登记。</li><li>适用一般计税方法，符合条件的进项税额可抵扣。</li><li>核算链条更完整，需关注凭证、用途和抵扣时点。</li></ul></article>
+                  <article><b>小规模纳税人</b><h5>销售额 × 征收率</h5><ul><li>年应征增值税销售额未超过 500 万元；核算健全的也可自愿登记为一般纳税人。</li><li>通常适用简易计税，不抵扣进项税额。</li><li>登记为一般纳税人后，原则上不得再转为小规模纳税人。</li></ul></article>
+                </div>
+                <div class="decision-strip"><span>判断顺序</span><b>年销售额与登记身份</b><i>→</i><b>交易项目</b><i>→</i><b>税率 / 征收率</b><i>→</i><b>抵扣或优惠</b></div>
+              </section>
+
+              <section class="knowledge-block">
+                <div class="knowledge-title"><span>02</span><div><small>RATE MATRIX</small><h4>常见税率不是“行业标签”，要落到具体交易</h4></div></div>
+                <div class="rate-matrix rate-matrix-four">
+                  <article><strong>13%</strong><h5>货物 / 加工修理修配 / 有形动产租赁</h5><p>另含进口货物等法定情形；具体仍按交易性质判断。</p></article>
+                  <article><strong>9%</strong><h5>交通运输 / 邮政 / 基础电信 / 建筑 / 不动产</h5><p>部分生活必需品、农产品等货物也适用 9%。</p></article>
+                  <article><strong>6%</strong><h5>现代服务 / 金融 / 生活服务 / 无形资产</h5><p>物业管理、咨询、信息技术等常见服务多从本档判断。</p></article>
+                  <article><strong>0%</strong><h5>符合条件的出口与跨境交易</h5><p>零税率不同于免税，退（免）税管理条件需另行核对。</p></article>
+                </div>
+              </section>
+
+              <section class="knowledge-block knowledge-split">
+                <div>
+                  <div class="knowledge-title"><span>03</span><div><small>FORMULA</small><h4>三条核心计算式</h4></div></div>
+                  <div class="formula-stack"><p><span>一般计税</span><b>应纳税额 = 当期销项税额 − 当期进项税额</b></p><p><span>含税换算</span><b>不含税销售额 = 含税销售额 ÷ (1 + 税率 / 征收率)</b></p><p><span>简易计税</span><b>应纳税额 = 销售额 × 征收率，不抵扣进项</b></p></div>
+                </div>
+                <div>
+                  <div class="knowledge-title"><span>04</span><div><small>INPUT TAX</small><h4>进项税额抵扣先过四道检查</h4></div></div>
+                  <ol class="check-list"><li><b>凭证</b><span>是否取得合法有效的扣税凭证</span></li><li><b>用途</b><span>是否用于增值税应税项目，而非不得抵扣用途</span></li><li><b>主体</b><span>是否由本企业实际购进并承担成本</span></li><li><b>时点</b><span>是否按规定完成用途归集与申报抵扣</span></li></ol>
+                </div>
+              </section>
+
+              <section class="knowledge-block policy-block">
+                <div class="knowledge-title"><span>05</span><div><small>2026—2027 POLICY</small><h4>小规模纳税人的两层阶段性支持</h4></div></div>
+                <div class="policy-cards"><article><span>起征点</span><h5>月 10 万 / 季 30 万</h5><p>2026—2027 年，按月或按季纳税的小规模纳税人，销售额未达到相应起征点的免征增值税。</p></article><article><span>减征</span><h5>3% → 1%</h5><p>除销售、出租不动产或转让土地使用权外，适用 3% 征收率的应税交易在 2026—2027 年减按 1% 征收。</p></article><article><span>边界</span><h5>不是所有收入都自动适用</h5><p>需看纳税期限、交易类型、差额计税与是否放弃免税开具专票等条件。</p></article></div>
+              </section>
+
+              <div class="deep-source"><span>官方口径</span><a href="https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html" target="_blank" rel="noopener">《中华人民共和国增值税法》</a><a href="https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html" target="_blank" rel="noopener">实施条例</a><a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html" target="_blank" rel="noopener">2026 年优惠衔接公告</a></div>
+            </div>
+          </article>
+
+          <article class="calculator-panel" id="calc-cit-panel" data-calc-panel="cit" aria-labelledby="calc-tab-cit" hidden>
+            <form class="calculator-workbench" id="calc-cit">
+              <div class="calculator-form">
+                <div class="calculator-copy"><small>CIT · CALCULATOR 02</small><h3>从会计利润走到应纳税所得额</h3><p>企业所得税不是“利润直接乘税率”，核心是纳税调整、亏损弥补和主体优惠资格。</p></div>
+                <label class="field-wide"><span>企业情形 / 演示税率</span><select name="citProfile"><option value="basic">居民企业 · 基本税率 25%</option><option value="hightech">高新技术企业 · 15%</option><option value="advanced">技术先进型服务企业 · 15%</option><option value="small">小型微利企业 · 实际税负 5%（至2027年底）</option><option value="nonresident">非居民企业特定境内所得 · 减按10%</option></select></label>
+                <label><span>会计利润（元）</span><input type="number" step="0.01" name="citProfit" value="1000000"></label>
+                <label><span>纳税调增（元）</span><input type="number" min="0" step="0.01" name="citIncrease" value="100000"></label>
+                <label><span>纳税调减（元）</span><input type="number" min="0" step="0.01" name="citDecrease" value="50000"></label>
+                <label><span>可弥补亏损（元）</span><input type="number" min="0" step="0.01" name="citLoss" value="200000"></label>
+                <button class="button calculate-button" type="submit">运行调整链 <span>→</span></button>
+              </div>
+              <output class="calculator-result" id="cit-result" aria-live="polite">
+                <div class="result-heading"><span>RESIDENT ENTERPRISE</span><em>基本税率 25%</em></div>
+                <p class="result-label">应纳企业所得税</p><strong>212,500.00 <small>元</small></strong>
+                <ol class="calculation-ledger"><li><span>01 会计起点</span><b>会计利润</b><em>1,000,000.00 元</em></li><li><span>02 纳税调整</span><b>+ 调增 − 调减</b><em>+ 50,000.00 元</em></li><li><span>03 弥补亏损</span><b>1,050,000 − 200,000</b><em>850,000.00 元</em></li><li class="ledger-total"><span>04 计算税额</span><b>850,000 × 25%</b><em>212,500.00 元</em></li></ol>
+                <p class="result-footnote">实际申报还需核对不征税收入、免税收入、所得减免、抵扣应纳税所得额与税额抵免。</p>
+              </output>
+            </form>
+
+            <div class="tax-deep-dive">
+              <div class="deep-intro"><p class="eyebrow"><span></span> CIT KNOWLEDGE SYSTEM</p><h3>企业所得税：税会差异与优惠资格</h3><p>财务报表提供会计利润，税法通过收入确认、扣除限额、资产处理和优惠项目把它调整为应纳税所得额。</p></div>
+
+              <section class="knowledge-block">
+                <div class="knowledge-title"><span>01</span><div><small>RATE LANDSCAPE</small><h4>25% 是基准，不是所有企业的最终税率</h4></div></div>
+                <div class="rate-matrix rate-matrix-five">
+                  <article><strong>25%</strong><h5>居民企业基本税率</h5><p>非居民企业境内机构、场所取得且与其有实际联系的所得通常也适用。</p></article>
+                  <article><strong>15%</strong><h5>高新技术企业</h5><p>须持续满足认定与后续管理条件，不能只凭“科技公司”名称判断。</p></article>
+                  <article><strong>15%</strong><h5>技术先进型服务企业</h5><p>经认定并符合业务范围、人员和收入占比等条件。</p></article>
+                  <article><strong>5%</strong><h5>小型微利企业实际税负</h5><p>应纳税所得额减按 25% × 20%，优惠延续至 2027 年底。</p></article>
+                  <article><strong>10%</strong><h5>非居民企业特定所得</h5><p>法定 20% 减按 10%；税收协定可能另有更优惠限制税率。</p></article>
+                </div>
+                <p class="policy-note compact-note"><strong>小型微利企业需同时满足：</strong>非限制和禁止行业；年度应纳税所得额 ≤ 300 万元；从业人数 ≤ 300 人；资产总额 ≤ 5,000 万元。</p>
+              </section>
+
+              <section class="knowledge-block">
+                <div class="knowledge-title"><span>02</span><div><small>TAX BRIDGE</small><h4>会计利润到应纳税所得额的桥</h4></div></div>
+                <div class="tax-bridge"><div><small>会计利润</small><strong>利润表口径</strong></div><i>+</i><div><small>纳税调增</small><strong>超限额 / 不得扣除</strong></div><i>−</i><div><small>纳税调减</small><strong>免税 / 加计扣除等</strong></div><i>−</i><div><small>弥补亏损</small><strong>符合条件的以前年度亏损</strong></div><i>=</i><div class="bridge-result"><small>应纳税所得额</small><strong>再匹配税率与优惠</strong></div></div>
+              </section>
+
+              <section class="knowledge-block">
+                <div class="knowledge-title"><span>03</span><div><small>DEDUCTION LIMITS</small><h4>常见费用扣除限额：最容易形成纳税调增</h4></div></div>
+                <div class="table-scroll"><table class="knowledge-table"><thead><tr><th>项目</th><th>基础扣除口径</th><th>实务观察</th></tr></thead><tbody><tr><td>职工福利费</td><td>不超过工资薪金总额 14%</td><td>超限额部分调增</td></tr><tr><td>工会经费</td><td>不超过工资薪金总额 2%</td><td>关注拨缴凭证</td></tr><tr><td>职工教育经费</td><td>一般不超过工资薪金总额 8%</td><td>超额可按规定结转</td></tr><tr><td>业务招待费</td><td>发生额 60% 与收入 5‰ 孰低</td><td>双限额比较</td></tr><tr><td>广告费与业务宣传费</td><td>一般不超过销售（营业）收入 15%</td><td>超额可结转；特定行业另有口径</td></tr><tr><td>公益性捐赠</td><td>一般不超过年度利润总额 12%</td><td>关注受赠主体和票据</td></tr></tbody></table></div>
+              </section>
+
+              <section class="knowledge-block knowledge-split">
+                <div>
+                  <div class="knowledge-title"><span>04</span><div><small>R&amp;D INCENTIVE</small><h4>研发费用加计扣除</h4></div></div>
+                  <div class="feature-card violet-card"><strong>100%</strong><h5>费用化研发支出：据实扣除后再加计扣除 100%</h5><p>符合条件行业企业自 2023 年起适用。形成无形资产的，按成本 200% 在税前摊销。关键在研发活动界定、辅助账和费用归集。</p></div>
+                </div>
+                <div>
+                  <div class="knowledge-title"><span>05</span><div><small>NON-RESIDENT</small><h4>境外企业在境内取得所得</h4></div></div>
+                  <div class="decision-tree"><p><b>境内有机构、场所 + 所得与其有实际联系</b><span>通常按 25% 计算企业所得税</span></p><p><b>无机构场所，或所得与机构场所无实际联系</b><span>境内来源所得法定 20%，实施条例减按 10%；再看税收协定</span></p></div>
+                </div>
+              </section>
+
+              <div class="deep-source"><span>官方口径</span><a href="https://12366.chinatax.gov.cn/bzds/024/024-5-1.html" target="_blank" rel="noopener">《企业所得税法》</a><a href="https://www.chinatax.gov.cn/n810341/n810765/n812176/n812748/c1193046/content.html" target="_blank" rel="noopener">实施条例</a><a href="https://www.chinatax.gov.cn/chinatax/n810356/n3010387/c5211219/content.html" target="_blank" rel="noopener">小型微利企业政策</a><a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5201978/content.html" target="_blank" rel="noopener">研发费用加计扣除</a></div>
+            </div>
+          </article>
+
+          <article class="calculator-panel" id="calc-iit-panel" data-calc-panel="iit" aria-labelledby="calc-tab-iit" hidden>
+            <form class="calculator-workbench" id="calc-iit">
+              <div class="calculator-form calculator-form-iit">
+                <div class="calculator-copy"><small>IIT · CALCULATOR 03</small><h3>年度综合所得汇算演示</h3><p>四项综合所得的“收入额”并不相同：劳务和特许权使用费按 80%，稿酬还要再减按 70%。</p></div>
+                <label><span>工资薪金（元）</span><input type="number" min="0" step="0.01" name="iitWages" value="240000"></label>
+                <label><span>劳务报酬收入（元）</span><input type="number" min="0" step="0.01" name="iitLabor" value="20000"></label>
+                <label><span>稿酬收入（元）</span><input type="number" min="0" step="0.01" name="iitManuscript" value="10000"></label>
+                <label><span>特许权使用费收入（元）</span><input type="number" min="0" step="0.01" name="iitRoyalty" value="0"></label>
+                <label><span>专项扣除（元）</span><input type="number" min="0" step="0.01" name="iitSocial" value="30000"></label>
+                <label><span>专项附加扣除（元）</span><input type="number" min="0" step="0.01" name="iitSpecial" value="24000"></label>
+                <label><span>其他依法扣除（元）</span><input type="number" min="0" step="0.01" name="iitOther" value="0"></label>
+                <label><span>全年已预缴税额（元）</span><input type="number" min="0" step="0.01" name="iitPrepaid" value="10000"></label>
+                <button class="button calculate-button" type="submit">运行汇算链 <span>→</span></button>
+              </div>
+              <output class="calculator-result" id="iit-result" aria-live="polite">
+                <div class="result-heading"><span>ANNUAL RECONCILIATION</span><em>居民个人综合所得</em></div>
+                <p class="result-label">预计补税</p><strong>2,600.00 <small>元</small></strong>
+                <ol class="calculation-ledger"><li><span>01 归集收入额</span><b>工资 + 劳务×80% + 稿酬×80%×70%</b><em>261,600.00 元</em></li><li><span>02 减除费用与扣除</span><b>− 60,000 − 30,000 − 24,000</b><em>147,600.00 元</em></li><li><span>03 年度应纳税额</span><b>147,600 × 20% − 16,920</b><em>12,600.00 元</em></li><li class="ledger-total"><span>04 比较已预缴</span><b>12,600 − 10,000</b><em>2,600.00 元</em></li></ol>
+                <p class="result-footnote">演示未纳入免税收入、捐赠扣除、境外税额抵免等特殊事项。</p>
+              </output>
+            </form>
+
+            <div class="tax-deep-dive">
+              <div class="deep-intro"><p class="eyebrow"><span></span> IIT KNOWLEDGE SYSTEM</p><h3>个人所得税：九类所得与两次计算</h3><p>工资薪金通常按月累计预扣，劳务、稿酬和特许权使用费按次或按月预扣；居民个人年终再把四项综合所得合并汇算。</p></div>
+
+              <section class="knowledge-block">
+                <div class="knowledge-title"><span>01</span><div><small>NINE CATEGORIES</small><h4>先归类，再决定按年、按月还是按次计算</h4></div></div>
+                <div class="income-category-grid"><article><b>综合所得</b><strong>3%—45%</strong><p>工资薪金、劳务报酬、稿酬、特许权使用费；居民个人按年合并。</p></article><article><b>经营所得</b><strong>5%—35%</strong><p>收入总额减除成本、费用和损失后，按年度超额累进计税。</p></article><article><b>分类所得</b><strong>20%</strong><p>利息股息红利、财产租赁、财产转让、偶然所得，分别计算。</p></article></div>
+              </section>
+
+              <section class="knowledge-block">
+                <div class="knowledge-title"><span>02</span><div><small>ANNUAL BRACKETS</small><h4>居民个人综合所得年度七级税率表</h4></div></div>
+                <div class="table-scroll"><table class="knowledge-table bracket-table"><thead><tr><th>年度应纳税所得额</th><th>税率</th><th>速算扣除数</th></tr></thead><tbody><tr><td>不超过 36,000 元</td><td>3%</td><td>0</td></tr><tr><td>36,000—144,000 元</td><td>10%</td><td>2,520</td></tr><tr><td>144,000—300,000 元</td><td>20%</td><td>16,920</td></tr><tr><td>300,000—420,000 元</td><td>25%</td><td>31,920</td></tr><tr><td>420,000—660,000 元</td><td>30%</td><td>52,920</td></tr><tr><td>660,000—960,000 元</td><td>35%</td><td>85,920</td></tr><tr><td>超过 960,000 元</td><td>45%</td><td>181,920</td></tr></tbody></table></div>
+              </section>
+
+              <section class="knowledge-block knowledge-split">
+                <div>
+                  <div class="knowledge-title"><span>03</span><div><small>MONTHLY WITHHOLDING</small><h4>工资薪金：累计预扣法</h4></div></div>
+                  <div class="formula-card"><p>累计应纳税所得额</p><b>累计收入 − 累计 5,000 元/月 − 累计专项扣除 − 累计专项附加扣除 − 其他扣除</b><p>本期应预扣预缴税额</p><b>累计应纳税所得额 × 预扣率 − 速算扣除数 − 累计减免税额 − 累计已预扣税额</b></div>
+                </div>
+                <div>
+                  <div class="knowledge-title"><span>04</span><div><small>ANNUAL SETTLEMENT</small><h4>年度汇算为什么会补税或退税</h4></div></div>
+                  <ol class="check-list"><li><b>合并</b><span>四项综合所得统一归集</span></li><li><b>重算</b><span>按年度税率表计算全年税额</span></li><li><b>比较</b><span>减去全年已预缴税额</span></li><li><b>结算</b><span>形成应补或应退金额</span></li></ol>
+                </div>
+              </section>
+
+              <section class="knowledge-block withholding-lab">
+                <div class="knowledge-title"><span>05</span><div><small>WITHHOLDING LAB</small><h4>劳务报酬、稿酬与特许权使用费预扣演示</h4></div></div>
+                <div class="withholding-layout">
+                  <form id="iit-withholding-form" class="mini-calculator">
+                    <label><span>所得类型</span><select name="withholdingType"><option value="labor">劳务报酬</option><option value="manuscript">稿酬</option><option value="royalty">特许权使用费</option></select></label>
+                    <label><span>单次收入（元）</span><input type="number" min="0" step="0.01" name="withholdingAmount" value="10000"></label>
+                    <button type="submit">计算预扣税额</button>
+                  </form>
+                  <output id="withholding-result" class="mini-result" aria-live="polite"><span>劳务报酬预扣</span><strong>1,600.00 元</strong><p>收入超过 4,000 元，减除 20% 费用；应纳税所得额 8,000 元 × 20%。</p></output>
+                </div>
+                <div class="withholding-rule-grid"><article><b>劳务报酬</b><p>不超过 4,000 元减 800 元；超过 4,000 元减 20% 费用。预扣率为 20%—40% 三级超额累进。</p></article><article><b>稿酬</b><p>先按 800 元或 20% 减除费用，收入额再减按 70%，按 20% 比例预扣。</p></article><article><b>特许权使用费</b><p>先按 800 元或 20% 减除费用，再按 20% 比例预扣。</p></article></div>
+              </section>
+
+              <section class="knowledge-block">
+                <div class="knowledge-title"><span>06</span><div><small>SPECIAL DEDUCTIONS</small><h4>七项专项附加扣除：按条件而非凭名称扣除</h4></div></div>
+                <div class="deduction-grid"><article><b>3岁以下婴幼儿照护</b><strong>2,000 元/月/孩</strong></article><article><b>子女教育</b><strong>2,000 元/月/孩</strong></article><article><b>继续教育</b><strong>400 元/月或 3,600 元/次</strong></article><article><b>大病医疗</b><strong>限额 80,000 元/年</strong></article><article><b>住房贷款利息</b><strong>1,000 元/月</strong></article><article><b>住房租金</b><strong>1,500 / 1,100 / 800 元/月</strong></article><article><b>赡养老人</b><strong>最高 3,000 元/月</strong></article></div>
+              </section>
+
+              <section class="knowledge-block policy-block">
+                <div class="knowledge-title"><span>07</span><div><small>KEY POLICIES</small><h4>常见优惠和特殊计税选择</h4></div></div>
+                <div class="policy-cards"><article><span>全年一次性奖金</span><h5>单独计税或并入综合所得</h5><p>符合条件的居民个人可选择；单独计税政策延续至 2027 年底，实际应比较两种方式。</p></article><article><span>免税所得</span><h5>法定项目不并入应税所得</h5><p>例如符合规定的国债利息、保险赔款、部分补贴津贴等，需严格按法定条件识别。</p></article><article><span>汇算清缴</span><h5>预扣不等于最终税负</h5><p>劳务、稿酬等预扣口径与年度汇算口径不同，可能形成补税或退税。</p></article></div>
+              </section>
+
+              <div class="deep-source"><span>官方口径</span><a href="https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html" target="_blank" rel="noopener">《个人所得税法》</a><a href="https://zhejiang.chinatax.gov.cn/art/2018/12/29/art_17938_428815.html" target="_blank" rel="noopener">扣缴计算方法</a><a href="https://www.chinatax.gov.cn/chinatax/n810219/n810724/c5211373/content.html" target="_blank" rel="noopener">专项附加扣除标准</a><a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html" target="_blank" rel="noopener">全年一次性奖金政策</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cases-section" id="cases" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="section-heading heading-row" data-reveal>
+          <div><p class="eyebrow"><span></span> BUSINESS CASES</p><h2 id="cases-title">把知识点放回业务情境</h2></div>
+          <p>案例均使用虚构数据，只展示基础判断链，不代表真实企业处理结论。</p>
+        </div>
+        <div class="case-list">
+          <details class="case-card" data-reveal open><summary><span>01</span><div><small>PROPERTY SERVICE</small><h3>物业管理服务收入与增值税</h3><p>含税收入如何换算，进项税额如何进入计算。</p></div><b>+</b></summary><div class="case-body"><p><strong>背景：</strong>某一般纳税人物业公司取得物业管理服务含税收入 106,000 元，假设适用 6% 税率，允许抵扣进项税额 3,000 元。</p><ol><li>不含税销售额 = 106,000 ÷ 1.06 = 100,000 元。</li><li>销项税额 = 100,000 × 6% = 6,000 元。</li><li>应纳税额 = 6,000 − 3,000 = 3,000 元。</li></ol><p class="risk"><strong>风险提示：</strong>停车服务、场地出租、水电费代收转付等业务不能与物业管理费简单合并判断。</p></div></details>
+          <details class="case-card" data-reveal><summary><span>02</span><div><small>TAX ADJUSTMENT</small><h3>企业所得税纳税调整</h3><p>会计利润与应纳税所得额为什么不同。</p></div><b>+</b></summary><div class="case-body"><p>从会计利润出发，分别核对业务招待费、职工福利费、广告宣传费、研发费用等项目的税前扣除口径，形成调增或调减。正式汇算需逐项连接凭证、台账与申报表。</p></div></details>
+          <details class="case-card" data-reveal><summary><span>03</span><div><small>PAYROLL IIT</small><h3>员工工资薪金个人所得税</h3><p>区分累计预扣和年度汇算。</p></div><b>+</b></summary><div class="case-body"><p>企业月度代扣采用累计预扣法；个人年度汇算再合并全年综合所得、扣除与已预缴税款。月度预扣结果不应直接当作年度最终税额。</p></div></details>
+          <details class="case-card" data-reveal><summary><span>04</span><div><small>COMPOSITE METHOD</small><h3>白酒销售与消费税</h3><p>从价计税与从量计税如何组合。</p></div><b>+</b></summary><div class="case-body"><p>某生产企业销售 1,000 瓶 500 毫升白酒，不含增值税销售额 200,000 元。基础复合计税：200,000 × 20% + 1,000 × 0.5 = 40,500 元。</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section source-section" id="sources" aria-labelledby="sources-title">
+      <div class="container source-layout">
+        <div data-reveal><p class="eyebrow eyebrow-light"><span></span> LEARNING NOTES</p><h2 id="sources-title">学习说明与资料边界</h2><p>本学习站依据全国人大、中国政府网、财政部、国家税务总局及司法部法规库等公开资料重新组织。网站不复制教材原文，不使用企业内部资料。</p><div class="source-actions"><a class="button button-primary" href="../">查看个人简历</a><a class="button button-ghost" href="../bank-reconciliation/">学习银企对账</a></div></div>
+        <div class="source-card" data-reveal>
+          <h3>第一版主要依据</h3>
+          <ul>
+            <li><a href="https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html" target="_blank" rel="noreferrer">《中华人民共和国增值税法》</a></li>
+            <li><a href="https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html" target="_blank" rel="noreferrer">《中华人民共和国增值税法实施条例》</a></li>
+            <li><a href="https://zhejiang.chinatax.gov.cn/art/2019/1/7/art_25716_82705.html" target="_blank" rel="noreferrer">《中华人民共和国企业所得税法》</a></li>
+            <li><a href="https://www.chinatax.gov.cn/n810219/n810744/n3752930/n3752974/c3970366/content.html" target="_blank" rel="noreferrer">《中华人民共和国个人所得税法》</a></li>
+            <li><a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=1529" target="_blank" rel="noreferrer">《中华人民共和国消费税暂行条例》</a></li>
+          </ul>
+          <p>资料核验日期：2026 年 7 月 19 日。地方税种与年度申报期限，上线前仍需按地区复核。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© 2026 谭理乐 · Tax Learning Lab</p><p><a href="../">个人简历</a> · <a href="../bank-reconciliation/">银企对账学习站</a> · 非正式申报工具</p></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./js/main.js"></script>
+</body>
+</html>
