@@ -2,6 +2,7 @@
   "use strict";
 
   const MAX_ROWS = 5;
+  const DATE_TOLERANCE_DAYS = 7;
   const cases = window.RECONCILIATION_CASES || {};
   const caseSelect = document.querySelector("#case-select");
   const bankBody = document.querySelector("#bank-editor-body");
@@ -52,7 +53,7 @@
             <option value="支出"${row.direction === "支出" ? " selected" : ""}>支出</option>
           </select>
         </td>
-        <td><input type="number" min="0.01" step="0.01" data-field="amount" value="${escapeHtml(row.amount)}" aria-label="第${index + 1}条银行流水金额"></td>
+        <td><input type="number" min="0" step="100" inputmode="decimal" data-field="amount" value="${escapeHtml(row.amount)}" aria-label="第${index + 1}条银行流水金额"></td>
         <td><input type="text" data-field="counterparty" value="${escapeHtml(row.counterparty)}" aria-label="第${index + 1}条银行流水对方户名"></td>
         <td><input type="text" data-field="summary" value="${escapeHtml(row.summary)}" aria-label="第${index + 1}条银行流水摘要"></td>
         <td><input type="text" data-field="reference" value="${escapeHtml(row.reference)}" aria-label="第${index + 1}条银行流水号"></td>
@@ -71,7 +72,7 @@
             <option value="贷方"${row.direction === "贷方" ? " selected" : ""}>贷方</option>
           </select>
         </td>
-        <td><input type="number" min="0.01" step="0.01" data-field="amount" value="${escapeHtml(row.amount)}" aria-label="第${index + 1}条总账金额"></td>
+        <td><input type="number" min="0" step="100" inputmode="decimal" data-field="amount" value="${escapeHtml(row.amount)}" aria-label="第${index + 1}条总账金额"></td>
         <td><input type="text" data-field="summary" value="${escapeHtml(row.summary)}" aria-label="第${index + 1}条总账摘要"></td>
         <td><input type="text" data-field="auxiliary" value="${escapeHtml(row.auxiliary)}" aria-label="第${index + 1}条总账辅助信息"></td>
       </tr>
@@ -94,6 +95,7 @@
       : target.value;
 
     invalidateResults("数据已更新，请重新运行核对。");
+    renderBRS();
   }
 
   function nextId(prefix, collection) {
@@ -112,13 +114,14 @@
     }
 
     if (kind === "bank") {
-      collection.push({ id: nextId("B", collection), date: "2026-07-01", direction: "收入", amount: 0, counterparty: "", summary: "", reference: "" });
+      collection.push({ id: nextId("B", collection), date: "2026-07-01", direction: "收入", amount: 100, counterparty: "", summary: "", reference: "" });
     } else {
-      collection.push({ id: nextId("G", collection), date: "2026-07-01", voucher: "", direction: "借方", amount: 0, summary: "", auxiliary: "" });
+      collection.push({ id: nextId("G", collection), date: "2026-07-01", voucher: "", direction: "借方", amount: 100, summary: "", auxiliary: "" });
     }
 
     renderEditors();
     invalidateResults("已新增空白记录，请填写后重新核对。");
+    renderBRS();
   }
 
   function deleteSelected(kind) {
@@ -136,6 +139,7 @@
     indexes.forEach((index) => collection.splice(index, 1));
     renderEditors();
     invalidateResults(`已删除 ${indexes.length} 条记录，请重新运行核对。`);
+    renderBRS();
   }
 
   function resetCase() {
@@ -144,6 +148,8 @@
     document.querySelector("#case-description").textContent = state.description;
     renderEditors();
     invalidateResults("案例已恢复为初始虚构数据。", true);
+    syncBRSInputs();
+    renderBRS();
   }
 
   function validateData() {
@@ -239,6 +245,7 @@
         .filter((candidate) => !usedLedgerIndexes.has(candidate.ledgerIndex))
         .filter((candidate) => candidate.ledgerRow.direction === expectedLedgerDirection(bankRow.direction))
         .filter((candidate) => toCents(candidate.ledgerRow.amount) === toCents(bankRow.amount))
+        .filter((candidate) => candidate.dateDiff <= DATE_TOLERANCE_DAYS)
         .sort((first, second) => (
           first.dateDiff - second.dateDiff
           || second.summaryScore - first.summaryScore
@@ -267,6 +274,107 @@
     const unmatchedBank = state.bank.filter((_, index) => !matchedBankIndexes.has(index));
     const unmatchedLedger = state.ledger.filter((_, index) => !usedLedgerIndexes.has(index));
     return { matches, unmatchedBank, unmatchedLedger };
+  }
+
+  function formatPlain(value) {
+    return new Intl.NumberFormat("zh-CN", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(Number(value) || 0);
+  }
+
+  function classifyUnmatched(result) {
+    return {
+      income: result.unmatchedBank.filter((row) => row.direction === "收入"),
+      expense: result.unmatchedBank.filter((row) => row.direction === "支出"),
+      debit: result.unmatchedLedger.filter((row) => row.direction === "借方"),
+      credit: result.unmatchedLedger.filter((row) => row.direction === "贷方")
+    };
+  }
+
+  function sumAmount(rows) {
+    return rows.reduce((total, row) => total + (Number(row.amount) || 0), 0);
+  }
+
+  function categoryItemsText(rows) {
+    if (!rows.length) return "无（当前案例无此类未达账项）";
+    const parts = rows.map((row) => `${escapeHtml(row.id)} ${escapeHtml(row.summary || "")} ${formatPlain(row.amount)}`);
+    return `${parts.join("；")} → 合计 ${formatPlain(sumAmount(rows))}`;
+  }
+
+  const brsBookInput = document.querySelector("#brs-book-balance");
+  const brsStatementInput = document.querySelector("#brs-statement-balance");
+
+  function syncBRSInputs() {
+    if (brsBookInput) brsBookInput.value = Number(state.bookBalance) || 0;
+    if (brsStatementInput) brsStatementInput.value = Number(state.statementBalance) || 0;
+  }
+
+  function renderBRS() {
+    if (!brsBookInput || !brsStatementInput) return;
+    const bookBalance = Number(brsBookInput.value) || 0;
+    const statementBalance = Number(brsStatementInput.value) || 0;
+
+    const result = reconcile();
+    const { income, expense, debit, credit } = classifyUnmatched(result);
+
+    const cIncome = sumAmount(income);
+    const cExpense = sumAmount(expense);
+    const cDebit = sumAmount(debit);
+    const cCredit = sumAmount(credit);
+
+    const adjBook = bookBalance + cIncome - cExpense;
+    const adjStatement = statementBalance + cDebit - cCredit;
+
+    const categories = [
+      { cls: "brs-cat-bank", tag: "银收企未收", title: "银行已收，企业未收", rows: income },
+      { cls: "brs-cat-bank", tag: "银付企未付", title: "银行已付，企业未付", rows: expense },
+      { cls: "brs-cat-ledger", tag: "企收银未收", title: "企业已收，银行未收", rows: debit },
+      { cls: "brs-cat-ledger", tag: "企付银未付", title: "企业已付，银行未付", rows: credit }
+    ];
+
+    const catsContainer = document.querySelector("#brs-cats");
+    if (catsContainer) {
+      catsContainer.innerHTML = categories.map((category) => `
+        <article class="brs-cat ${category.cls}">
+          <span class="brs-cat-tag">${escapeHtml(category.tag)}</span>
+          <h4>${escapeHtml(category.title)}</h4>
+          <p>${categoryItemsText(category.rows)}</p>
+        </article>`).join("");
+    }
+
+    const body = document.querySelector("#brs-statement-body");
+    if (body) {
+      const bookAdd = `加：银收企未收（${income.length ? income.map((r) => `${escapeHtml(r.id)} ${formatPlain(r.amount)}`).join("；") : "无"}）`;
+      const bookSub = `减：银付企未付（${expense.length ? expense.map((r) => `${escapeHtml(r.id)} ${formatPlain(r.amount)}`).join("；") : "无"}）`;
+      const stmtAdd = `加：企收银未收（${debit.length ? debit.map((r) => `${escapeHtml(r.id)} ${formatPlain(r.amount)}`).join("；") : "无"}）`;
+      const stmtSub = `减：企付银未付（${credit.length ? credit.map((r) => `${escapeHtml(r.id)} ${formatPlain(r.amount)}`).join("；") : "无"}）`;
+
+      body.innerHTML = `
+        <tr><td>企业银行存款日记账余额</td><td class="amount-column">${formatPlain(bookBalance)}</td><td>银行对账单余额</td><td class="amount-column">${formatPlain(statementBalance)}</td></tr>
+        <tr><td>${bookAdd}</td><td class="amount-column">${formatPlain(cIncome)}</td><td>${stmtAdd}</td><td class="amount-column">${formatPlain(cDebit)}</td></tr>
+        <tr><td>${bookSub}</td><td class="amount-column">${formatPlain(cExpense)}</td><td>${stmtSub}</td><td class="amount-column">${formatPlain(cCredit)}</td></tr>
+        <tr class="brs-total"><td>调节后余额</td><td class="amount-column">${formatPlain(adjBook)}</td><td>调节后余额</td><td class="amount-column">${formatPlain(adjStatement)}</td></tr>`;
+    }
+
+    const note = document.querySelector("#brs-statement-note");
+    if (note) {
+      const balanced = toCents(adjBook) === toCents(adjStatement);
+      if (balanced) {
+        note.textContent = `✓ 调节后两边余额均为 ${formatPlain(adjBook)}，差异全部由未达账项解释，账面与银行实质一致。`;
+        note.classList.remove("is-error");
+        note.removeAttribute("data-error");
+      } else {
+        note.textContent = `✗ 调节后余额不相等（企业账面 ${formatPlain(adjBook)} / 银行对账单 ${formatPlain(adjStatement)}），可能存在漏记、错记或未经授权的收支，需继续追查。`;
+        note.classList.add("is-error");
+        note.setAttribute("data-error", "");
+      }
+    }
+    const totalRow = body ? body.querySelector("tr.brs-total") : null;
+    if (totalRow) {
+      if (toCents(adjBook) === toCents(adjStatement)) totalRow.removeAttribute("data-error");
+      else totalRow.setAttribute("data-error", "");
+    }
   }
 
   function bankJudgment(row) {
@@ -386,11 +494,10 @@
     window.setTimeout(() => {
       const result = reconcile();
       renderResults(result);
+      renderBRS();
       setRunningState(false);
       setMessage("核对完成，已生成规则结果与后续处理建议。", true);
-      document.querySelector("#results").scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-      });
+      document.querySelector("#results").scrollIntoView({ behavior: "smooth", block: "start" });
     }, 360);
   }
 
@@ -440,6 +547,8 @@
   document.querySelector("#reset-case")?.addEventListener("click", resetCase);
   runButton?.addEventListener("click", runReconciliation);
   caseSelect?.addEventListener("change", resetCase);
+  brsBookInput?.addEventListener("input", () => { state.bookBalance = Number(brsBookInput.value) || 0; renderBRS(); });
+  brsStatementInput?.addEventListener("input", () => { state.statementBalance = Number(brsStatementInput.value) || 0; renderBRS(); });
 
   const navToggle = document.querySelector(".nav-toggle");
   const primaryNav = document.querySelector(".primary-nav");
@@ -484,16 +593,45 @@
     revealItems.forEach((item) => item.classList.add("is-visible"));
   }
 
+  // ===== 导航平滑滚动：点击导航链接平滑滚动到对应区块 =====
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (!href || href.length < 2) return;
+    const id = href.slice(1);
+    const target = document.getElementById(id);
+    if (target) {
+      event.preventDefault();
+      closeNavigation();
+      if (id === "top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        const top = target.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    }
+  });
+
+  // ===== 滚动时自动高亮当前区块对应的导航项 =====
   const navLinks = [...document.querySelectorAll(".primary-nav a[href^='#']")];
-  const sections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  const sections = navLinks.map((link) => {
+    const id = link.getAttribute("href").slice(1);
+    return { id, el: document.getElementById(id), link };
+  }).filter((s) => s.el);
+
   if ("IntersectionObserver" in window) {
     const sectionObserver = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-      navLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${visible.target.id}`));
-    }, { rootMargin: "-20% 0px -65%", threshold: [0.05, 0.2, 0.5] });
-    sections.forEach((section) => sectionObserver.observe(section));
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === `#${id}`));
+      });
+    }, { rootMargin: "-20% 0px -60% 0px", threshold: 0 });
+    sections.forEach((s) => sectionObserver.observe(s.el));
   }
 
   renderEditors();
+  syncBRSInputs();
+  renderBRS();
 })();

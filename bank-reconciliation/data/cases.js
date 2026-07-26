@@ -2,6 +2,8 @@ window.RECONCILIATION_CASES = {
   propertyJuly: {
     label: "某物业服务公司 · 2026年7月",
     description: "包含正常匹配、银行端未匹配收入、银行端未匹配支出和总账端未匹配记录。",
+    bookBalance: 2500,
+    statementBalance: 6305,
     bank: [
       { id: "B001", date: "2026-07-01", direction: "收入", amount: 5000, counterparty: "A客户", summary: "物业服务费", reference: "BK001" },
       { id: "B002", date: "2026-07-02", direction: "支出", amount: 2000, counterparty: "绿化公司", summary: "支付绿化维护费", reference: "BK002" },

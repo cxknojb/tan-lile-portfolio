@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#09090d">
   <title>银企对账学习站｜从流程到异常判断｜谭理乐</title>
   <link rel="stylesheet" href="./css/style.css">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -28,13 +30,20 @@
       <a href="#knowledge">知识说明</a>
       <a href="#tool">实操工具</a>
       <a href="#results">核对结果</a>
+      <a href="#brs">余额调节表</a>
+      <a href="#case-summary">案例总结</a>
     </nav>
 
-    <a class="home-link" href="../">返回个人主页</a>
+    <div class="nav-resume">
+      <a class="home-link" href="../">返回个人主页</a>
+      <a class="nav-qr" href="https://cxknojb.github.io/tan-lile-portfolio/" target="_blank" rel="noreferrer" aria-label="扫码查看谭理乐个人简历网站">
+        <img src="./assets/portfolio-qr.png" alt="个人简历网站二维码" width="40" height="40">
+      </a>
+    </div>
   </header>
 
   <main id="main-content">
-    <section class="hero" id="scenario" aria-labelledby="hero-title">
+    <section class="hero page is-page-active" id="scenario" aria-labelledby="hero-title">
       <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
@@ -89,16 +98,20 @@
             </div>
           </div>
 
-          <div class="flow-outcomes">
-            <div><img src="./assets/icons/badge-check.svg" alt="" width="18" height="18"><span>已匹配</span><strong>2</strong></div>
-            <div><img src="./assets/icons/circle-alert.svg" alt="" width="18" height="18"><span>待人工复核</span><strong>6</strong></div>
+          <div class="review-notes" data-reveal aria-label="已匹配记录仍需人工复核的说明">
+            <p class="review-notes-label">已匹配 ≠ 已复核：为什么仍要人工把关</p>
+            <ul class="review-notes-list">
+              <li><span class="rn-tag">风控规则</span><span>系统只按方向、金额、日期、摘要判定「能对上」，并不判断业务实质、授权与合规。</span></li>
+              <li><span class="rn-tag">复核要点</span><span>已匹配记录仍需结合回单、合同与凭证，确认入账依据完整、科目与金额无误。</span></li>
+              <li><span class="rn-tag">知识边界</span><span>本站为学习简化版；真实风控还涉及流水号、审批链、异常阈值等更多字段与规则。</span></li>
+            </ul>
           </div>
         </div>
       </div>
       <a class="scroll-cue" href="#process" aria-label="继续查看业务流程"><span></span></a>
     </section>
 
-    <section class="section process-section" id="process" aria-labelledby="process-title">
+    <section class="section process-section page" id="process" aria-labelledby="process-title">
       <div class="container">
         <div class="section-heading heading-row" data-reveal>
           <div><p class="eyebrow"><span></span> BUSINESS PROCESS</p><h2 id="process-title">从两类数据，到两类后续动作</h2></div>
@@ -116,7 +129,7 @@
       </div>
     </section>
 
-    <section class="section case-section" id="case-study" aria-labelledby="case-title">
+    <section class="section case-section page" id="case-study" aria-labelledby="case-title">
       <div class="container">
         <div class="section-heading heading-row" data-reveal>
           <div><p class="eyebrow"><span></span> CASE STUDY</p><h2 id="case-title">某物业服务公司 7 月综合案例</h2></div>
@@ -153,7 +166,7 @@
       </div>
     </section>
 
-    <section class="section knowledge-section" id="knowledge" aria-labelledby="knowledge-title">
+    <section class="section knowledge-section page" id="knowledge" aria-labelledby="knowledge-title">
       <div class="container">
         <div class="section-heading heading-row" data-reveal>
           <div><p class="eyebrow"><span></span> KNOWLEDGE NOTES</p><h2 id="knowledge-title">读懂结果之前，先统一口径</h2></div>
@@ -169,7 +182,7 @@
       </div>
     </section>
 
-    <section class="section tool-section" id="tool" aria-labelledby="tool-title">
+    <section class="section tool-section page" id="tool" aria-labelledby="tool-title">
       <div class="container tool-container">
         <div class="section-heading heading-row heading-light" data-reveal>
           <div><p class="eyebrow eyebrow-light"><span></span> INTERACTIVE LAB</p><h2 id="tool-title">简化对账演示</h2></div>
@@ -212,11 +225,27 @@
           <div class="editor-footer"><span id="ledger-count">5 / 5 条</span><span>每条记录在本次核对中最多匹配一次</span></div>
         </div>
 
-        <div class="rule-strip" data-reveal aria-label="首版匹配规则">
-          <div><span>01</span><strong>方向一致</strong></div><i></i>
-          <div><span>02</span><strong>金额一致</strong></div><i></i>
-          <div><span>03</span><strong>日期更近</strong></div><i></i>
-          <div><span>04</span><strong>摘要辅助</strong></div>
+        <div class="rules-module" data-reveal aria-label="当前匹配规则与说明">
+          <div class="rules-module-head">
+            <p class="eyebrow eyebrow-light"><span></span> MATCHING RULES</p>
+            <h3>当前匹配规则（简化版）</h3>
+            <p>工具按以下 4 个字段，对银行流水与银行存款总账明细做一对一匹配；命中全部即判为「已匹配」。</p>
+          </div>
+
+          <ol class="rule-cards">
+            <li class="rule-card"><span class="rule-no">01</span><div><h4>方向一致</h4><p>银行收入对应总账借方，银行支出对应总账贷方；方向不同不参与匹配。</p></div></li>
+            <li class="rule-card"><span class="rule-no">02</span><div><h4>金额一致</h4><p>两端金额完全相等（精确到分）才视为同一笔；金额不一致直接进入未匹配。</p></div></li>
+            <li class="rule-card"><span class="rule-no">03</span><div><h4>日期容差 ≤ 7 天</h4><p>允许两端记账日期存在最多 7 天差异，以容忍在途、跨期与单据流转时间。</p></div></li>
+            <li class="rule-card"><span class="rule-no">04</span><div><h4>摘要相近（辅助）</h4><p>仅作为排序权重，提升同金额同方向记录的命中精度，并非硬性匹配门槛。</p></div></li>
+          </ol>
+
+          <div class="rule-disclaimer">
+            <img src="./assets/icons/circle-alert.svg" alt="" width="18" height="18">
+            <div>
+              <strong>这是学习用的简化版规则</strong>
+              <p>真实业务场景下的匹配更复杂：除以上字段外，还需比对<strong>银行流水号、凭证号、往来单位、结算方式、审批状态</strong>等更多维度；并涉及一对多 / 多对一匹配、部分核销、容差组合、自动扣款与跨期识别等。本站仅用于理解「匹配 → 复核」的底层逻辑，不能替代企业级对账系统，最终结论仍需结合业务资料人工判断。</p>
+            </div>
+          </div>
         </div>
 
         <div class="run-panel" data-reveal>
@@ -227,7 +256,7 @@
       </div>
     </section>
 
-    <section class="section results-section" id="results" aria-labelledby="results-title">
+    <section class="section results-section page" id="results" aria-labelledby="results-title">
       <div class="container">
         <div class="section-heading heading-row" data-reveal>
           <div><p class="eyebrow"><span></span> RECONCILIATION RESULT</p><h2 id="results-title">核对结果</h2></div>
@@ -274,26 +303,102 @@
       </div>
     </section>
 
-    <section class="section boundary-section" aria-labelledby="boundary-title">
-      <div class="container boundary-layout">
-        <div data-reveal><p class="eyebrow eyebrow-light"><span></span> SCOPE & ROADMAP</p><h2 id="boundary-title">知道工具能做什么，也知道它暂时不能做什么</h2><p>首版把重点放在流程理解和规则解释上，不以功能数量冒充专业深度。</p></div>
-        <div class="boundary-columns" data-reveal>
-          <article><span>当前版本</span><ul><li>完全虚构的 5×5 案例</li><li>浏览器本地编辑与计算</li><li>一对一方向、金额匹配</li><li>两类异常及后续建议</li></ul></article>
-          <article><span>规划中</span><ul><li>日期容差和关键词配置</li><li>一对多与多对一匹配</li><li>本地 Excel 导入导出</li><li>独立余额调节表模块</li></ul></article>
+    <section class="section brs-section page" id="brs" aria-labelledby="brs-title">
+      <div class="container">
+        <div class="section-heading heading-row" data-reveal>
+          <div><p class="eyebrow"><span></span> RECONCILIATION STATEMENT</p><h2 id="brs-title">把未匹配清单，调成一张余额调节表</h2></div>
+          <p>对账的终点是「差异能解释、两边最终一致」——这一步把前面找出的未匹配项，按四类未达账项汇总调节，输出正式交付物。</p>
+        </div>
+
+        <div class="brs-intro" data-reveal>
+          <div class="brs-intro-copy">
+            <p>在「核对结果」里，你已经看到了银行端与账面端的未匹配清单。但财务工作的交付物不是一份清单，而是<strong>解释差异、证明两边账目最终一致</strong>的表——这就是银行存款余额调节表（Bank Reconciliation Statement，简称 BRS）。</p>
+            <p>一句话理解：对账的终点是「余额对不上没关系，调完之后必须相等」。BRS 把未匹配项按四类未达账项汇总调节，输出一张调节后余额相等的正式成果，也是校招会计 / 财务岗最常追问的落地环节。</p>
+          </div>
+          <div class="brs-formula-card">
+            <h3>两栏式调节逻辑</h3>
+            <p class="brs-formula-eq">账面余额 ＋ 银收企未收 − 银付企未付<br>＝ 银行余额 ＋ 企收银未收 − 企付银未付<br>＝ 调节后余额</p>
+            <p class="brs-formula-tip">口诀：企业这边没看到的收 / 付，加 / 减在「企业栏」；银行那边没看到的收 / 付，加 / 减在「银行栏」。调完两边必须相等。</p>
+          </div>
+        </div>
+
+        <div class="brs-subhead-wrap" data-reveal>
+          <p class="eyebrow"><span></span> FOUR CATEGORIES</p>
+          <h3 class="brs-h3">未达账项四分类：当前案例自动归类</h3>
+        </div>
+        <div class="brs-cats" id="brs-cats" data-reveal></div>
+
+        <div class="brs-subhead-wrap" data-reveal>
+          <p class="eyebrow"><span></span> WORKED EXAMPLE</p>
+          <h3 class="brs-h3">调节表演示：基于当前案例数据</h3>
+        </div>
+        <article class="result-table-card brs-statement" data-reveal>
+          <div class="result-table-heading">
+            <div><span class="status-dot"></span><h3>银行存款余额调节表</h3></div>
+            <p>取自当前案例未匹配项自动汇总；期初余额可直接修改，演示从差异到平衡的调节过程。</p>
+          </div>
+          <div class="brs-balance-inputs">
+            <label>企业银行存款日记账余额（元）<input type="number" id="brs-book-balance" min="0" step="100" inputmode="decimal"></label>
+            <label>银行对账单余额（元）<input type="number" id="brs-statement-balance" min="0" step="100" inputmode="decimal"></label>
+          </div>
+          <div class="table-scroll">
+            <table class="result-table brs-statement-table">
+              <thead><tr><th>项目（企业账面）</th><th class="amount-column">金额(元)</th><th>项目（银行对账单）</th><th class="amount-column">金额(元)</th></tr></thead>
+              <tbody id="brs-statement-body"></tbody>
+            </table>
+          </div>
+          <p class="brs-statement-note" id="brs-statement-note"></p>
+        </article>
+
+        <div class="brs-judgement" data-reveal>
+          <div class="brs-subhead-wrap">
+            <p class="eyebrow"><span></span> HOW TO READ IT</p>
+            <h3 class="brs-h3">给学习者的判断要点</h3>
+          </div>
+          <div class="case-learning-grid">
+            <article><span>01</span><strong>调节后余额相等</strong><p>说明当前差异全部可解释，账务实质无误，剩余仅为时间性差异，会随次月单据流转自动消化。</p></article>
+            <article><span>02</span><strong>调节后仍不相等</strong><p>意味着存在漏记、错记或未经授权的收支，必须继续追查——这正是内部控制关注的重点。</p></article>
+            <article><span>03</span><strong>时点快照需滚动重做</strong><p>BRS 是某一时点的余额快照，需按核对周期（如周度）滚动重做，不能一劳永逸。</p></article>
+          </div>
+        </div>
+
+        <div class="brs-context" data-reveal>
+          <div class="brs-context-copy">
+            <p class="eyebrow"><span></span> FROM DEMO TO PRACTICE</p>
+            <h3>周度核对：宏把匹配环节批量跑完</h3>
+            <p>真实工作中，银行流水与银行存款总账的逐笔核对通常<strong>按周滚动</strong>：每周导出两端数据，用 Excel 宏（Macro）批量比对，自动生成「未匹配明细表」，把人工从重复比对中解放出来，专注在差异归类与业务认领上。</p>
+            <p>本站演示的，正是宏所承担的这一段<strong>匹配环节</strong>——只是用网页脚本复现了同样的逻辑，方便交互学习。</p>
+          </div>
+          <div class="brs-context-notes">
+            <article class="brs-note">
+              <span class="brs-note-tag brs-note-tag-demo">本站定位</span>
+              <h4>展示的是匹配演示环节（简化版）</h4>
+              <p>本站以单月虚构数据呈现一对一匹配与结果解读，侧重点在于<strong>知识展示</strong>，而非完整的企业级应用：未包含一对多匹配、Excel 导入导出、权限与审批等生产环节。</p>
+            </article>
+            <article class="brs-note">
+              <span class="brs-note-tag brs-note-tag-brs">BRS 功能定位</span>
+              <h4>把未匹配结果汇总、调节，形成正式交付物</h4>
+              <p>余额调节表是在匹配结果之上的<strong>下一步</strong>：将未匹配明细按四类未达账项汇总，调节两端余额至相等。实务中可<strong>人工编制</strong>，也可由模板 / 宏<strong>自动套算</strong>——但四类归属的判断仍需人工确认。</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section case-summary-section" aria-labelledby="case-summary-title">
+    <section class="section case-summary-section page" id="case-summary" aria-labelledby="case-summary-title">
       <div class="container case-summary-card" data-reveal>
         <div class="case-summary-copy">
           <p class="eyebrow"><span></span> CASE CONCLUSION</p>
           <h2 id="case-summary-title">案例总结</h2>
           <p>本案例以学习为目的，通过完全虚构的银行流水与总账明细，帮助理解方向口径转换、一对一匹配、未匹配项分类以及后续人工复核思路。</p>
-          <p>它展示的是基础交易核对流程，不是正式银行余额调节表，也不能替代对凭证、回单、合同和业务实质的专业判断。</p>
+          <p>前面演示的基础交易核对与余额调节表，均为学习型示例，不能替代对凭证、回单、合同和业务实质的专业判断。</p>
           <div class="case-summary-actions">
             <a class="button summary-primary" href="../">查看个人简历主页</a>
             <a class="button summary-secondary" href="../tax-law-navigator/">继续学习税法知识</a>
+            <a class="case-summary-qr" href="https://cxknojb.github.io/tan-lile-portfolio/" target="_blank" rel="noreferrer" aria-label="扫码查看谭理乐个人简历网站">
+              <img src="./assets/portfolio-qr.png" alt="个人简历网站二维码" width="68" height="68">
+              <span>扫码查看<br>个人简历</span>
+            </a>
           </div>
         </div>
         <div class="case-learning-grid" aria-label="案例学习重点">
