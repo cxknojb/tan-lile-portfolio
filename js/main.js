@@ -1,17 +1,83 @@
 const header = document.querySelector("#site-header");
+const progressBar = document.querySelector("#scroll-progress-bar");
 const navToggle = document.querySelector(".nav-toggle");
 const primaryNav = document.querySelector("#primary-nav");
 const navLinks = [...document.querySelectorAll('.primary-nav a[href^="#"]')];
 const sections = [...document.querySelectorAll("main section[id]")];
 const revealItems = [...document.querySelectorAll("[data-reveal]")];
+const workflowNodes = [...document.querySelectorAll(".workflow-node")];
 const knowledgeNodes = [...document.querySelectorAll(".knowledge-node")];
-const tooltip = document.querySelector("#knowledge-tooltip");
+const rotatingWord = document.querySelector("#rotating-word");
+const cursorGlow = document.querySelector(".cursor-glow");
 const toast = document.querySelector("#toast");
+const emailCopyButton = document.querySelector(".contact-copy-email");
+const downloadNoticeLinks = [...document.querySelectorAll("[data-download-notice]")];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-let toastTimer;
+let scrollFrame = null;
+let toastTimer = null;
 
-function updateHeader() {
-  header?.classList.toggle("is-scrolled", window.scrollY > 24);
+function showToast(message) {
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    toast.classList.remove("is-visible");
+  }, 2200);
+}
+
+function legacyCopy(text) {
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  textarea.style.pointerEvents = "none";
+  document.body.append(textarea);
+  textarea.select();
+
+  let copied = false;
+  try {
+    copied = document.execCommand("copy");
+  } catch {
+    copied = false;
+  }
+
+  textarea.remove();
+  return copied;
+}
+
+async function copyText(text) {
+  let copied = false;
+
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    }
+  } catch {
+    copied = false;
+  }
+
+  if (!copied) copied = legacyCopy(text);
+  showToast(copied ? "邮箱已复制" : "复制失败，请手动复制邮箱");
+}
+
+function updateScrollState() {
+  const scrollTop = window.scrollY;
+  const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const progress = Math.min(100, Math.max(0, (scrollTop / scrollRange) * 100));
+
+  header?.classList.toggle("is-scrolled", scrollTop > 24);
+  if (progressBar) progressBar.style.width = `${progress}%`;
+  scrollFrame = null;
+}
+
+function requestScrollUpdate() {
+  if (scrollFrame !== null) return;
+  scrollFrame = window.requestAnimationFrame(updateScrollState);
 }
 
 function closeNavigation() {
@@ -41,15 +107,47 @@ function setActiveNavigation(sectionId) {
   });
 }
 
-function showToast(message) {
-  if (!toast || !message) return;
-  window.clearTimeout(toastTimer);
-  toast.textContent = message;
-  toast.classList.add("is-visible");
-  toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
+function setRevealDelays() {
+  const groups = [
+    ".experience-grid",
+    ".capability-grid",
+    ".course-project-grid"
+  ];
+
+  groups.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((group) => {
+      [...group.querySelectorAll(":scope > [data-reveal]")].forEach((item, index) => {
+        item.style.setProperty("--reveal-delay", `${Math.min(index * 80, 240)}ms`);
+      });
+    });
+  });
 }
 
-function updateKnowledgeDetail(node) {
+function updateWorkflow(node) {
+  const step = document.querySelector("#workflow-step");
+  const title = document.querySelector("#workflow-title");
+  const detail = document.querySelector("#workflow-detail");
+  const workflowLab = node.closest(".workflow-lab");
+  const activeIndex = workflowNodes.indexOf(node);
+
+  workflowNodes.forEach((item, index) => {
+    const isActive = item === node;
+    item.classList.toggle("is-active", isActive);
+    item.classList.toggle("is-passed", index < activeIndex);
+    item.setAttribute("aria-selected", String(isActive));
+    item.tabIndex = isActive ? 0 : -1;
+  });
+
+  workflowLab?.classList.add("is-updating");
+  window.setTimeout(() => {
+    if (step) step.textContent = `STEP ${node.dataset.step || ""}`;
+    if (title) title.textContent = node.dataset.title || "";
+    if (detail) detail.textContent = node.dataset.detail || "";
+    workflowLab?.classList.remove("is-updating");
+  }, reduceMotion.matches ? 0 : 120);
+}
+
+function updateKnowledge(node) {
   const title = document.querySelector("#knowledge-detail-title");
   const formula = document.querySelector("#knowledge-detail-formula");
   const note = document.querySelector("#knowledge-detail-note");
@@ -65,41 +163,108 @@ function updateKnowledgeDetail(node) {
   if (note) note.textContent = node.dataset.note || "";
 }
 
-function positionTooltip(event) {
-  if (!tooltip || tooltip.hidden) return;
-  const gap = 16;
-  const width = tooltip.offsetWidth;
-  const height = tooltip.offsetHeight;
-  const left = Math.min(event.clientX + gap, window.innerWidth - width - 12);
-  const top = Math.min(event.clientY + gap, window.innerHeight - height - 12);
-  tooltip.style.left = `${Math.max(12, left)}px`;
-  tooltip.style.top = `${Math.max(12, top)}px`;
+function animateCounters(panel) {
+  const counters = [...panel.querySelectorAll("[data-count]")];
+
+  counters.forEach((counter) => {
+    const target = Number(counter.dataset.count || 0);
+    const start = performance.now();
+    const duration = 800;
+
+    function tick(now) {
+      const ratio = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - ratio, 3);
+      counter.textContent = String(Math.round(target * eased)).padStart(2, "0");
+      if (ratio < 1) window.requestAnimationFrame(tick);
+    }
+
+    window.requestAnimationFrame(tick);
+  });
 }
 
-function showKnowledgeTooltip(node, event) {
-  if (!tooltip || window.matchMedia("(hover: none)").matches) return;
-  tooltip.textContent = `${node.dataset.title}｜${node.dataset.formula}`;
-  tooltip.hidden = false;
-  positionTooltip(event);
+function startRotatingWords() {
+  if (!rotatingWord || reduceMotion.matches) return;
+  const words = [
+    "周度银企对账",
+    "未匹配事项核查",
+    "财务分析与业务理解",
+    "税法知识结构化"
+  ];
+  let index = 0;
+
+  window.setInterval(() => {
+    rotatingWord.classList.add("is-changing");
+    window.setTimeout(() => {
+      index = (index + 1) % words.length;
+      rotatingWord.textContent = words[index];
+      rotatingWord.classList.remove("is-changing");
+    }, 260);
+  }, 4000);
 }
 
-function hideKnowledgeTooltip() {
-  if (tooltip) tooltip.hidden = true;
+function setupCursorGlow() {
+  if (!cursorGlow || reduceMotion.matches || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let currentX = targetX;
+  let currentY = targetY;
+
+  window.addEventListener("pointermove", (event) => {
+    targetX = event.clientX;
+    targetY = event.clientY;
+  }, { passive: true });
+
+  function moveGlow() {
+    currentX += (targetX - currentX) * 0.12;
+    currentY += (targetY - currentY) * 0.12;
+    cursorGlow.style.transform = `translate3d(${currentX - 130}px, ${currentY - 130}px, 0)`;
+    window.requestAnimationFrame(moveGlow);
+  }
+
+  window.requestAnimationFrame(moveGlow);
 }
 
-updateHeader();
-window.addEventListener("scroll", updateHeader, { passive: true });
+setRevealDelays();
+updateScrollState();
+startRotatingWords();
+setupCursorGlow();
+
+window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+window.addEventListener("resize", () => {
+  requestScrollUpdate();
+  if (window.innerWidth > 900) closeNavigation();
+});
+
 navToggle?.addEventListener("click", toggleNavigation);
-
-navLinks.forEach((link) => {
-  link.addEventListener("click", closeNavigation);
+navLinks.forEach((link) => link.addEventListener("click", closeNavigation));
+emailCopyButton?.addEventListener("click", () => {
+  copyText(emailCopyButton.dataset.copyText || "");
+});
+downloadNoticeLinks.forEach((link) => {
+  link.addEventListener("click", () => showToast("简历已开始下载"));
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeNavigation();
-    hideKnowledgeTooltip();
-  }
+  if (event.key === "Escape") closeNavigation();
+});
+
+workflowNodes.forEach((node, index) => {
+  node.addEventListener("click", () => updateWorkflow(node));
+  node.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    const direction = event.key === "ArrowRight" ? 1 : -1;
+    const nextNode = workflowNodes[(index + direction + workflowNodes.length) % workflowNodes.length];
+    updateWorkflow(nextNode);
+    nextNode.focus();
+  });
+});
+
+knowledgeNodes.forEach((node) => {
+  node.setAttribute("aria-pressed", String(node.classList.contains("is-active")));
+  node.addEventListener("click", () => updateKnowledge(node));
+  node.addEventListener("focus", () => updateKnowledge(node));
 });
 
 if ("IntersectionObserver" in window) {
@@ -123,104 +288,25 @@ if ("IntersectionObserver" in window) {
       const visibleEntries = entries
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
       if (visibleEntries[0]) setActiveNavigation(visibleEntries[0].target.id);
     },
     { rootMargin: "-22% 0px -58% 0px", threshold: [0.01, 0.2, 0.5] }
   );
 
   sections.forEach((section) => sectionObserver.observe(section));
+
+  const statusPanel = document.querySelector(".status-panel");
+  if (statusPanel && !reduceMotion.matches) {
+    const counterObserver = new IntersectionObserver(
+      (entries, observer) => {
+        if (!entries[0]?.isIntersecting) return;
+        animateCounters(statusPanel);
+        observer.disconnect();
+      },
+      { threshold: 0.45 }
+    );
+    counterObserver.observe(statusPanel);
+  }
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
-
-knowledgeNodes.forEach((node) => {
-  node.setAttribute("aria-pressed", String(node.classList.contains("is-active")));
-  node.addEventListener("click", () => updateKnowledgeDetail(node));
-  node.addEventListener("focus", () => updateKnowledgeDetail(node));
-  node.addEventListener("mouseenter", (event) => showKnowledgeTooltip(node, event));
-  node.addEventListener("mousemove", positionTooltip);
-  node.addEventListener("mouseleave", hideKnowledgeTooltip);
-  node.addEventListener("blur", hideKnowledgeTooltip);
-});
-
-document.querySelectorAll(".placeholder-action").forEach((button) => {
-  button.addEventListener("click", () => showToast(button.dataset.placeholder));
-});
-
-document.querySelectorAll(".knowledge-card").forEach((card) => {
-  card.addEventListener("toggle", () => {
-    if (!card.open) return;
-    document.querySelectorAll(".knowledge-card[open]").forEach((otherCard) => {
-      if (otherCard !== card) otherCard.open = false;
-    });
-  });
-});
-
-document.querySelectorAll("[data-carousel]").forEach((carousel) => {
-  const slides = [...carousel.querySelectorAll(".volunteer-slide")];
-  const dots = [...carousel.querySelectorAll("[data-carousel-dot]")];
-  const previousButton = carousel.querySelector("[data-carousel-prev]");
-  const nextButton = carousel.querySelector("[data-carousel-next]");
-  const currentLabel = carousel.querySelector("[data-carousel-current]");
-  const totalLabel = carousel.querySelector("[data-carousel-total]");
-  const caption = carousel.querySelector("[data-carousel-caption]");
-  let currentIndex = 0;
-  let pointerStartX = null;
-
-  if (totalLabel) totalLabel.textContent = String(slides.length).padStart(2, "0");
-
-  function showSlide(nextIndex) {
-    currentIndex = (nextIndex + slides.length) % slides.length;
-
-    slides.forEach((slide, index) => {
-      const isCurrent = index === currentIndex;
-      slide.classList.toggle("is-current", isCurrent);
-      slide.setAttribute("aria-hidden", String(!isCurrent));
-    });
-
-    dots.forEach((dot, index) => {
-      const isCurrent = index === currentIndex;
-      dot.classList.toggle("is-current", isCurrent);
-      if (isCurrent) dot.setAttribute("aria-current", "true");
-      else dot.removeAttribute("aria-current");
-    });
-
-    if (currentLabel) currentLabel.textContent = String(currentIndex + 1).padStart(2, "0");
-    if (caption) caption.textContent = slides[currentIndex]?.dataset.caption || "";
-  }
-
-  previousButton?.addEventListener("click", () => showSlide(currentIndex - 1));
-  nextButton?.addEventListener("click", () => showSlide(currentIndex + 1));
-
-  dots.forEach((dot) => {
-    dot.addEventListener("click", () => showSlide(Number(dot.dataset.carouselDot)));
-  });
-
-  carousel.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      showSlide(currentIndex - 1);
-    }
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      showSlide(currentIndex + 1);
-    }
-  });
-
-  carousel.addEventListener("pointerdown", (event) => {
-    pointerStartX = event.clientX;
-  });
-
-  carousel.addEventListener("pointerup", (event) => {
-    if (pointerStartX === null) return;
-    const distance = event.clientX - pointerStartX;
-    pointerStartX = null;
-    if (Math.abs(distance) < 48) return;
-    showSlide(currentIndex + (distance < 0 ? 1 : -1));
-  });
-});
-
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 900) closeNavigation();
-});

@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="谭理乐的个人主页，展示财务管理、会计核算、税务管理方向的教育背景、实践经历、专业能力与项目思考。">
-  <meta name="theme-color" content="#09090d">
-  <title>谭理乐｜财务 · 会计 · 税务</title>
+  <meta name="description" content="谭理乐的个人作品集：从财税知识到真实业务流程，展示财务实践、银企对账、税法知识与数字化表达。">
+  <meta name="theme-color" content="#0a0f15">
+  <title>谭理乐｜财务信息流 · 个人作品集</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
 
   <header class="site-header" id="site-header">
     <div class="nav-shell">
@@ -18,7 +20,7 @@
         <span class="brand-mark" aria-hidden="true">TL</span>
         <span class="brand-copy">
           <strong>谭理乐</strong>
-          <small>Finance · Accounting · Taxation</small>
+          <small>FINANCIAL FLOW</small>
         </span>
       </a>
 
@@ -29,20 +31,16 @@
 
       <nav class="primary-nav" id="primary-nav" aria-label="主导航">
         <a href="#home">首页</a>
-        <a href="#about">关于我</a>
-        <a href="#education">教育背景</a>
-        <a href="#experience">实践经历</a>
-        <a href="#skills">能力结构</a>
-        <a href="#projects">项目经历</a>
-        <a href="#knowledge">知识展示</a>
-        <a href="#contact">联系方式</a>
+        <a href="#education">教育</a>
+        <a href="#experience">经历</a>
+        <a href="#projects">作品</a>
+        <a href="#capabilities">能力</a>
+        <a href="#contact">联系</a>
       </nav>
 
       <div class="nav-actions">
         <a class="text-action" href="https://github.com/cxknojb" target="_blank" rel="noreferrer">GitHub</a>
-        <button class="button button-small button-light placeholder-action" type="button" data-placeholder="公开版简历正在整理，暂不提供下载">
-          下载简历
-        </button>
+        <a class="button button-small button-light" href="谭理乐-2027届校园招聘简历-GitHub公开版.pdf" download>下载简历</a>
       </div>
     </div>
   </header>
@@ -52,371 +50,325 @@
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+      <div class="flow-line" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
       <div class="container hero-layout">
-        <div class="hero-copy" data-reveal>
-          <p class="eyebrow eyebrow-light"><span></span> Finance · Accounting · Taxation</p>
-          <h1 id="hero-title">谭理乐</h1>
-          <p class="hero-lead">厦门大学税务硕士，华中科技大学会计本科。</p>
-          <p class="hero-description">
-            关注企业财务管理、会计核算、税务分析与财务数据处理，
-            希望把严谨的财税基础转化为清晰、可靠、可核验的业务支持。
+        <div class="hero-copy">
+          <p class="hero-identity"><span>谭理乐 · TAN LILE</span>2027 届校园招聘</p>
+          <h1 id="hero-title">记录 · 核验 · 分析 · 支持</h1>
+          <p class="hero-dynamic" aria-live="polite">
+            <span>正在关注：</span><strong id="rotating-word">周度银企对账</strong>
           </p>
-
-          <ul class="tag-list" aria-label="核心标签">
-            <li>CPA《税法》</li>
-            <li>Excel 数据处理</li>
-            <li>Python 辅助分析</li>
-            <li>华润置地财务实习</li>
-            <li>财务报表分析</li>
-          </ul>
-
+          <p class="hero-summary">华中科技大学会计本科、厦门大学税务专硕，现于华润万象生活参与物业财务实践。</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#experience">查看经历</a>
-            <button class="button button-ghost placeholder-action" type="button" data-placeholder="公开版简历正在整理，暂不提供下载">
-              下载简历
-            </button>
-          </div>
-
-          <div class="hero-meta" aria-label="求职信息">
-            <div><span>求职方向</span><strong>财务管理 / 会计核算 / 税务管理</strong></div>
-            <div><span>毕业时间</span><strong>2027 年 6 月</strong></div>
+            <a class="button button-primary" href="#projects">进入作品</a>
+            <a class="button button-ghost" href="谭理乐-2027届校园招聘简历-GitHub公开版.pdf" download>下载简历</a>
           </div>
         </div>
 
-        <aside class="hero-profile" data-reveal aria-label="个人概览">
-          <div class="profile-card">
-            <div class="profile-topline">
-              <span>PROFILE / 01</span>
-              <span class="status-dot">求职准备中</span>
-            </div>
-            <div class="portrait-wrap">
-              <img src="assets/images/profile.png" alt="谭理乐证件照" width="118" height="156">
-            </div>
-            <div class="profile-heading">
-              <p>财税复合背景</p>
-              <h2>从核算基础到税务分析</h2>
-            </div>
-            <dl class="profile-stats">
-              <div><dt>教育</dt><dd>会计本科<br>税务硕士</dd></div>
-              <div><dt>证书</dt><dd>CPA 税法<br>CET-4 / 6</dd></div>
-              <div><dt>工具</dt><dd>Excel<br>Python + AI</dd></div>
-            </dl>
+        <aside class="status-panel" data-reveal aria-label="当前状态与个人概览">
+          <div class="status-summary">
+            <span>当前状态 / 求职进度</span>
+            <h2><i></i>华润置地（匠星计划-财务实习生）实习中</h2>
+            <p>参与 2027 届秋招 / 提前批 · 求职方向：财务 / 会计相关岗位</p>
           </div>
-          <div class="profile-orbit orbit-one"><span>ROE</span><small>财务分析</small></div>
-          <div class="profile-orbit orbit-two"><span>Tax</span><small>税务管理</small></div>
-        </aside>
-      </div>
 
-      <a class="scroll-cue" href="#about" aria-label="继续浏览">
-        <span>继续浏览</span>
-        <img src="assets/icons/chevron-down.svg" alt="" width="18" height="18">
-      </a>
-    </section>
-
-    <section class="section section-light" id="about" aria-labelledby="about-title">
-      <div class="container about-layout">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow"><span></span> ABOUT</p>
-          <h2 id="about-title">关于我</h2>
-        </div>
-        <div class="about-copy" data-reveal>
-          <p class="lead-paragraph">
-            具备会计本科与税务硕士复合背景，学习路径从会计核算、财务报表分析，
-            延伸到企业税务管理和财政税收政策分析。
-          </p>
-          <p>
-            我关注大型企业财务流程、财务共享场景，以及 Excel 与 Python 在财务数据整理中的辅助应用。
-            在学习和实践中，我逐渐形成了先确认数据口径、再处理数据、最后复核结果的工作习惯。
-          </p>
-        </div>
-        <aside class="about-note" data-reveal>
-          <span class="note-index">01</span>
-          <p>我希望成为能够理解业务、尊重准则，并善用工具提升基础工作质量的财务从业者。</p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" id="education" aria-labelledby="education-title">
-      <div class="container">
-        <div class="section-heading heading-row" data-reveal>
-          <div>
-            <p class="eyebrow"><span></span> EDUCATION</p>
-            <h2 id="education-title">教育背景</h2>
-          </div>
-          <p>会计核算基础与企业税务视角，构成我的专业主线。</p>
-        </div>
-
-        <div class="education-list">
-          <article class="education-card" data-reveal>
-            <figure class="education-image">
-              <img src="assets/images/xmu-gate.jpg" alt="厦门大学思明校区西校门" width="1920" height="1080" loading="lazy">
-              <figcaption>厦门大学 · 思明校区西校门</figcaption>
-            </figure>
-            <div class="education-content">
-              <div class="education-meta"><span>2024.09 — 2027.06</span><span>全日制硕士研究生</span></div>
-              <div class="school-title" tabindex="0" aria-describedby="xmu-school-intro">
-                <h3>厦门大学</h3>
-                <span class="school-tier">985 · 211</span>
-                <div class="school-tooltip" id="xmu-school-intro" role="tooltip">
-                  <strong>厦门大学 · XMU</strong>
-                  <p>由陈嘉庚先生于 1921 年创办，先后进入“211工程”“985工程”和“双一流”建设高校行列，校训为“自强不息，止于至善”。</p>
-                  <small>悬停简介 · 来源：厦门大学官网</small>
-                </div>
-              </div>
-              <p class="degree">税务专业硕士</p>
-              <p>聚焦企业税务管理、财务分析、税收政策与数据分析，持续建立会计信息与税务判断之间的联系。</p>
-              <ul class="keyword-list"><li>企业税务管理</li><li>财务分析</li><li>税收政策</li><li>数据分析</li></ul>
-              <a class="image-credit" href="https://commons.wikimedia.org/wiki/File:(CHN-Fujian)_Xiamen_University_Siming_Campus_West_Gate_2025-03-20.jpg" target="_blank" rel="noreferrer">图片：S5A-0043 / CC BY 4.0</a>
-            </div>
-          </article>
-
-          <article class="education-card education-card-reverse" data-reveal>
-            <figure class="education-image">
-              <img src="assets/images/hust-gate-day.jpg" alt="华中科技大学正门与主楼轴线" width="700" height="482" loading="lazy">
-              <figcaption>华中科技大学 · 校门与主楼</figcaption>
-            </figure>
-            <div class="education-content">
-              <div class="education-meta"><span>2020.09 — 2024.06</span><span>全日制本科</span></div>
-              <div class="school-title" tabindex="0" aria-describedby="hust-school-intro">
-                <h3>华中科技大学</h3>
-                <span class="school-tier">985 · 211</span>
-                <div class="school-tooltip" id="hust-school-intro" role="tooltip">
-                  <strong>华中科技大学 · HUST</strong>
-                  <p>教育部直属重点综合性大学，国家“211工程”“985工程”建设高校之一，也是首批“双一流”建设高校。</p>
-                  <small>悬停简介 · 来源：华中科技大学官网</small>
-                </div>
-              </div>
-              <p class="degree">会计学学士</p>
-              <p>系统学习会计基础、企业内部控制、财务报表与公司战略，形成对凭证、账簿、报表和经营分析的基础认识。</p>
-              <ul class="keyword-list"><li>会计基础</li><li>企业内部控制</li><li>财务报表</li><li>公司战略</li></ul>
-              <a class="image-credit" href="https://commons.wikimedia.org/wiki/File:Gate_HUST.jpg" target="_blank" rel="noreferrer">图片：Aronchen / Public Domain</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-muted" id="experience" aria-labelledby="experience-title">
-      <div class="container">
-        <div class="section-heading heading-row" data-reveal>
-          <div>
-            <p class="eyebrow"><span></span> EXPERIENCE</p>
-            <h2 id="experience-title">实践经历</h2>
-          </div>
-          <p>从基础资料整理、数据核对到大型企业财务流程观察。</p>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item" data-reveal>
-            <div class="timeline-date"><strong>2026.07 — 2026.10</strong><span>进行中</span></div>
-            <div class="timeline-marker" aria-hidden="true"><span></span></div>
-            <div class="timeline-card">
-              <div class="timeline-heading">
-                <div class="timeline-company">
-                  <span class="company-logo" role="img" aria-label="华润集团品牌标识"></span>
-                  <div>
-                    <p class="company-kicker">2025《财富》世界500强第67位 · 华润集团旗下</p>
-                    <strong class="company-name">华润置地 · 匠星计划</strong>
-                    <h3>财务实习生（物业方向）</h3>
-                  </div>
-                </div>
-                <span class="status-badge">在岗实践</span>
-              </div>
-              <ul>
-                <li>接触银行流水、银行存款日记账与总账明细的匹配核对流程，协助整理未匹配交易及异常流水。</li>
-                <li>协助进行 Excel 数据汇总、模板处理与基础核验，了解大型企业财务共享业务流程。</li>
-                <li>学习物业行业增值税、企业所得税相关资料的整理逻辑，以及物业服务与水电代收场景的基础税务处理。</li>
-              </ul>
-              <a class="experience-project-link" href="bank-reconciliation/"><span>个人延伸作品 · 使用完全虚构数据</span><strong>查看银行流水与总账明细对账演示</strong><img src="assets/icons/external-link.svg" alt="" width="16" height="16"></a>
-            </div>
-          </article>
-
-          <article class="timeline-item" data-reveal>
-            <div class="timeline-date"><strong>2023.07 — 2023.08</strong><span>会计实践</span></div>
-            <div class="timeline-marker" aria-hidden="true"><span></span></div>
-            <div class="timeline-card">
-              <div class="timeline-heading">
-                <div><p>天惠工程咨询有限公司</p><h3>会计实习生</h3></div>
-              </div>
-              <ul>
-                <li>参与原始凭证归类、基础记账凭证录入和财务资料整理。</li>
-                <li>了解凭证、账簿与基础财务报表之间的处理逻辑，建立规范归档与数据核对意识。</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-
-        <article class="volunteer-card" data-reveal>
-          <div class="volunteer-copy">
-            <div class="volunteer-kicker">
-              <p class="eyebrow"><span></span> CAMPUS SERVICE</p>
-              <span aria-hidden="true">03</span>
-            </div>
-            <h3>厦门大学校园志愿服务</h3>
-            <p>参与校园开放、学院学术活动及外校来宾接待等志愿工作，在不同场景中提供现场支持。</p>
-            <ul class="volunteer-service-list">
-              <li><strong>校园参观服务</strong><span>为游客介绍主要景点与参观路线，协助整理校园电动车停放秩序。</span></li>
-              <li><strong>学术会议支持</strong><span>协助会场秩序维护、流程衔接和基础事务处理，保障会议环节顺畅运行。</span></li>
-              <li><strong>外校来宾接待</strong><span>为其他高校来宾提供酒店入住办理协助，并引导前往会场与餐厅。</span></li>
+          <div class="status-focus">
+            <span>近期工作</span>
+            <ul>
+              <li>周度银企对账</li>
+              <li>未匹配事项核查</li>
+              <li>财务档案管理</li>
             </ul>
-            <p class="volunteer-note">这些工作让我更重视耐心沟通、现场观察、流程意识和服务细节。</p>
           </div>
 
-          <div class="volunteer-carousel" data-carousel tabindex="0" role="region" aria-roledescription="轮播图" aria-label="厦门大学校园志愿服务照片">
-            <div class="carousel-track">
-              <figure class="volunteer-slide is-current" data-caption="校园开放期间的志愿服务现场" aria-hidden="false">
-                <img src="assets/images/volunteer-plaza.jpg" alt="厦门大学校园志愿服务现场" width="1920" height="1080" loading="lazy">
-              </figure>
-              <figure class="volunteer-slide" data-caption="校门附近的现场秩序维护" aria-hidden="true">
-                <img src="assets/images/volunteer-campus.jpg" alt="厦门大学校门附近的志愿服务区域" width="1706" height="1279" loading="lazy">
-              </figure>
-              <figure class="volunteer-slide" data-caption="志愿服务期间的荧光马甲" aria-hidden="true">
-                <img src="assets/images/volunteer-detail.jpg" alt="志愿服务期间的荧光志愿马甲" width="1920" height="1080" loading="lazy">
-              </figure>
+          <dl class="status-stats">
+            <div>
+              <dd>华科会计本科</dd>
+              <dt>会计核算与财务分析基础</dt>
             </div>
-
-            <div class="carousel-shade" aria-hidden="true"></div>
-            <button class="carousel-arrow carousel-arrow-prev" type="button" data-carousel-prev data-testid="volunteer-carousel-prev" aria-label="查看上一张志愿服务照片">
-              <span aria-hidden="true">←</span>
-            </button>
-            <button class="carousel-arrow carousel-arrow-next" type="button" data-carousel-next data-testid="volunteer-carousel-next" aria-label="查看下一张志愿服务照片">
-              <span aria-hidden="true">→</span>
-            </button>
-
-            <div class="carousel-meta" aria-live="polite">
-              <span class="carousel-count"><strong data-carousel-current>01</strong><i>/</i><span data-carousel-total>03</span></span>
-              <p data-carousel-caption>校园开放期间的志愿服务现场</p>
+            <div>
+              <dd>厦大税务硕士</dd>
+              <dt>企业税务与政策分析视角</dt>
             </div>
-
-            <div class="carousel-dots" aria-label="选择志愿服务照片">
-              <button class="is-current" type="button" data-carousel-dot="0" aria-label="查看第 1 张照片" aria-current="true"></button>
-              <button type="button" data-carousel-dot="1" aria-label="查看第 2 张照片"></button>
-              <button type="button" data-carousel-dot="2" aria-label="查看第 3 张照片"></button>
+            <div>
+              <dd>CPA《税法》</dd>
+              <dt>已通过专业阶段单科考试</dt>
             </div>
+            <div>
+              <dd>CET-4 · CET-6</dd>
+              <dt>已通过英语四六级考试</dt>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="ticker" aria-label="专业方向">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>BANK RECONCILIATION</span><i>·</i><span>FINANCIAL ANALYSIS</span><i>·</i><span>TAX LAW</span><i>·</i><span>EXCEL &amp; PYTHON</span><i>·</i><span>AI APPLICATION</span><i>·</i><span>BUSINESS SUPPORT</span><i>·</i>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span>BANK RECONCILIATION</span><i>·</i><span>FINANCIAL ANALYSIS</span><i>·</i><span>TAX LAW</span><i>·</i><span>EXCEL &amp; PYTHON</span><i>·</i><span>AI APPLICATION</span><i>·</i><span>BUSINESS SUPPORT</span><i>·</i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section education-section" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-intro section-intro-stacked" data-reveal>
+          <div>
+            <p class="section-index">01 / EDUCATION</p>
+            <h2 id="education-title">从会计基础，走向税务与业务理解。</h2>
+            <p class="section-summary">华中科技大学会计学学士 · 厦门大学税务专业硕士</p>
+          </div>
+        </div>
+
+        <div class="education-path">
+          <article class="education-story" data-reveal>
+            <figure>
+              <img src="assets/images/hust-campus-logo.jpg" alt="华中科技大学校名石、主楼与国旗" width="2048" height="1230" loading="lazy">
+              <figcaption><span>2020 - 2024</span><strong>从凭证、报表到企业经营理解</strong></figcaption>
+            </figure>
+            <div>
+              <p>本科阶段</p>
+              <h3>华中科技大学</h3>
+              <strong>会计学学士 · 985 / 211</strong>
+              <span>系统学习会计、税制与税务、企业内部控制、公司战略与风险管理，建立会计核算和财务分析基础。</span>
+            </div>
+          </article>
+
+          <div class="path-bridge" aria-hidden="true">
+            <span><strong>会计核算基础</strong><small>ACCOUNTING</small></span><i></i><b>→</b><i></i><span><strong>企业税务与分析视角</strong><small>TAXATION &amp; ANALYSIS</small></span>
+          </div>
+
+          <article class="education-story education-story-reverse" data-reveal>
+            <figure>
+              <img src="assets/images/xmu-gate.jpg" alt="厦门大学思明校区西校门与校名标识" width="1920" height="1080" loading="lazy">
+              <figcaption><span>2024 - 2027</span><strong>从税法知识到政策分析与数据模型</strong></figcaption>
+            </figure>
+            <div>
+              <p>硕士阶段</p>
+              <h3>厦门大学</h3>
+              <strong>税务专业硕士 · 985 / 211</strong>
+              <span>聚焦企业税务管理、财务分析和税收政策，训练数据处理、结果核验与报告表达能力。</span>
+            </div>
+          </article>
+        </div>
+
+        <aside class="about-brief" data-reveal>
+          <p>我的工作习惯</p>
+          <strong>先确认口径，再整理数据；先核验结果，再输出判断。</strong>
+          <span>希望成为能够理解业务、尊重准则，并善用工具提升基础工作质量的财务从业者。</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section experience-section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <div>
+            <p class="section-index">02 / EXPERIENCE</p>
+            <h2 id="experience-title">把财务工作拆成可以理解的流程。</h2>
+          </div>
+          <p>华润万象生活财务实习 · 天惠工程咨询会计实习</p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="practice-card practice-card-primary" data-reveal>
+            <div class="practice-meta"><span>2026.07 - 至今</span><strong>在岗实践</strong></div>
+            <p class="practice-company">华润万象生活（华润置地旗下）｜匠星计划</p>
+            <h3>财务实习生（物业方向）</h3>
+            <ul>
+              <li>参与周度银行流水与银行存款科目总账明细核对，整理银行流水及三栏式总账明细，使用宏工具生成未匹配结果表。</li>
+              <li>根据未匹配结果开展初步核查，区分需业务部门认领的收入流水与工资、利息等内部处理事项。</li>
+              <li>参与记账凭证、银行回单、年报等资料整理，了解档案查阅申请、审批、催还及归档流程。</li>
+            </ul>
+          </article>
+
+          <article class="practice-card" data-reveal>
+            <div class="practice-meta"><span>2023.07 - 2023.08</span><strong>会计实践</strong></div>
+            <p class="practice-company">天惠工程咨询有限公司</p>
+            <h3>会计实习生</h3>
+            <ul>
+              <li>协助区分归类会计原始凭证、录入基础记账凭证并整理财务资料。</li>
+              <li>理解凭证到账簿、报表的基础处理逻辑，建立规范归档与数据核对意识。</li>
+            </ul>
+            <div class="practice-tags"><span>凭证整理</span><span>基础录入</span><span>档案规范</span></div>
+          </article>
+        </div>
+
+        <article class="workflow-lab" data-reveal>
+          <div class="workflow-heading">
+            <div><span>WORKFLOW / 01</span><h3>周度银企对账工作流</h3></div>
+            <p>点击任一节点，查看这一步在真实工作中的作用。</p>
+          </div>
+          <div class="workflow-nodes" role="tablist" aria-label="银企对账工作步骤">
+            <button class="workflow-node is-active" type="button" role="tab" aria-selected="true" data-step="01" data-title="银行流水导出" data-detail="从网银或既定渠道取得周度银行流水，确认账户、日期区间和字段口径，为后续核对准备原始数据。"><span>01</span><strong>银行流水导出</strong></button>
+            <button class="workflow-node" type="button" role="tab" aria-selected="false" data-step="02" data-title="银行存款科目总账明细导出" data-detail="从财务系统取得银行存款科目三栏式总账明细，确认核对期间与银行账户的对应关系。"><span>02</span><strong>银行存款科目<br>总账明细导出</strong></button>
+            <button class="workflow-node" type="button" role="tab" aria-selected="false" data-step="03" data-title="模板整理" data-detail="按统一模板整理日期、摘要、金额等关键字段，处理格式差异，使两侧数据具备可比性。"><span>03</span><strong>模板整理</strong></button>
+            <button class="workflow-node" type="button" role="tab" aria-selected="false" data-step="04" data-title="宏工具核对" data-detail="运行既定宏工具完成基础匹配，并分别生成未匹配流水表和未匹配总账明细表。"><span>04</span><strong>宏工具核对</strong></button>
+            <button class="workflow-node" type="button" role="tab" aria-selected="false" data-step="05" data-title="未匹配事项核查" data-detail="结合摘要、金额和业务背景开展初步核查，区分需业务部门认领的收入流水与工资、利息等内部集中处理事项。"><span>05</span><strong>未匹配事项核查</strong></button>
+            <button class="workflow-node" type="button" role="tab" aria-selected="false" data-step="06" data-title="认领与月末汇总" data-detail="整理未认领流水并跟进业务部门反馈；对内部处理事项按既定流程归集，为后续月末处理提供依据。"><span>06</span><strong>认领 / 月末汇总</strong></button>
+          </div>
+          <div class="workflow-detail" role="tabpanel" aria-live="polite">
+            <span id="workflow-step">STEP 01</span>
+            <h4 id="workflow-title">银行流水导出</h4>
+            <p id="workflow-detail">从网银或既定渠道取得周度银行流水，确认账户、日期区间和字段口径，为后续核对准备原始数据。</p>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="skills" aria-labelledby="skills-title">
+    <section class="section projects-section" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <div class="section-heading heading-row" data-reveal>
-          <div><p class="eyebrow"><span></span> CAPABILITIES</p><h2 id="skills-title">能力结构</h2></div>
-          <p>围绕核算、税务、分析与数据处理形成基础能力框架。</p>
+        <div class="section-intro section-intro-dark" data-reveal>
+          <div>
+            <p class="section-index">03 / PROJECTS</p>
+            <h2 id="projects-title">把流程和知识做成可以进入的作品。</h2>
+          </div>
+          <p>银企对账学习站 · 税法知识导航站 · 财务分析 · ERP 模拟</p>
         </div>
 
-        <div class="skill-grid">
-          <article class="skill-card" data-reveal>
-            <img src="assets/icons/calculator.svg" alt="" width="26" height="26">
-            <span class="card-index">01</span><h3>财务核算基础</h3>
-            <p>理解原始凭证、记账凭证、账簿与财务报表之间的基础衔接关系，重视资料规范与结果复核。</p>
-            <ul><li>凭证与资料整理</li><li>银行流水基础核对</li><li>报表结构理解</li></ul>
+        <article class="project-showcase" data-reveal>
+          <a class="browser-preview" href="bank-reconciliation/" aria-label="进入银企对账学习站">
+            <div class="browser-bar"><i></i><i></i><i></i><span>https://cxknojb.github.io/tan-lile-portfolio/bank-reconciliation/</span></div>
+            <div class="browser-screen">
+              <img src="assets/images/bank-reconciliation-preview.png" alt="银企对账学习站线上页面预览" width="1425" height="891" loading="lazy">
+            </div>
+          </a>
+          <div class="project-copy">
+            <p class="project-number">PROJECT 01</p>
+            <h3>银企对账学习站</h3>
+            <p class="project-subtitle">银行流水与总账明细核对</p>
+            <p>从银行流水与总账明细的数据关系出发，展示匹配规则、未匹配项分类与后续认领核查流程。</p>
+            <dl>
+              <div><dt>综合案例</dt><dd>用完全虚构的数据拆解完整核对过程</dd></div>
+              <div><dt>结果输出</dt><dd>区分未匹配流水与未匹配总账明细</dd></div>
+              <div><dt>业务延伸</dt><dd>说明认领、内部处理与后续复核逻辑</dd></div>
+            </dl>
+            <a class="project-button" href="bank-reconciliation/">进入学习站 <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-showcase project-showcase-reverse" data-reveal>
+          <a class="browser-preview" href="tax-law-navigator/" aria-label="进入税法知识导航站">
+            <div class="browser-bar"><i></i><i></i><i></i><span>https://cxknojb.github.io/tan-lile-portfolio/tax-law-navigator/</span></div>
+            <div class="browser-screen">
+              <img src="assets/images/tax-law-preview.png" alt="税法知识导航站线上页面预览" width="1425" height="891" loading="lazy">
+            </div>
+          </a>
+          <div class="project-copy">
+            <p class="project-number">PROJECT 02</p>
+            <h3>税法知识导航站</h3>
+            <p class="project-subtitle">重点税种 · 核心公式 · 基础计算</p>
+            <p>围绕重点税种建立学习入口，用知识卡片、核心公式和基础计算逻辑整理容易混淆的判断节点。</p>
+            <dl>
+              <div><dt>税种地图</dt><dd>集中整理增值税、企业所得税、个人所得税与消费税</dd></div>
+              <div><dt>计算工具</dt><dd>展示核心公式、判断节点与基础计算逻辑</dd></div>
+              <div><dt>业务延伸</dt><dd>从税法概念延伸至申报节点和业务案例</dd></div>
+            </dl>
+            <a class="project-button" href="tax-law-navigator/">进入导航站 <span>↗</span></a>
+          </div>
+        </article>
+
+        <div class="course-project-heading" data-reveal>
+          <p>PROJECT 03—04 / COLLABORATION</p>
+          <h3>校内合作项目</h3>
+        </div>
+
+        <div class="course-project-grid">
+          <article class="course-project-card" data-reveal>
+            <div class="course-project-visual report-visual" aria-hidden="true">
+              <div class="course-visual-top"><span>FINANCIAL REPORT</span><b>2021</b></div>
+              <strong>ROE</strong>
+              <div class="roe-factors">
+                <span>销售净利率</span><i>×</i><span>总资产周转率</span><i>×</i><span>权益乘数</span>
+              </div>
+              <div class="factor-bars"><i></i><i></i><i></i></div>
+            </div>
+            <div class="course-project-copy">
+              <p class="project-number">PROJECT 03</p>
+              <h3>万科财务报表分析</h3>
+              <p class="project-subtitle">杜邦体系 · 关键指标 · 行业周期</p>
+              <p>从 ROE 向盈利、周转和杠杆逐层拆解，并结合行业环境理解指标变化与经营含义。</p>
+            </div>
           </article>
-          <article class="skill-card" data-reveal>
-            <img src="assets/icons/landmark.svg" alt="" width="26" height="26">
-            <span class="card-index">02</span><h3>税务管理基础</h3>
-            <p>围绕企业经营场景理解主要税种，关注会计处理、纳税资料与政策口径之间的关系。</p>
-            <ul><li>增值税基础</li><li>企业所得税基础</li><li>CPA《税法》已通过</li></ul>
-          </article>
-          <article class="skill-card" data-reveal>
-            <img src="assets/icons/chart-line.svg" alt="" width="26" height="26">
-            <span class="card-index">03</span><h3>财务分析能力</h3>
-            <p>能够使用杜邦分析与常见财务指标，从盈利、偿债、营运和资本结构角度阅读企业报表。</p>
-            <ul><li>财务指标拆解</li><li>行业与周期结合</li><li>结论与图表表达</li></ul>
-          </article>
-          <article class="skill-card" data-reveal>
-            <img src="assets/icons/database.svg" alt="" width="26" height="26">
-            <span class="card-index">04</span><h3>数据处理能力</h3>
-            <p>熟悉 Excel 常用函数和数据透视表，掌握 Python 基础，可结合 AI 工具辅助数据清洗与多表合并。</p>
-            <ul><li>VLOOKUP / 数据透视表</li><li>Python 基础</li><li>AI 辅助整理与核验</li></ul>
+
+          <article class="course-project-card" data-reveal>
+            <div class="course-project-visual erp-visual" aria-hidden="true">
+              <div class="course-visual-top"><span>ERP SIMULATION</span><b>2023</b></div>
+              <div class="erp-process">
+                <span>采购</span><i>→</i><span>入库</span><i>→</i><span>销售</span><i>→</i><span>财务核算</span>
+              </div>
+              <div class="erp-tags"><span>BOM 维护</span><span>期初科目录入</span><span>基础资料维护</span></div>
+            </div>
+            <div class="course-project-copy">
+              <p class="project-number">PROJECT 04</p>
+              <h3>金蝶 ERP 企业经营模拟</h3>
+              <p class="project-subtitle">采购 · 仓储 · 销售 · 财务核算</p>
+              <p>在主要业务模块中完成模拟操作，观察业务单据、基础资料与财务核算结果之间的衔接。</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-dark" id="projects" aria-labelledby="projects-title">
+    <section class="section capability-section" id="capabilities" aria-labelledby="capabilities-title">
       <div class="container">
-        <div class="section-heading heading-row heading-light" data-reveal>
-          <div><p class="eyebrow eyebrow-light"><span></span> PROJECTS</p><h2 id="projects-title">项目经历</h2></div>
-          <p>本科阶段的课程实践，以及正在推进的个人作品方向。</p>
+        <div class="section-intro" data-reveal>
+          <div>
+            <p class="section-index">04 / CAPABILITIES</p>
+            <h2 id="capabilities-title">从基础能力，到形成判断。</h2>
+          </div>
+          <p>会计核算 · 税务基础 · 财务分析 · 数据处理</p>
         </div>
 
-        <div class="project-grid">
-          <article class="project-card project-card-featured" data-reveal>
-            <div class="project-top"><span>FINANCIAL ANALYSIS</span><span>2021.03 — 2021.04</span></div>
-            <h3>万科财务报表分析项目</h3>
-            <p>使用杜邦体系与关键指标阅读万科财务报表，结合行业周期和宏观环境，讨论盈利能力、偿债能力、经营效率与潜在风险。</p>
-            <ul><li>杜邦分析体系</li><li>关键指标对标</li><li>行业环境结合</li></ul>
-            <a href="#knowledge" class="project-link">查看知识延伸 <img src="assets/icons/external-link.svg" alt="" width="16" height="16"></a>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-top"><span>ERP SIMULATION</span><span>2023.05 — 2023.06</span></div>
-            <h3>金蝶企业经营模拟实验</h3>
-            <p>在金蝶 ERP 中完成采购、销售、仓储模块的模拟操作，接触 BOM 单、期初科目录入、资料维护及报表生成。</p>
-            <ul><li>业务流程衔接</li><li>基础资料维护</li><li>业财关系观察</li></ul>
-          </article>
-        </div>
-
-        <div class="planned-heading" data-reveal><span>个人作品与后续规划</span></div>
-        <div class="planned-grid">
-          <article class="planned-card planned-card-active" data-reveal><span>学习站</span><h3>银企对账学习站</h3><p>以虚构案例讲解一对一匹配、异常分类与后续人工复核思路。</p><a class="planned-link" href="bank-reconciliation/">进入学习 <img src="assets/icons/external-link.svg" alt="" width="15" height="15"></a></article>
-          <article class="planned-card planned-card-active" data-reveal><span>学习站</span><h3>税法知识学习站</h3><p>用税种地图、知识卡片和计算练习梳理常见税种与业务判断。</p><a class="planned-link" href="tax-law-navigator/">进入学习 <img src="assets/icons/external-link.svg" alt="" width="15" height="15"></a></article>
-          <article class="planned-card" data-reveal><span>规划中</span><h3>基础会计分录知识卡片</h3><p>围绕常见业务场景梳理分录逻辑，并说明报表影响。</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section knowledge-section" id="knowledge" aria-labelledby="knowledge-title">
-      <div class="container">
-        <div class="section-heading heading-row" data-reveal>
-          <div><p class="eyebrow"><span></span> KNOWLEDGE</p><h2 id="knowledge-title">知识展示</h2></div>
-          <p>从财务分析课程项目延伸出的核心知识点。</p>
+        <div class="capability-grid">
+          <article data-reveal><div class="capability-icon"><img src="assets/icons/calculator.svg" alt="" width="28" height="28"><span>01</span></div><h3>核算与流程</h3><p>会计核算、财务资料归档、银行流水基础核对，重视原始数据和资料规范。</p><div class="capability-tags"><span>银企对账</span><span>资料归档</span></div></article>
+          <article data-reveal><div class="capability-icon"><img src="assets/icons/landmark.svg" alt="" width="28" height="28"><span>02</span></div><h3>税务基础</h3><p>理解增值税、企业所得税等重点税种基础框架，已通过 CPA《税法》科目。</p><div class="capability-tags"><span>重点税种</span><span>CPA 税法</span></div></article>
+          <article data-reveal><div class="capability-icon"><img src="assets/icons/chart-line.svg" alt="" width="28" height="28"><span>03</span></div><h3>分析与业务</h3><p>具备财务报表分析、经营指标拆解和数据处理基础，关注财务数据在业务支持中的应用。</p><div class="capability-tags"><span>杜邦分析</span><span>指标拆解</span></div></article>
+          <article data-reveal><div class="capability-icon"><img src="assets/icons/database.svg" alt="" width="28" height="28"><span>04</span></div><h3>工具与表达</h3><p>Excel、Python、GAMS 基础应用，可结合 AI 工具完成数据清洗、多表合并与结果核验。</p><div class="capability-tags"><span>Excel / Python</span><span>AI 辅助</span></div></article>
         </div>
 
         <article class="dupont-panel" data-reveal>
-          <div class="knowledge-panel-heading">
-            <div><span class="panel-label">INTERACTIVE MAP / 01</span><h3>杜邦分析体系</h3></div>
-            <p>移动鼠标或点击指标，查看公式、含义和分析提示。</p>
+          <div class="knowledge-heading">
+            <div><span>INTERACTIVE MAP / 01</span><h3>杜邦分析体系</h3></div>
+            <p>点击指标，查看公式、含义与分析提示。</p>
           </div>
-
           <div class="knowledge-workspace">
             <div class="dupont-map" aria-label="杜邦分析知识图谱">
-              <div class="graph-root-wrap">
-                <button class="knowledge-node node-root is-active" type="button"
-                  data-title="净资产收益率（ROE）"
-                  data-formula="ROE = 净利润 ÷ 平均股东权益"
-                  data-note="衡量股东投入资本获得回报的效率。ROE 较高并不一定只来自盈利改善，也可能来自更高的财务杠杆，因此需要继续向下拆解。">
-                  <small>核心结果指标</small><strong>ROE</strong><span>净资产收益率</span>
-                </button>
-              </div>
-
-              <div class="graph-connector"><span>拆解为</span></div>
-
-              <div class="graph-branches">
+              <button class="knowledge-node node-root is-active" type="button"
+                data-title="净资产收益率（ROE）"
+                data-formula="ROE = 净利润 ÷ 平均股东权益"
+                data-note="衡量股东投入资本获得回报的效率。ROE 较高并不一定只来自盈利改善，也可能来自更高的财务杠杆，因此需要继续向下拆解。">
+                <small>核心结果指标</small><strong>ROE</strong><span>净资产收益率</span>
+              </button>
+              <div class="dupont-connector"><span>拆解为</span></div>
+              <div class="dupont-branches">
                 <button class="knowledge-node" type="button"
                   data-title="销售净利率"
                   data-formula="销售净利率 = 净利润 ÷ 营业收入"
-                  data-note="反映每一元营业收入最终转化为净利润的比例。分析时可继续关注毛利率、期间费用、资产减值与所得税等因素。">
+                  data-note="反映每一元营业收入最终转化为净利润的比例。可继续关注毛利率、期间费用、资产减值与所得税等因素。">
                   <small>盈利能力</small><strong>销售净利率</strong><span>净利润 / 营业收入</span>
                 </button>
-                <span class="multiply" aria-hidden="true">×</span>
+                <b aria-hidden="true">×</b>
                 <button class="knowledge-node" type="button"
                   data-title="总资产周转率"
                   data-formula="总资产周转率 = 营业收入 ÷ 平均总资产"
-                  data-note="反映企业使用资产创造收入的效率。分析时需要结合行业特征，并观察存货、应收账款和固定资产等项目。">
+                  data-note="反映企业使用资产创造收入的效率，需要结合行业特征，并观察存货、应收账款和固定资产等项目。">
                   <small>运营效率</small><strong>总资产周转率</strong><span>营业收入 / 平均总资产</span>
                 </button>
-                <span class="multiply" aria-hidden="true">×</span>
+                <b aria-hidden="true">×</b>
                 <button class="knowledge-node" type="button"
                   data-title="权益乘数"
                   data-formula="权益乘数 = 平均总资产 ÷ 平均股东权益"
-                  data-note="反映资产中由股东权益支持的程度，是观察财务杠杆的重要入口。权益乘数上升可能推高 ROE，也会带来更高的偿债压力。">
+                  data-note="反映资产中由股东权益支持的程度。权益乘数上升可能推高 ROE，也会带来更高的偿债压力。">
                   <small>资本结构</small><strong>权益乘数</strong><span>平均总资产 / 平均股东权益</span>
                 </button>
               </div>
             </div>
-
             <aside class="knowledge-detail" aria-live="polite">
               <span>当前节点</span>
               <h4 id="knowledge-detail-title">净资产收益率（ROE）</h4>
@@ -425,45 +377,36 @@
             </aside>
           </div>
         </article>
-
-        <div class="knowledge-card-grid">
-          <details class="knowledge-card" data-reveal>
-            <summary><span><small>02</small>银行对账基础</span><img src="assets/icons/chevron-down.svg" alt="" width="20" height="20"></summary>
-            <div><p>企业账面余额与银行对账单余额出现时间性差异时，需要识别未达账项：</p><ul><li>银行已收、企业未收</li><li>银行已付、企业未付</li><li>企业已收、银行未收</li><li>企业已付、银行未付</li></ul><p>完成分类后编制余额调节表，但调节表本身不直接替代会计凭证。</p></div>
-          </details>
-          <details class="knowledge-card" data-reveal>
-            <summary><span><small>03</small>税务知识框架</span><img src="assets/icons/chevron-down.svg" alt="" width="20" height="20"></summary>
-            <div><p>企业常见税务事项可先按税种建立资料与判断框架：</p><ul><li>增值税：应税行为、纳税人身份、销项与进项</li><li>企业所得税：收入、扣除、税会差异与优惠</li><li>个人所得税：所得项目、扣除与代扣代缴</li><li>附加税费：计税依据与适用比例</li></ul><p>实际处理应以当期有效政策和具体业务事实为准。</p></div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-muted life-section" aria-labelledby="life-title">
-      <div class="container">
-        <div class="section-heading heading-row" data-reveal>
-          <div><p class="eyebrow"><span></span> BEYOND CAMPUS</p><h2 id="life-title">校园之外</h2></div>
-          <p>校园、志愿服务与旅行中的日常记录。</p>
-        </div>
-        <div class="photo-strip">
-          <figure data-reveal><img src="assets/images/xmu-stadium.jpg" alt="厦门大学校园操场与双子塔远景" width="1706" height="1279" loading="lazy"><figcaption><strong>厦大日常</strong><span>校园与城市相邻</span></figcaption></figure>
-          <figure data-reveal><img src="assets/images/east-lake-sunset.jpg" alt="武汉东湖傍晚风景" width="1706" height="1279" loading="lazy"><figcaption><strong>东湖傍晚</strong><span>在华科附近散步时记录</span></figcaption></figure>
-          <figure data-reveal><img src="assets/images/yili-river.jpg" alt="谭理乐在伊犁河旁的旅行照片" width="1706" height="1279" loading="lazy"><figcaption><strong>伊犁河畔</strong><span>来自新疆伊犁的生活记忆</span></figcaption></figure>
-        </div>
       </div>
     </section>
 
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="container contact-layout">
-        <div data-reveal>
-          <p class="eyebrow eyebrow-light"><span></span> CONTACT</p>
-          <h2 id="contact-title">期待一份能够长期学习、<br>认真积累的财务工作。</h2>
+        <div class="contact-copy" data-reveal>
+          <p class="section-index section-index-light">05 / CONTACT</p>
+          <h2 id="contact-title"><span>期待进入财务体系，</span><span>继续把基础工作做实。</span></h2>
+          <p>关注财务 / 会计相关岗位，也期待在核算、分析、财务 BP 与数据处理方向持续成长。</p>
+          <div class="contact-status">
+            <span><i></i>暑期实习中</span>
+            <span>参与 2027 届秋招 / 提前批</span>
+          </div>
         </div>
-        <div class="contact-card" data-reveal>
-          <a href="mailto:3266362910@qq.com"><span>邮箱</span><strong>3266362910@qq.com</strong><img src="assets/icons/external-link.svg" alt="" width="18" height="18"></a>
-          <a class="contact-row" href="https://github.com/cxknojb" target="_blank" rel="noreferrer"><span>GitHub</span><strong>github.com/cxknojb</strong><img src="assets/icons/github-mark.svg" alt="" width="18" height="18"></a>
-          <button class="contact-row placeholder-action" type="button" data-placeholder="公开版简历正在整理，暂不提供下载"><span>简历下载</span><strong>公开版整理中</strong><img src="assets/icons/file-down.svg" alt="" width="18" height="18"></button>
-          <div class="contact-row"><span>求职方向</span><strong>财务管理 / 会计核算 / 税务管理</strong></div>
+
+        <div class="contact-panel" data-reveal>
+          <div class="contact-panel-heading">
+            <span>CONTACT DETAILS</span>
+            <h3>联系与访问</h3>
+          </div>
+          <div class="contact-links">
+            <button class="contact-link contact-copy-email" type="button" data-copy-text="3266362910@qq.com"><span>邮箱</span><strong>3266362910@qq.com</strong><b>复制</b></button>
+            <a class="contact-link" href="https://github.com/cxknojb" target="_blank" rel="noreferrer"><span>GitHub</span><strong>github.com/cxknojb</strong><b>↗</b></a>
+            <a class="contact-link" href="谭理乐-2027届校园招聘简历-GitHub公开版.pdf" download data-download-notice><span>简历下载</span><strong>GitHub 公开版 PDF</strong><b>↓</b></a>
+            <a class="contact-link" href="https://cxknojb.github.io/tan-lile-portfolio/" target="_blank" rel="noreferrer"><span>作品集</span><strong>cxknojb.github.io/tan-lile-portfolio/</strong><b>↗</b></a>
+          </div>
+          <a class="contact-qr-block" href="https://cxknojb.github.io/tan-lile-portfolio/" aria-label="扫描或点击二维码访问个人网站">
+            <img src="assets/images/portfolio-qr.png" alt="谭理乐个人网站二维码" width="276" height="276">
+            <span><strong>扫码查看作品集</strong><small>个人主页 / 银企对账 / 税法导航</small></span>
+          </a>
         </div>
       </div>
     </section>
@@ -471,12 +414,11 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 谭理乐 · 个人简历网站</p>
-      <p>校园图片许可信息已在对应教育卡片中标注；个人照片均为本人提供。</p>
+      <p>© 2026 谭理乐 · Financial Flow Portfolio</p>
+      <p class="source-note">校园图片用于教育经历展示。</p>
     </div>
   </footer>
 
-  <div class="knowledge-tooltip" id="knowledge-tooltip" role="tooltip" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

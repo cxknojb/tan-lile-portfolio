@@ -266,11 +266,12 @@ h1, h2, h3 { line-height: 1.14; letter-spacing: -0.035em; }
 .eyebrow-light { color: rgba(255, 255, 255, 0.48); }
 
 .hero h1 {
-  max-width: 770px;
-  margin-bottom: 26px;
-  font-size: clamp(47px, 5.5vw, 78px);
+  max-width: none;
+  margin-bottom: 10px;
+  font-size: clamp(48px, 5.1vw, 72px);
   font-weight: 680;
   letter-spacing: -0.055em;
+  white-space: nowrap;
 }
 
 .hero h1 em {
@@ -278,6 +279,14 @@ h1, h2, h3 { line-height: 1.14; letter-spacing: -0.035em; }
   background: linear-gradient(95deg, #fff 2%, #cfc4ff 45%, #f0b4c7 94%);
   background-clip: text;
   font-style: normal;
+}
+
+.hero-subtitle {
+  margin-bottom: 24px;
+  color: #cfc4df;
+  font-size: clamp(20px, 2.1vw, 28px);
+  font-weight: 520;
+  letter-spacing: 0.04em;
 }
 
 .hero-lead {
@@ -701,6 +710,7 @@ h1, h2, h3 { line-height: 1.14; letter-spacing: -0.035em; }
   .hero-layout { padding-top: 106px; padding-bottom: 72px; }
   .hero h1 { font-size: 42px; }
   .hero h1 br { display: none; }
+  .hero h1 { white-space: normal; }
   .hero-actions .button { width: 100%; }
   .flow-visual { padding: 12px; border-radius: 22px; }
   .flow-visual-head { align-items: flex-start; flex-direction: column; gap: 5px; }
