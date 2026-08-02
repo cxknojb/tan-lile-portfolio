@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教学案例：小型商贸企业首年全套账务｜财务报表学习站</title><style>
+:root{--bs:#3b5bdb;--pl:#2f9e44;--cf:#e8590c;--br:#7048e8;--ink:#1f2933;--mut:#868e96;--line:#e9ecef;--bg:#f7f9fc}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+header{background:linear-gradient(135deg,#3b5bdb,#7048e8);color:#fff;padding:42px 24px 34px}
+header h1{margin:0 0 6px;font-size:28px;letter-spacing:1px}
+header p{max-width:900px;margin:5px 0;opacity:.95;font-size:14.5px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 60px}
+.nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:11px 20px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.nav a{font-size:12.5px;color:var(--ink);text-decoration:none;background:#f1f3f5;padding:5px 10px;border-radius:20px}
+.nav a:hover{background:#e7f5ff;color:var(--bs)}
+.sec{font-size:20px;margin:36px 0 6px;padding-left:12px;border-left:5px solid var(--br)}
+.sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+th{background:#f1f3f5;font-weight:700}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{background:#f1f3ff;font-weight:700}
+tr.grp td{background:#eef6ff;font-weight:700;color:var(--bs)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0;box-shadow:0 3px 12px rgba(31,41,51,.05)}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 8px;margin:12px 0;overflow-x:auto}
+.badge{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:20px;font-weight:600;margin:1px 3px}
+.b-bs{background:#3b5bdb1a;color:var(--bs);border:1px solid #3b5bdb55}
+.b-pl{background:#2f9e441a;color:var(--pl);border:1px solid #2f9e4455}
+.b-cf{background:#e8590c1a;color:var(--cf);border:1px solid #e8590c55}
+.b-ok{background:#ebfbee;color:var(--green);border:1px solid #b2f2bb}
+.ok{color:#2f9e44;font-weight:700}
+.note{font-size:13px;color:var(--mut);background:#fff;border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.note b{color:var(--ink)}
+.note.green{background:#f4fcf6;border-color:#b2f2bb}
+.note.amber{background:#fffaf0;border-color:#ffe066}
+.pass{background:#ebfbee;border:1px solid #b2f2bb;border-radius:12px;padding:6px 4px}
+.pass td{border-color:#b2f2bb}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:24px}
+</style><link rel="stylesheet" href="assets/theme.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body class="has-rail">
+<header class="site-header" id="site-header">
+  <a class="brand" href="index.html" aria-label="返回学习地图"><span class="brand-mark">财</span><span><strong>财务报表学习站</strong><small>FINANCIAL REPORTS</small></span></a>
+  <nav class="primary-nav" id="primary-nav" aria-label="全局导航"><a href="index.html">学习地图</a><a href="m1-structure.html">① 报表结构</a><a href="m2-articulation.html">② 报表勾稽</a><a href="m3-case.html" class="is-active">③ 教学案例</a></nav>
+  <div class="header-actions">
+    <button class="nav-toggle toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="sidenav" aria-label="打开章节目录">目录</button>
+    <button class="nav-toggle menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="打开导航菜单"><span class="sr-only">打开导航菜单</span><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="layout">
+<button class="toc-fab" id="toc-fab" aria-expanded="false" aria-controls="sidenav" aria-label="打开章节目录">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+  <span class="label">目录</span>
+</button>
+<aside class="sidenav" id="sidenav" aria-label="章节目录">
+  <div class="sidenav-header">
+    <p class="sidenav-title">目录 · CONTENTS</p>
+    <button class="sidenav-close" id="sidenav-close" aria-label="关闭目录" aria-controls="sidenav">×</button>
+  </div>
+  <div class="sidenav-inner">
+    <nav class="sidenav-nav">  <div class="sn-mod">
+    <a href="m1-structure.html" class="sn-mod-link">① 报表结构</a>
+    <div class="sn-subs"><a href="m1-structure.html#quick" class="sn-sub" data-target="quick">⚡ 易错公式速记</a><a href="m1-structure.html#bs" class="sn-sub" data-target="bs">资产负债表</a><a href="m1-structure.html#is" class="sn-sub" data-target="is">利润表</a><a href="m1-structure.html#cf" class="sn-sub" data-target="cf">现金流量表</a><a href="m1-structure.html#diff" class="sn-sub" data-target="diff">附件1 vs 附件2</a><a href="m1-structure.html#legend" class="sn-sub" data-target="legend">图例说明</a></div>
+  </div>
+  <div class="sn-mod">
+    <a href="m2-articulation.html" class="sn-mod-link">② 报表勾稽</a>
+    <div class="sn-subs"><a href="m2-articulation.html#r01" class="sn-sub" data-target="r01">01 会计恒等式（根）</a><a href="m2-articulation.html#r02" class="sn-sub" data-target="r02">02 所有者权益内部加总</a><a href="m2-articulation.html#r03" class="sn-sub" data-target="r03">03 利润表层层计算</a><a href="m2-articulation.html#r04" class="sn-sub" data-target="r04">04 未分配利润桥（核心）</a><a href="m2-articulation.html#r05" class="sn-sub" data-target="r05">05 综合收益与权益衔接</a><a href="m2-articulation.html#r06" class="sn-sub" data-target="r06">06 现金流三块拼图</a><a href="m2-articulation.html#r07" class="sn-sub" data-target="r07">07 现金期末余额衔接</a><a href="m2-articulation.html#r08" class="sn-sub" data-target="r08">08 现金流现金 vs 货币资金</a><a href="m2-articulation.html#r09" class="sn-sub" data-target="r09">09 间接法桥梁</a><a href="m2-articulation.html#r10" class="sn-sub" data-target="r10">10 收入·应收·合同资产</a><a href="m2-articulation.html#r11" class="sn-sub" data-target="r11">11 所得税费用与应交税费</a><a href="m2-articulation.html#r12" class="sn-sub" data-target="r12">12 所有者权益变动表桥接</a><a href="m2-articulation.html#overview" class="sn-sub" data-target="overview">总览图</a><a href="m2-articulation.html#summary" class="sn-sub" data-target="summary">易错速记</a></div>
+  </div>
+  <div class="sn-mod is-current-mod">
+    <a href="m3-case.html" class="sn-mod-link is-current-mod">③ 教学案例</a>
+    <div class="sn-subs"><a href="#meta" class="sn-sub" data-target="meta">案例信息</a><a href="#front" class="sn-sub" data-target="front">前置说明</a><a href="#bus" class="sn-sub" data-target="bus">业务分录（16笔）</a><a href="#ent" class="sn-sub" data-target="ent">入账与汇总</a><a href="#tb" class="sn-sub" data-target="tb">试算平衡表</a><a href="#bs" class="sn-sub" data-target="bs">生成 · 资产负债表</a><a href="#is" class="sn-sub" data-target="is">生成 · 利润表</a><a href="#cf" class="sn-sub" data-target="cf">生成 · 现金流量表</a><a href="#chk" class="sn-sub" data-target="chk">勾稽检查（4项）</a><a href="#assume" class="sn-sub" data-target="assume">假设与说明</a></div>
+  </div>
+</nav>
+    <a href="https://cxknojb.github.io/tan-lile-portfolio/" target="_blank" rel="noopener" class="sn-resume">返回个人简历站</a>
+  </div>
+</aside>
+<div class="sidenav-scrim" id="sidenav-scrim"></div>
+<div class="content">
+<header class="page-hero">
+<div class="page-hero-grid"></div><div class="page-hero-glow page-hero-glow-one"></div><div class="page-hero-glow page-hero-glow-two"></div>
+<p class="hero-eyebrow">MODULE 03 · 教学案例<span></span></p>
+
+  <h1>教学案例 · 小型商贸企业首年全套账务</h1>
+  <p>从记账凭证到财务报表生成。涵盖晨光商贸有限公司第一个会计年度 16 笔业务，自动汇总试算平衡与三张报表，并跑通 4 项勾稽检查。</p>
+  <p>本案例由 WorkBuddy 按统一参数生成草稿，建议人工核验后用于教学展示。</p>
+</header>
+
+<div class="learnline" data-reveal>学习线　① 报表结构　<i>→</i>　② 报表勾稽　<i>→</i>　③ <b>教学案例</b></div>
+<div class="modconnect" data-reveal>本案例是模块一、二的<b>实战落地</b>：生成的每张报表对照 <a href="m1-structure.html">① 模块一</a> 的各表项目；最后的「勾稽检查」正是 <a href="m2-articulation.html">② 模块二</a> 跨表逻辑的应用。</div>
+<div class="wrap">
+
+  <h2 class="sec" id="meta">一、案例背景与期初余额</h2>
+  <p class="sub">新设企业，无期初余额；第一笔业务即为股东投入资本。</p>
+  <div class="card">
+    <p><b>公司：</b>晨光商贸有限公司　<b>性质：</b>新设小型商品贸易企业（一般纳税人）· 小型微利企业</p>
+    <p><b>期间：</b>2026 年 1 月 1 日 — 2026 年 12 月 31 日（第一个完整会计年度）</p>
+    <p><b>记账基础：</b>权责发生制；存货按实际进价核算；固定资产直线法折旧</p>
+    <table><tr><th>科目</th><th>借方余额</th><th>贷方余额</th></tr>
+    <tr><td colspan="3" style="text-align:center;color:#868e96">（无期初余额 —— 2026-01-01 新设，所有科目期初为 0）</td></tr></table>
+  </div>
+
+  <h2 class="sec" id="front">二、案例前置说明（CPA 题目式）</h2>
+  <p class="sub">以下为解题前给定的政策与假设，相当于 CPA 考试题目的「资料」段。</p>
+  <div class="box"><table><thead><tr><th>前置事项</th><th>说明（CPA 题目式）</th></tr></thead><tbody><tr><td>纳税人类型</td><td>小型微利企业（新设，符合「小型微利企业」条件：从事国家非限制和禁止行业，且同时满足年度应纳税所得额 ≤ 300 万元、从业人数 ≤ 300 人、资产总额 ≤ 5000 万元）。</td></tr><tr><td>企业所得税优惠</td><td>小型微利企业年应纳税所得额 ≤ 300 万元部分，减按 25% 计入应纳税所得额，按 20% 税率缴纳，实际税负 5%（财政部 税务总局公告 2023 年第 12 号，执行至 2027-12-31）。本例利润总额 52,440 元 ≤ 300 万元，适用 5%。</td></tr><tr><td>增值税附加税费</td><td>以实际缴纳的增值税为计征依据：城市维护建设税按纳税人所在地税率（市区 7%、县城/镇 5%、其他地区 1%，本例假定位于市区按 7%）；教育费附加 3%；地方教育附加 2%。</td></tr><tr><td>未交增值税结转</td><td>月末/年末将「应交增值税」明细（销项 − 进项）结转至「未交增值税」，资产负债表「应交税费」据此列报。</td></tr><tr><td>坏账准备</td><td>本例为简化处理，未对应收账款计提坏账准备（预期信用损失）。实务中应按《企业会计准则第 22 号》计提。</td></tr></tbody></table></div>
+
+  <h2 class="sec" id="bus">三、业务数据（16 笔，含可修改参数）</h2>
+  <p class="sub">用户主要修改“金额/数量/单价/成本率/税率/折旧额”，系统据此生成分录，避免改坏借贷结构。</p>
+  <div class="box"><table><thead><tr><th>序号</th><th>日期</th><th>业务说明</th><th>可修改参数</th></tr></thead><tbody><tr><td>1</td><td>2026-01-02</td><td>股东投入资本（设立公司）</td><td>投资金额</td></tr><tr><td>2</td><td>2026-01-05</td><td>购入办公用固定资产并付款</td><td>设备价格、增值税</td></tr><tr><td>3</td><td>2026-01-10</td><td>赊购库存商品</td><td>商品价格、税率</td></tr><tr><td>4</td><td>2026-01-15</td><td>现购库存商品并付款</td><td>商品价格、税率</td></tr><tr><td>5</td><td>2026-02-01</td><td>现销商品（收款并结转成本）</td><td>销售价、销售成本</td></tr><tr><td>6</td><td>2026-03-10</td><td>赊销商品（确认应收并结转成本）</td><td>销售价、销售成本</td></tr><tr><td>7</td><td>2026-04-15</td><td>收回应收账款（部分）</td><td>收款金额</td></tr><tr><td>8</td><td>2026-05-20</td><td>支付供应商货款（部分）</td><td>付款金额</td></tr><tr><td>9</td><td>2026-06-30</td><td>计提工资</td><td>工资金额</td></tr><tr><td>10</td><td>2026-07-05</td><td>支付工资</td><td>实发金额</td></tr><tr><td>11</td><td>2026-07-01</td><td>支付办公室租金/办公费用</td><td>费用金额</td></tr><tr><td>12</td><td>2026-08-15</td><td>取得短期借款</td><td>借款金额</td></tr><tr><td>13</td><td>2026-09-30</td><td>计提借款利息</td><td>利率、期限</td></tr><tr><td>14</td><td>2026-10-10</td><td>支付借款利息（部分）</td><td>付息金额</td></tr><tr><td>15</td><td>2026-11-20</td><td>现销商品（第二批，收款并结转成本）</td><td>销售价、销售成本</td></tr><tr><td>16</td><td>2026-12-31</td><td>期末结账：折旧/所得税/附加税/增值税结转/损益结转</td><td>折旧额、税率、分配比例</td></tr></tbody></table></div>
+
+  <h2 class="sec" id="ent">四、标准会计分录（共 25 笔）</h2>
+  <p class="sub">按业务序号归集；收入与成本结转、期末结账分笔列示，便于对照。重点看第 16 笔的「转出未交增值税」「计提附加税费」。</p>
+  <div class="box"><table><thead><tr><th>业务</th><th>日期</th><th>摘要</th><th>借方</th><th>贷方</th></tr></thead><tbody><tr><td>1</td><td>2026-01-02</td><td>收到股东投入资本</td><td>银行存款 1,000,000</td><td>实收资本 1,000,000</td></tr><tr><td>2</td><td>2026-01-05</td><td>购入办公设备（价税分离）</td><td>固定资产 50,000<br>应交税费—应交增值税(进项税额) 6,500</td><td>银行存款 56,500</td></tr><tr><td>3</td><td>2026-01-10</td><td>赊购库存商品</td><td>库存商品 200,000<br>应交税费—应交增值税(进项税额) 26,000</td><td>应付账款—A供应商 226,000</td></tr><tr><td>4</td><td>2026-01-15</td><td>现购库存商品并付款</td><td>库存商品 100,000<br>应交税费—应交增值税(进项税额) 13,000</td><td>银行存款 113,000</td></tr><tr><td>5</td><td>2026-02-01</td><td>现销商品（收款）</td><td>银行存款 169,500</td><td>主营业务收入 150,000<br>应交税费—应交增值税(销项税额) 19,500</td></tr><tr><td>5</td><td>2026-02-01</td><td>结转现销商品成本</td><td>主营业务成本 100,000</td><td>库存商品 100,000</td></tr><tr><td>6</td><td>2026-03-10</td><td>赊销商品（确认应收）</td><td>应收账款—C客户 226,000</td><td>主营业务收入 200,000<br>应交税费—应交增值税(销项税额) 26,000</td></tr><tr><td>6</td><td>2026-03-10</td><td>结转赊销商品成本</td><td>主营业务成本 130,000</td><td>库存商品 130,000</td></tr><tr><td>7</td><td>2026-04-15</td><td>收回C客户部分欠款</td><td>银行存款 100,000</td><td>应收账款—C客户 100,000</td></tr><tr><td>8</td><td>2026-05-20</td><td>支付A供应商部分货款</td><td>应付账款—A供应商 100,000</td><td>银行存款 100,000</td></tr><tr><td>9</td><td>2026-06-30</td><td>计提工资</td><td>管理费用—工资 60,000</td><td>应付职工薪酬 60,000</td></tr><tr><td>10</td><td>2026-07-05</td><td>支付工资</td><td>应付职工薪酬 60,000</td><td>银行存款 60,000</td></tr><tr><td>11</td><td>2026-07-01</td><td>支付办公室租金/办公费</td><td>管理费用—办公费 24,000</td><td>银行存款 24,000</td></tr><tr><td>12</td><td>2026-08-15</td><td>取得短期借款</td><td>银行存款 200,000</td><td>短期借款 200,000</td></tr><tr><td>13</td><td>2026-09-30</td><td>计提借款利息</td><td>财务费用—利息支出 12,000</td><td>应付利息 12,000</td></tr><tr><td>14</td><td>2026-10-10</td><td>支付部分借款利息</td><td>应付利息 6,000</td><td>银行存款 6,000</td></tr><tr><td>15</td><td>2026-11-20</td><td>现销商品（第二批，收款）</td><td>银行存款 113,000</td><td>主营业务收入 100,000<br>应交税费—应交增值税(销项税额) 13,000</td></tr><tr><td>15</td><td>2026-11-20</td><td>结转现销商品成本</td><td>主营业务成本 60,000</td><td>库存商品 60,000</td></tr><tr><td>16</td><td>2026-12-31</td><td>计提固定资产折旧</td><td>管理费用—折旧费 10,000</td><td>累计折旧 10,000</td></tr><tr><td>16</td><td>2026-12-31</td><td>计提企业所得税（小型微利 5%）</td><td>所得税费用 2,622</td><td>应交税费—应交所得税 2,622</td></tr><tr><td>16</td><td>2026-12-31</td><td>计提增值税附加税费</td><td>税金及附加 1,560</td><td>应交税费—应交城市维护建设税 910<br>应交税费—应交教育费附加 390<br>应交税费—应交地方教育附加 260</td></tr><tr><td>16</td><td>2026-12-31</td><td>转出未交增值税</td><td>应交税费—应交增值税(销项税额) 58,500</td><td>应交税费—应交增值税(进项税额) 45,500<br>应交税费—未交增值税 13,000</td></tr><tr><td>16</td><td>2026-12-31</td><td>结转损益（收入类）</td><td>主营业务收入 450,000</td><td>本年利润 450,000</td></tr><tr><td>16</td><td>2026-12-31</td><td>结转损益（费用类）</td><td>本年利润 400,182</td><td>主营业务成本 290,000<br>管理费用—工资 60,000<br>管理费用—办公费 24,000<br>管理费用—折旧费 10,000<br>财务费用—利息支出 12,000<br>税金及附加 1,560<br>所得税费用 2,622</td></tr><tr><td>16</td><td>2026-12-31</td><td>结转本年利润至利润分配</td><td>本年利润 49,818</td><td>利润分配—未分配利润 49,818</td></tr></tbody></table></div>
+  <div class="note amber">
+    <b>增值税结转逻辑：</b>月末/年末，将「应交增值税」下的销项税额与进项税额对冲，差额转入「未交增值税」：<br>
+    借：应交税费—应交增值税(销项税额) 58,500　贷：应交税费—应交增值税(进项税额) 45,500、应交税费—未交增值税 13,000。<br>
+    即 <b>未交增值税 = 销项 58,500 − 进项 45,500 = 13,000</b>，该金额即为下月实际申报缴纳数，也是城建税等附加税费的计征依据。
+  </div>
+
+  <h2 class="sec" id="tb">五、科目余额表 / 试算平衡表</h2>
+  <p class="sub">相同科目自动汇总：期末余额 ＝ 期初余额 ＋ 本期借方 － 本期贷方（负债/权益类反向）。借方合计＝贷方合计。</p>
+  <div class="box"><table><thead><tr><th>科目</th><th>借方发生额</th><th>贷方发生额</th><th>期末余额</th></tr></thead><tbody><tr><td>银行存款</td><td class="r">1,582,500</td><td class="r">359,500</td><td class="r">1,223,000</td></tr><tr><td>应收账款—C客户</td><td class="r">226,000</td><td class="r">100,000</td><td class="r">126,000</td></tr><tr><td>库存商品</td><td class="r">300,000</td><td class="r">290,000</td><td class="r">10,000</td></tr><tr><td>固定资产</td><td class="r">50,000</td><td class="r">0</td><td class="r">50,000</td></tr><tr><td>累计折旧</td><td class="r">0</td><td class="r">10,000</td><td class="r">10,000</td></tr><tr><td>应付账款—A供应商</td><td class="r">100,000</td><td class="r">226,000</td><td class="r">126,000</td></tr><tr><td>应付职工薪酬</td><td class="r">60,000</td><td class="r">60,000</td><td class="r">0</td></tr><tr><td>短期借款</td><td class="r">0</td><td class="r">200,000</td><td class="r">200,000</td></tr><tr><td>应付利息</td><td class="r">6,000</td><td class="r">12,000</td><td class="r">6,000</td></tr><tr><td>应交税费—应交增值税(进项税额)</td><td class="r">45,500</td><td class="r">45,500</td><td class="r">0</td></tr><tr><td>应交税费—应交增值税(销项税额)</td><td class="r">58,500</td><td class="r">58,500</td><td class="r">0</td></tr><tr><td>应交税费—未交增值税</td><td class="r">0</td><td class="r">13,000</td><td class="r">13,000</td></tr><tr><td>应交税费—应交城市维护建设税</td><td class="r">0</td><td class="r">910</td><td class="r">910</td></tr><tr><td>应交税费—应交教育费附加</td><td class="r">0</td><td class="r">390</td><td class="r">390</td></tr><tr><td>应交税费—应交地方教育附加</td><td class="r">0</td><td class="r">260</td><td class="r">260</td></tr><tr><td>应交税费—应交所得税</td><td class="r">0</td><td class="r">2,622</td><td class="r">2,622</td></tr><tr><td>实收资本</td><td class="r">0</td><td class="r">1,000,000</td><td class="r">1,000,000</td></tr><tr><td>利润分配—未分配利润</td><td class="r">0</td><td class="r">49,818</td><td class="r">49,818</td></tr><tr><td>本年利润</td><td class="r">450,000</td><td class="r">450,000</td><td class="r">0</td></tr><tr><td>主营业务收入</td><td class="r">450,000</td><td class="r">450,000</td><td class="r">0</td></tr><tr><td>主营业务成本</td><td class="r">290,000</td><td class="r">290,000</td><td class="r">0</td></tr><tr><td>管理费用—工资</td><td class="r">60,000</td><td class="r">60,000</td><td class="r">0</td></tr><tr><td>管理费用—办公费</td><td class="r">24,000</td><td class="r">24,000</td><td class="r">0</td></tr><tr><td>管理费用—折旧费</td><td class="r">10,000</td><td class="r">10,000</td><td class="r">0</td></tr><tr><td>财务费用—利息支出</td><td class="r">12,000</td><td class="r">12,000</td><td class="r">0</td></tr><tr><td>税金及附加</td><td class="r">1,560</td><td class="r">1,560</td><td class="r">0</td></tr><tr><td>所得税费用</td><td class="r">2,622</td><td class="r">2,622</td><td class="r">0</td></tr><tr class="tot"><td>合计</td><td class="r">3,728,682</td><td class="r">3,728,682</td><td class="r">—</td></tr></tbody></table></div>
+  <div class="note">
+    <b>说明：</b>试算平衡仅证明「借贷金额相等」，不能保证「分录无错」（如科目用错、借贷同时多记仍会平衡）。本例借合计＝贷合计＝3,728,682，平衡通过。经年末结转后，「进项税额」「销项税额」余额已清零，差额转入「未交增值税」。
+  </div>
+
+  <h2 class="sec" id="bs">六、资产负债表（2026-12-31）</h2>
+  <p class="sub">由期末科目余额生成。<span class="badge b-bs">资产总计 1,399,000</span></p>
+  <div class="box"><table><thead><tr><th>项目</th><th>期末余额</th></tr></thead><tbody><tr><td>货币资金</td><td class="r">1,223,000</td></tr><tr><td>应收账款</td><td class="r">126,000</td></tr><tr><td>存货</td><td class="r">10,000</td></tr><tr><td>流动资产合计</td><td class="r">1,359,000</td></tr><tr><td>固定资产原价</td><td class="r">50,000</td></tr><tr><td>减：累计折旧</td><td class="r">(10,000)</td></tr><tr><td>固定资产净值</td><td class="r">40,000</td></tr><tr><td>非流动资产合计</td><td class="r">40,000</td></tr><tr><td>资产总计</td><td class="r">1,399,000</td></tr><tr><td>短期借款</td><td class="r">200,000</td></tr><tr><td>应付账款</td><td class="r">126,000</td></tr><tr><td>应付职工薪酬</td><td class="r">0</td></tr><tr><td>应付利息</td><td class="r">6,000</td></tr><tr><td>应交税费</td><td class="r">17,182</td></tr><tr><td>流动负债合计</td><td class="r">349,182</td></tr><tr><td>负债合计</td><td class="r">349,182</td></tr><tr><td>实收资本</td><td class="r">1,000,000</td></tr><tr><td>未分配利润</td><td class="r">49,818</td></tr><tr><td>所有者权益合计</td><td class="r">1,049,818</td></tr><tr><td>负债和所有者权益总计</td><td class="r">1,399,000</td></tr></tbody></table></div>
+  <div class="note green">
+    <b>说明（未分配利润＝净利润）：</b>本案例为简化演示，<b>未提取法定盈余公积、未进行利润分配</b>，因此「未分配利润」直接等于「净利润」<b>49,818</b>。<br>
+    <b>拓展：</b>实务中年终应先提取法定盈余公积（按净利润 10%，累计达注册资本 50% 后停提），再向投资者分配；利润分配顺序为：弥补亏损 → 提取法定盈余公积 →（提取任意盈余公积）→ 向投资者分配利润。<br>
+    <b>坏账准备：</b>应收账款 126,000 为赊销形成，本例简化处理未计提坏账准备（预期信用损失）；按 CAS 22，企业应评估应收账款预期信用损失并计入「信用减值损失」。
+  </div>
+
+  <h2 class="sec" id="is">七、利润表（2026 年度）</h2>
+  <p class="sub">由收入、费用、利润类科目生成。<span class="badge b-pl">净利润 49,818</span></p>
+  <div class="box"><table><thead><tr><th>项目</th><th>本年金额</th></tr></thead><tbody><tr><td>营业收入</td><td class="r">450,000</td></tr><tr><td>减：营业成本</td><td class="r">(290,000)</td></tr><tr><td>减：税金及附加</td><td class="r">(1,560)</td></tr><tr><td>减：管理费用</td><td class="r">(94,000)</td></tr><tr><td>减：财务费用</td><td class="r">(12,000)</td></tr><tr><td>营业利润</td><td class="r">52,440</td></tr><tr><td>利润总额</td><td class="r">52,440</td></tr><tr><td>减：所得税费用（小型微利 5%）</td><td class="r">(2,622)</td></tr><tr><td>净利润</td><td class="r">49,818</td></tr></tbody></table></div>
+  <div class="note amber">
+    <b>说明（所得税）：</b>所得税费用按小型微利企业优惠税率 <b>5%</b> 计算：利润总额 52,440 × 5% = 2,622。本例假设「无纳税调整事项」（业务招待费、职工福利费、广宣费等均未超标）；若存在超标，需先纳税调增再算所得税。若企业不符合小型微利条件，则适用 25% 一般税率（52,440 × 25% = 13,110）。
+  </div>
+
+  <h2 class="sec" id="cf">八、现金流量表（2026 年度，直接法 · 标准三段式）</h2>
+  <p class="sub">由现金收支业务及标签生成，按「流入小计 / 流出小计 / 净额」列报。<span class="badge b-cf">净增加额 1,223,000</span></p>
+  <div class="box"><table><thead><tr><th>项目</th><th>金额</th></tr></thead><tbody><tr><td>　销售商品、提供劳务收到的现金</td><td class="r">169,500</td></tr><tr><td>　销售商品、提供劳务收到的现金</td><td class="r">100,000</td></tr><tr><td>　销售商品、提供劳务收到的现金</td><td class="r">113,000</td></tr><tr><td>经营活动现金流入小计</td><td class="r">382,500</td></tr><tr><td>　购买商品、接受劳务支付的现金</td><td class="r">(113,000)</td></tr><tr><td>　购买商品、接受劳务支付的现金</td><td class="r">(100,000)</td></tr><tr><td>　支付给职工以及为职工支付的现金</td><td class="r">(60,000)</td></tr><tr><td>　支付其他与经营活动有关的现金</td><td class="r">(24,000)</td></tr><tr><td>经营活动现金流出小计</td><td class="r">(297,000)</td></tr><tr><td>经营活动产生的现金流量净额</td><td class="r">85,500</td></tr><tr><td>投资活动现金流入小计</td><td class="r">0</td></tr><tr><td>　购建固定资产支付的现金</td><td class="r">(56,500)</td></tr><tr><td>投资活动现金流出小计</td><td class="r">(56,500)</td></tr><tr><td>投资活动产生的现金流量净额</td><td class="r">-56,500</td></tr><tr><td>　吸收投资收到的现金</td><td class="r">1,000,000</td></tr><tr><td>　取得借款收到的现金</td><td class="r">200,000</td></tr><tr><td>筹资活动现金流入小计</td><td class="r">1,200,000</td></tr><tr><td>　偿还利息支付的现金</td><td class="r">(6,000)</td></tr><tr><td>筹资活动现金流出小计</td><td class="r">(6,000)</td></tr><tr><td>筹资活动产生的现金流量净额</td><td class="r">1,194,000</td></tr><tr><td>现金及现金等价物净增加额</td><td class="r">1,223,000</td></tr><tr><td>加：期初现金及现金等价物余额</td><td class="r">0</td></tr><tr><td>期末现金及现金等价物余额</td><td class="r">1,223,000</td></tr></tbody></table></div>
+  <div class="note">
+    <b>说明：</b>现金净增加额 1,223,000 ＝ 期末货币资金 1,223,000。本例仅计提增值税与所得税及附加税费，<b>未模拟实际缴税现金流出</b>，故现金流净额与货币资金衔接成立。支付的借款利息列示于筹资活动（CAS 31：偿付利息支付的现金属筹资活动；IFRS 下允许选择经营或筹资）。
+  </div>
+
+  <h2 class="sec" id="chk">九、勾稽检查结果</h2>
+  <p class="sub">页面最后自动校验，全部通过即说明记账与编表自洽。</p>
+  <div class="pass"><table><thead><tr><th>勾稽项目</th><th>计算过程</th><th>结果</th></tr></thead><tbody><tr><td>资产 ＝ 负债 ＋ 所有者权益</td><td>1,399,000 ＝ 349,182 ＋ 1,049,818</td><td class='ok'>通过 ✓</td></tr><tr><td>借方发生额合计 ＝ 贷方发生额合计（试算平衡）</td><td>3,728,682 ＝ 3,728,682</td><td class='ok'>通过 ✓</td></tr><tr><td>未分配利润 ＝ 净利润（本例未提盈余公积、未分配）</td><td>期末未分配利润 49,818 ＝ 净利 49,818</td><td class='ok'>通过 ✓</td></tr><tr><td>现金净增加额与期末现金衔接</td><td>净增加 1,223,000 ＋ 期初 0 ＝ 期末货币资金 1,223,000</td><td class='ok'>通过 ✓</td></tr></tbody></table></div>
+
+  <h2 class="sec" id="assume">十、参数假设说明（示例口径，可调整）</h2>
+  <div class="box"><table><thead><tr><th>假设项</th><th>示例口径（可调整）</th></tr></thead><tbody><tr><td>增值税</td><td>一般纳税人，购销商品适用税率 13%；进项税与销项税分别核算，期末未交增值税 = 销项 − 进项 = 58,500 − 45,500 = 13,000。</td></tr><tr><td>企业所得税</td><td>小型微利企业，实际税负 5%：利润总额 52,440 × 5% = 2,622（未按 25% 一般税率，亦未做纳税调整）。</td></tr><tr><td>增值税附加税费</td><td>以未交增值税 13,000 为基数：城建税 7% = 910；教育费附加 3% = 390；地方教育附加 2% = 260；合计 1,560，计入「税金及附加」。</td></tr><tr><td>固定资产折旧</td><td>办公设备原价 50,000，预计使用 5 年，残值率 0，年折旧 10,000。</td></tr><tr><td>短期借款</td><td>年利率 6%，全年应计利息 = 200,000 × 6% = 12,000。</td></tr><tr><td>盈余公积与分配</td><td>本例简化：未提取盈余公积、未进行利润分配，故未分配利润 = 净利润。</td></tr><tr><td>现金等价物</td><td>银行存款均可视为现金及现金等价物，无受限资金。</td></tr><tr><td>利息列示</td><td>支付的借款利息列示于筹资活动现金流（CAS 31：偿付利息支付的现金属筹资活动；IFRS 下允许选择经营或筹资）。</td></tr><tr><td>税费支付</td><td>本案例仅计提增值税、所得税及附加税费，未模拟实际缴税现金流出。</td></tr></tbody></table></div>
+  <div class="note">
+    <b>说明：</b>本案例为教学演示用途，数字由统一参数驱动、内部完全勾稽。实际企业请结合真实业务单据、最新税率与会计准则，重大情形咨询执业注册会计师。
+    配套模块：《三张财务报表完整结构》《三张报表核心勾稽关系》——本案例是它们从“规则”到“实例”的落地。
+  </div>
+</div>
+</div></div>
+<div class="modnav" data-reveal><a href="m2-articulation.html" class="ghost">‹ 上一模块：② 报表勾稽</a><a href="index.html" class="ghost">🏠 学习地图</a></div>
+<footer>
+<div class="footer-inner">
+  <span class="f-brand"><span class="brand-mark">财</span>财务报表学习站 · FINANCIAL REPORT LEARNING</span>
+  <span class="footer-links">
+    <a href="index.html">学习地图</a>
+    <a href="m1-structure.html">① 报表结构</a>
+    <a href="m2-articulation.html">② 报表勾稽</a>
+    <a href="m3-case.html">③ 教学案例</a>
+    <a href="https://cxknojb.github.io/tan-lile-portfolio/" target="_blank" rel="noopener">返回个人简历站</a>
+  </span>
+</div>
+记账账 · 财务会计专家　|　小型商贸企业首年全套账务教学案例</footer>
+</body></html>

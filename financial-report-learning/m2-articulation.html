@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三张报表核心勾稽关系｜财务报表学习站</title>
+<style>
+:root{
+  --bs:#3b5bdb;--pl:#2f9e44;--cf:#e8590c;--br:#7048e8;
+  --ink:#1f2933;--mut:#868e96;--line:#e9ecef;--bg:#f7f9fc;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7}
+header{background:linear-gradient(135deg,#3b5bdb,#7048e8);color:#fff;padding:46px 24px 38px}
+header h1{margin:0 0 8px;font-size:30px;letter-spacing:1px}
+header p{max-width:880px;margin:6px 0;opacity:.95;font-size:15px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 60px}
+.nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.nav a{font-size:12.5px;color:var(--ink);text-decoration:none;background:#f1f3f5;
+  padding:5px 10px;border-radius:20px;white-space:nowrap}
+.nav a:hover{background:#e7f5ff;color:var(--bs)}
+.sec-title{font-size:20px;margin:38px 0 6px;padding-left:12px;border-left:5px solid var(--br);color:var(--ink)}
+.sec-sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:16px 0;
+  box-shadow:0 4px 16px rgba(31,41,51,.05)}
+.card-head{display:flex;align-items:center;gap:14px}
+.num{flex:none;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--br),var(--bs));
+  color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.card-head h3{margin:2px 0 0;font-size:18px}
+.cat{font-size:12px;color:var(--mut);letter-spacing:1px}
+.badges{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:11.5px;padding:3px 9px;border-radius:20px;font-weight:600}
+.formula{margin:16px 0;padding:14px 18px;background:#f8f0ff;border:1px dashed var(--br);border-radius:12px;
+  font-size:17px;font-weight:700;color:#5f3dc4;text-align:center;letter-spacing:.5px}
+.narr{font-size:14.5px;color:#343a40}
+.conn{background:#eef6ff;border:1px solid #c5dbff;border-radius:12px;padding:12px 16px;margin:14px 0}
+.conn-h{font-size:13.5px;font-weight:700;color:var(--bs);margin-bottom:6px}
+.conn ul{margin:0;padding-left:2px;list-style:none}
+.conn li{font-size:13px;color:#343a40;margin:3px 0}
+.conn code{background:#fff;border:1px solid #dbe4ff;border-radius:6px;padding:2px 7px;font-size:12.5px;color:#1c3fa0}
+.svgwrap{margin:14px 0;background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto}
+.svgwrap svg{width:100%;height:auto;display:block}
+.pit{background:#fff4e6;border:1px solid #ffd8a8;border-radius:12px;padding:12px 16px;margin-top:14px}
+.pit-h{font-size:13.5px;font-weight:700;color:#d9480f;margin-bottom:6px}
+.pit ul{margin:0;padding-left:20px}
+.pit li{font-size:13.5px;color:#343a40;margin:4px 0}
+.summary{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 8px;margin-top:16px;overflow-x:auto}
+.summary table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+.summary th,.summary td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+.summary th{background:#f1f3f5;font-weight:700}
+.note{font-size:13px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:16px}
+.note b{color:var(--ink)}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:24px}
+.totop{position:fixed;right:20px;bottom:20px;background:var(--br);color:#fff;border:none;border-radius:50%;
+  width:46px;height:46px;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(112,72,232,.4)}
+@media print{.nav,.totop{display:none}.card{break-inside:avoid;box-shadow:none}}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body class="has-rail">
+<header class="site-header" id="site-header">
+  <a class="brand" href="index.html" aria-label="返回学习地图"><span class="brand-mark">财</span><span><strong>财务报表学习站</strong><small>FINANCIAL REPORTS</small></span></a>
+  <nav class="primary-nav" id="primary-nav" aria-label="全局导航"><a href="index.html">学习地图</a><a href="m1-structure.html">① 报表结构</a><a href="m2-articulation.html" class="is-active">② 报表勾稽</a><a href="m3-case.html">③ 教学案例</a></nav>
+  <div class="header-actions">
+    <button class="nav-toggle toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="sidenav" aria-label="打开章节目录">目录</button>
+    <button class="nav-toggle menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="打开导航菜单"><span class="sr-only">打开导航菜单</span><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="layout">
+<button class="toc-fab" id="toc-fab" aria-expanded="false" aria-controls="sidenav" aria-label="打开章节目录">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+  <span class="label">目录</span>
+</button>
+<aside class="sidenav" id="sidenav" aria-label="章节目录">
+  <div class="sidenav-header">
+    <p class="sidenav-title">目录 · CONTENTS</p>
+    <button class="sidenav-close" id="sidenav-close" aria-label="关闭目录" aria-controls="sidenav">×</button>
+  </div>
+  <div class="sidenav-inner">
+    <nav class="sidenav-nav">  <div class="sn-mod">
+    <a href="m1-structure.html" class="sn-mod-link">① 报表结构</a>
+    <div class="sn-subs"><a href="m1-structure.html#quick" class="sn-sub" data-target="quick">⚡ 易错公式速记</a><a href="m1-structure.html#bs" class="sn-sub" data-target="bs">资产负债表</a><a href="m1-structure.html#is" class="sn-sub" data-target="is">利润表</a><a href="m1-structure.html#cf" class="sn-sub" data-target="cf">现金流量表</a><a href="m1-structure.html#diff" class="sn-sub" data-target="diff">附件1 vs 附件2</a><a href="m1-structure.html#legend" class="sn-sub" data-target="legend">图例说明</a></div>
+  </div>
+  <div class="sn-mod is-current-mod">
+    <a href="m2-articulation.html" class="sn-mod-link is-current-mod">② 报表勾稽</a>
+    <div class="sn-subs"><a href="#r01" class="sn-sub" data-target="r01">01 会计恒等式（根）</a><a href="#r02" class="sn-sub" data-target="r02">02 所有者权益内部加总</a><a href="#r03" class="sn-sub" data-target="r03">03 利润表层层计算</a><a href="#r04" class="sn-sub" data-target="r04">04 未分配利润桥（核心）</a><a href="#r05" class="sn-sub" data-target="r05">05 综合收益与权益衔接</a><a href="#r06" class="sn-sub" data-target="r06">06 现金流三块拼图</a><a href="#r07" class="sn-sub" data-target="r07">07 现金期末余额衔接</a><a href="#r08" class="sn-sub" data-target="r08">08 现金流现金 vs 货币资金</a><a href="#r09" class="sn-sub" data-target="r09">09 间接法桥梁</a><a href="#r10" class="sn-sub" data-target="r10">10 收入·应收·合同资产</a><a href="#r11" class="sn-sub" data-target="r11">11 所得税费用与应交税费</a><a href="#r12" class="sn-sub" data-target="r12">12 所有者权益变动表桥接</a><a href="#overview" class="sn-sub" data-target="overview">总览图</a><a href="#summary" class="sn-sub" data-target="summary">易错速记</a></div>
+  </div>
+  <div class="sn-mod">
+    <a href="m3-case.html" class="sn-mod-link">③ 教学案例</a>
+    <div class="sn-subs"><a href="m3-case.html#meta" class="sn-sub" data-target="meta">案例信息</a><a href="m3-case.html#front" class="sn-sub" data-target="front">前置说明</a><a href="m3-case.html#bus" class="sn-sub" data-target="bus">业务分录（16笔）</a><a href="m3-case.html#ent" class="sn-sub" data-target="ent">入账与汇总</a><a href="m3-case.html#tb" class="sn-sub" data-target="tb">试算平衡表</a><a href="m3-case.html#bs" class="sn-sub" data-target="bs">生成 · 资产负债表</a><a href="m3-case.html#is" class="sn-sub" data-target="is">生成 · 利润表</a><a href="m3-case.html#cf" class="sn-sub" data-target="cf">生成 · 现金流量表</a><a href="m3-case.html#chk" class="sn-sub" data-target="chk">勾稽检查（4项）</a><a href="m3-case.html#assume" class="sn-sub" data-target="assume">假设与说明</a></div>
+  </div>
+</nav>
+    <a href="https://cxknojb.github.io/tan-lile-portfolio/" target="_blank" rel="noopener" class="sn-resume">返回个人简历站</a>
+  </div>
+</aside>
+<div class="sidenav-scrim" id="sidenav-scrim"></div>
+<div class="content">
+<header class="page-hero">
+<div class="page-hero-grid"></div><div class="page-hero-glow page-hero-glow-one"></div><div class="page-hero-glow page-hero-glow-two"></div>
+<p class="hero-eyebrow">MODULE 02 · 报表勾稽<span></span></p>
+
+  <h1>三张报表核心勾稽关系</h1>
+  <p>网站「容易忘记的报表公式」重点区域配套篇。聚焦 12 条最有价值的跨表勾稽，配关系图与易错提醒，依据财政部财会〔2019〕6号及企业会计准则（CAS 30/31/33）。</p>
+  <p>勾稽关系 = 报表之间、报表内部项目之间“应该相等 / 应该对上”的校验逻辑。它们既是编表自检的标尺，也是发现记账差错的放大镜。</p>
+</header>
+
+<div class="learnline" data-reveal>学习线　① 报表结构　<i>→</i>　② <b>报表勾稽</b>　<i>→</i>　③ 教学案例</div>
+<div class="modconnect" data-reveal><a href="m1-structure.html">← ① 模块一 · 报表结构</a>　本模块为第 2 站（<b>联系桥梁</b>）：在认识单张表之后，理解它们如何互相验证。学完后前往 <a href="m3-case.html">③ 模块三 · 教学案例</a>，把前两块用一遍。</div>
+<div class="wrap">
+
+  <h2 class="sec-title" id="overview">🧭 三张报表关系总览</h2>
+  <p class="sec-sub">时点报表（资产负债表）与期间报表（利润表、现金流量表）通过“未分配利润”“货币资金/现金”“净利润”三座桥梁相互验证。</p>
+  <div class="svgwrap">
+<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三张报表勾稽总览">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#7048e8"/>
+    </marker>
+  </defs>
+  <text x="380" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2933">三张报表核心勾稽关系总览</text>
+  <text x="380" y="52" text-anchor="middle" font-size="12" fill="#868e96">时点报表（存量）与期间报表（流量）通过三座桥梁相互验证，不平即说明记账或编表有误</text>
+
+  <!-- 资产负债表 -->
+  <rect x="40" y="120" width="210" height="280" rx="14" fill="#3b5bdb" opacity="0.10" stroke="#3b5bdb" stroke-width="2"/>
+  <text x="145" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#3b5bdb">资产负债表</text>
+  <text x="145" y="172" text-anchor="middle" font-size="12" fill="#868e96">时点 · 存量</text>
+  <text x="145" y="232" text-anchor="middle" font-size="13" fill="#1f2933">资产总计</text>
+  <text x="145" y="234" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2933"> </text>
+  <text x="145" y="262" text-anchor="middle" font-size="13" fill="#1f2933">＝ 负债合计</text>
+  <text x="145" y="284" text-anchor="middle" font-size="13" fill="#1f2933">＋ 所有者权益合计</text>
+  <text x="145" y="320" text-anchor="middle" font-size="11" fill="#868e96">（A1 会计恒等式）</text>
+  <text x="145" y="352" text-anchor="middle" font-size="12" fill="#1f2933">含：未分配利润</text>
+  <text x="145" y="374" text-anchor="middle" font-size="12" fill="#1f2933">含：货币资金</text>
+
+  <!-- 利润表 -->
+  <rect x="320" y="70" width="190" height="120" rx="14" fill="#2f9e44" opacity="0.10" stroke="#2f9e44" stroke-width="2"/>
+  <text x="415" y="100" text-anchor="middle" font-size="17" font-weight="700" fill="#2f9e44">利润表</text>
+  <text x="415" y="122" text-anchor="middle" font-size="12" fill="#868e96">期间 · 流量</text>
+  <text x="415" y="150" text-anchor="middle" font-size="13" fill="#1f2933">净利润</text>
+  <text x="415" y="172" text-anchor="middle" font-size="11" fill="#868e96">（B 层层计算）</text>
+
+  <!-- 现金流量表 -->
+  <rect x="320" y="290" width="190" height="120" rx="14" fill="#e8590c" opacity="0.10" stroke="#e8590c" stroke-width="2"/>
+  <text x="415" y="320" text-anchor="middle" font-size="16" font-weight="700" fill="#e8590c">现金流量表</text>
+  <text x="415" y="342" text-anchor="middle" font-size="12" fill="#868e96">期间 · 现金流入流出</text>
+  <text x="415" y="370" text-anchor="middle" font-size="12" fill="#1f2933">期末现金及现金等价物余额</text>
+
+  <!-- 桥梁 1：利润表 -> 资产负债表 未分配利润 -->
+  <path d="M320,150 C255,150 255,210 250,210" fill="none" stroke="#7048e8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="276" y="178" text-anchor="middle" font-size="10.5" fill="#7048e8" font-weight="600">净利润→未分配利润</text>
+
+  <!-- 桥梁 2：现金流量表 -> 资产负债表 货币资金 -->
+  <path d="M320,330 C255,330 255,300 250,300" fill="none" stroke="#7048e8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="276" y="318" text-anchor="middle" font-size="10.5" fill="#7048e8" font-weight="600">期末现金=货币资金可调</text>
+
+  <!-- 桥梁 3：利润表 <-> 现金流量表 间接法 -->
+  <path d="M415,190 C415,235 415,235 415,290" fill="none" stroke="#7048e8" stroke-width="2.5" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <text x="430" y="245" font-size="10.5" fill="#7048e8" font-weight="600">净利润 ↔ 经营现金流(间接法)</text>
+
+  <!-- 图例 -->
+  <rect x="560" y="120" width="180" height="280" rx="12" fill="#fff" stroke="#dee2e6"/>
+  <text x="650" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933">本页关系索引</text>
+  <g font-size="11.5" fill="#1f2933">
+    <text x="576" y="176">A1 资产负债表恒等式</text>
+    <text x="576" y="200">A2 所有者权益内部加总</text>
+    <text x="576" y="224">B1/B2 利润表层层计算</text>
+    <text x="576" y="248">C1 未分配利润桥（核心）</text>
+    <text x="576" y="272">D1 现金流三块拼图</text>
+    <text x="576" y="296">E1/E2 现金期末衔接</text>
+    <text x="576" y="320">F1 间接法桥</text>
+    <text x="576" y="344">G 收入/所得税/权益变动</text>
+  </g>
+</svg></div>
+
+  <h2 class="sec-title">一、资产负债表内部</h2>
+  <p class="sec-sub">存量报表自身的平衡与加总。</p>
+  
+<section class="card" id="r01">
+  <div class="card-head">
+    <span class="num">01</span>
+    <div>
+      <div class="cat">资产负债表内部</div>
+      <h3>会计恒等式（所有勾稽的根）</h3>
+    </div>
+    <div class="badges"><span class="badge" style="background:#3b5bdb1a;color:#3b5bdb;border:1px solid #3b5bdb55">资产负债表</span></div>
+  </div>
+  <div class="formula">资产总计 ＝ 负债合计 ＋ 所有者权益合计</div>
+  <p class="narr">这是复式记账的最终结果：任何一笔分录都借贷相等，所有科目余额汇总后，左侧（资产）必然等于右侧（负债＋权益）。它既是编表的起点，也是校验的底线——资产负债表本身不平，下游一切钩稽都无从谈起。</p>
+  
+  <div class="svgwrap">
+<svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="会计恒等式">
+  <line x1="120" y1="120" x2="580" y2="120" stroke="#868e96" stroke-width="4"/>
+  <circle cx="120" cy="120" r="8" fill="#868e96"/>
+  <circle cx="580" cy="120" r="8" fill="#868e96"/>
+  <line x1="350" y1="120" x2="350" y2="180" stroke="#868e96" stroke-width="4"/>
+  <text x="350" y="212" text-anchor="middle" font-size="30" font-weight="800" fill="#7048e8">＝</text>
+
+  <rect x="40" y="40" width="200" height="60" rx="10" fill="#3b5bdb" opacity="0.12" stroke="#3b5bdb" stroke-width="2"/>
+  <text x="140" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#3b5bdb">资产总计</text>
+
+  <rect x="460" y="40" width="200" height="60" rx="10" fill="#3b5bdb" opacity="0.12" stroke="#3b5bdb" stroke-width="2"/>
+  <text x="560" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#3b5bdb">负债合计</text>
+  <text x="560" y="90" text-anchor="middle" font-size="13" fill="#868e96">＋ 所有者权益合计</text>
+
+  <text x="350" y="40" text-anchor="middle" font-size="13" fill="#1f2933">左右永远相等</text>
+  <text x="350" y="248" text-anchor="middle" font-size="12" fill="#868e96">任何一笔分录借贷相等，汇总后两侧必然平衡；这是所有勾稽的“根”。</text>
+</svg></div>
+  <div class="pit"><div class="pit-h">⚠️ 容易忽略的特殊处理</div><ul><li>备抵科目（累计折旧、减值准备、坏账准备）未抵减，导致资产虚高</li><li>往来科目未做借贷方重分类，流动/非流动划分错位，影响合计但不影响这个等式本身</li><li>漏记一笔分录或借贷不等，会直接破坏恒等式</li></ul></div>
+</section>
+  
+<section class="card" id="r02">
+  <div class="card-head">
+    <span class="num">02</span>
+    <div>
+      <div class="cat">资产负债表内部</div>
+      <h3>所有者权益内部加总</h3>
+    </div>
+    <div class="badges"><span class="badge" style="background:#3b5bdb1a;color:#3b5bdb;border:1px solid #3b5bdb55">资产负债表</span></div>
+  </div>
+  <div class="formula">所有者权益合计 ＝ 实收资本 ＋ 资本公积 ＋ 盈余公积 ＋ 未分配利润 ＋ 其他综合收益（如有）</div>
+  <p class="narr">所有者权益项目之间也存在加总勾稽。其中“未分配利润”是连接利润表的桥梁（见 04），“其他综合收益”是连接利润表综合收益总额的桥梁（见 05）。各明细之和必须等于所有者权益合计。</p>
+  
+  
+  <div class="pit"><div class="pit-h">⚠️ 容易忽略的特殊处理</div><ul><li>少数股东权益单列，不能并入母公司所有者权益合计</li><li>其他综合收益结转至留存收益后，需注意不再重复计入未分配利润</li></ul></div>
+</section>
+
+  <h2 class="sec-title">二、利润表内部</h2>
+  <p class="sec-sub">流量报表的层层递推。</p>
+  
+<section class="card" id="r03">
+  <div class="card-head">
+    <span class="num">03</span>
+    <div>
+      <div class="cat">利润表内部</div>
+      <h3>利润表层层计算（流量递推）</h3>
+    </div>
+    <div class="badges"><span class="badge" style="background:#2f9e441a;color:#2f9e44;border:1px solid #2f9e4455">利润表</span></div>
+  </div>
+  <div class="formula">营业利润 → 利润总额（±营业外收支） → 净利润 ＝ 利润总额 − 所得税费用</div>
+  <p class="narr">利润表是“层层相减”的流量表：从营业收入出发，扣成本、费用、减值，得营业利润；加减营业外收支得利润总额；再扣所得税费用，得净利润。每一层的小计、合计都相互勾稽，缺一层就会层层失真。</p>
+  
+  
+  <div class="pit"><div class="pit-h">⚠️ 容易忽略的特殊处理</div><ul><li>信用减值损失、资产减值损失列于营业利润之内（新准则），不可误放到营业外</li><li>其他收益、投资收益、公允价值变动收益均影响营业利润</li><li>所得税费用漏提会直接抬高净利润，进而破坏 04 的未分配利润钩稽</li></ul></div>
+</section>
+
+  <h2 class="sec-title">三、利润表 ↔ 资产负债表（跨表核心）</h2>
+  <p class="sec-sub">净利润如何沉淀为资产负债表权益。</p>
+  
+<section class="card" id="r04">
+  <div class="card-head">
+    <span class="num">04</span>
+    <div>
+      <div class="cat">利润表 ↔ 资产负债表</div>
+      <h3>未分配利润桥（最重要的跨表钩稽）</h3>
+    </div>
+    <div class="badges"><span class="badge" style="background:#2f9e441a;color:#2f9e44;border:1px solid #2f9e4455">利润表</span><span class="badge" style="background:#3b5bdb1a;color:#3b5bdb;border:1px solid #3b5bdb55">资产负债表</span></div>
+  </div>
+  <div class="formula">期末未分配利润 ＝ 期初未分配利润 ＋ 本期净利润 − 提取盈余公积 − 宣告分配的现金股利 ± 其他调整（前期差错更正、其他综合收益结转等）</div>
+  <p class="narr">这是教材与实务都最看重的一条。利润表上的“净利润”经过期末结转与分配后，其留存部分必须等于资产负债表“未分配利润”项目的期初期末变动。你素材库《场景八 期末结转与利润分配》的六步分录，正是这条钩稽的记账实现：</p>
+  <div class="conn"><div class="conn-h">📒 与你素材库《场景八》分录的连接</div><ul><li><code>① 结转损益收入：借 主营业务收入等 → 贷 本年利润</code></li><li><code>② 结转损益费用：借 本年利润 → 贷 主营业务成本 / 税金及附加 / 销售管理费用 / 财务费用 / 所得税费用 / 营业外支出</code></li><li><code>③ 结转净利润：借 本年利润 → 贷 利润分配—未分配利润（盈利；亏损反向）</code></li><li><code>④ 提取盈余公积：借 利润分配—提取法定盈余公积 → 贷 盈余公积—法定盈余公积（净利10%；任意盈余公积同理）</code></li><li><code>⑤ 宣告现金股利：借 利润分配—应付现金股利 → 贷 应付股利（宣告时负债增加，未发放前不减少现金）</code></li><li><code>⑥ 结转分配明细：借 利润分配—未分配利润 → 贷 利润分配—提取法定盈余公积 / 应付现金股利（结转后利润分配仅“未分配利润”有余额，即报表项目来源）</code></li></ul></div>
+  <div class="svgwrap"><svg viewBox="0 0 754 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="未分配利润桥"><rect x="20" y="60" width="104" height="70" rx="10" fill="#3b5bdb" opacity="0.14" stroke="#3b5bdb" stroke-width="2"/><text x="72.0" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3b5bdb">期初未分配利润</text><text x="72.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">起点</text><text x="135.0" y="102" text-anchor="middle" font-size="18" fill="#7048e8">→</text><rect x="142" y="60" width="104" height="70" rx="10" fill="#2f9e44" opacity="0.14" stroke="#2f9e44" stroke-width="2"/><text x="194.0" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f9e44">本期净利润</text><text x="194.0" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#7048e8">+</text><text x="257.0" y="102" text-anchor="middle" font-size="18" fill="#7048e8">→</text><rect x="264" y="60" width="104" height="70" rx="10" fill="#868e96" opacity="0.14" stroke="#868e96" stroke-width="2"/><text x="316.0" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#868e96">提取盈余公积</text><text x="316.0" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#7048e8">−</text><text x="379.0" y="102" text-anchor="middle" font-size="18" fill="#7048e8">→</text><rect x="386" y="60" width="104" height="70" rx="10" fill="#868e96" opacity="0.14" stroke="#868e96" stroke-width="2"/><text x="438.0" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#868e96">宣告现金股利</text><text x="438.0" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#7048e8">−</text><text x="501.0" y="102" text-anchor="middle" font-size="18" fill="#7048e8">→</text><rect x="508" y="60" width="104" height="70" rx="10" fill="#868e96" opacity="0.14" stroke="#868e96" stroke-width="2"/><text x="560.0" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#868e96">其他调整</text><text x="560.0" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#7048e8">±</text><text x="623.0" y="102" text-anchor="middle" font-size="18" fill="#7048e8">→</text><rect x="630" y="60" width="104" height="70" rx="10" fill="#3b5bdb" opacity="0.14" stroke="#3b5bdb" stroke-width="2"/><text x="682.0" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3b5bdb">期末未分配利润</text><text x="682.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">终点</text><text x="377.0" y="170" text-anchor="middle" font-size="12" fill="#868e96">沿箭头方向“加净利润、减分配”，起点与终点之差 = 净利润 − 提取盈余公积 − 分配股利 ± 其他调整</text></svg></div>
+  <div class="pit"><div class="pit-h">⚠️ 容易忽略的特殊处理</div><ul><li>股利尚未宣告则不减少未分配利润（只在“应付股利”体现）</li><li>漏提所得税→净利润虚高→钩稽必不平</li><li>损益未全额结转，本年利润仍有余额，会高估未分配利润</li><li>股票股利（借 利润分配—转作股本的股利 → 贷 股本）不影响留存收益总额，但会改变股本与未分配利润的结构</li></ul></div>
+</section>
+  
+<section class="card" id="r05">
+  <div class="card-head">
+    <span class="num">05</span>
+    <div>
+      <div class="cat">利润表 ↔ 资产负债表</div>
+      <h3>综合收益与权益的衔接</h3>
+    </div>
+    <div class="badges"><span class="badge" style="background:#2f9e441a;color:#2f9e44;border:1px solid #2f9e4455">利润表</span><span class="badge" style="background:#3b5bdb1a;color:#3b5bdb;border:1px solid #3b5bdb55">资产负债表</span></div>
+  </div>
+  <div class="formula">综合收益总额 ＝ 净利润 ＋ 其他综合收益</div>
+  <p class="narr">利润表下半部分列示“其他综合收益”和“综合收益总额”。其中其他综合收益（如公允价值变动、外币报表折算差额中直接计入权益的部分）不进净利润，但会进入所有者权益的“其他综合收益”项目，并最终在所有者权益变动表中体现。</p>
+  
+  
+  <div class="pit"><div class="pit-h">⚠️ 容易忽略的特殊处理</div><ul><li>其他综合收益不影响净利润，但影响综合收益总额与所有者权益合计</li><li>以后期间结转（重分类）时，需同步调整留存收益，避免重复计算</li></ul></div>
+</section>
+
+  <h2 class="sec-title">四、现金流量表内部</h2>
+  <p class="sec-sub">主表三类活动净额的加总。</p>
+  
+<section class="card" id="r06">
+  <div class="card-head">
+    <span class="num">06</span>
+    <div>
+      <div class="cat">现金流量表内部</div>
+      <h3>现金流三块拼图</h3>
+    </div>
+    <div class="badges"><span class="badge" style="background:#e8590c1a;color:#e8590c;border:1px solid #e8590c55">现金流量表</span></div>
+  </div>
+  <div class="formula">现金及现金等价物净增加额 ＝ 经营活动净额 ＋ 投资活动净额 ＋ 筹资活动净额 ＋ 汇率变动影响</div>
+  <p class="narr">现金流量表主表按三大活动分类列示净额，加上外币现金的汇率变动影响，三者之和必须等于“现金及现金等价物净增加额”。这是表内最基础的加总勾稽。</p>
+  
+  <div class="svgwrap"><svg viewBox="0 0 682 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="现金流三块拼图"><rect x="20" y="70" width="120" height="70" rx="10" fill="#2f9e44" opacity="0.14" stroke="#2f9e44" stroke-width="2"/><text x="80.0" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#2f9e44">经营活动</text><text x="80.0" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#2f9e44">净额</text><text x="157.0" y="114" text-anchor="middle" font-size="22" fill="#1f2933">+</text><rect x="174" y="70" width="120" height="70" rx="10" fill="#e8590c" opacity="0.14" stroke="#e8590c" stroke-width="2"/><text x="234.0" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#e8590c">投资活动</text><text x="234.0" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#e8590c">净额</text><text x="311.0" y="114" text-anchor="middle" font-size="22" fill="#1f2933">+</text><rect x="328" y="70" width="120" height="70" rx="10" fill="#e8590c" opacity="0.14" stroke="#e8590c" stroke-width="2"/><text x="388.0" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#e8590c">筹资活动</text><text x="388.0" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#e8590c">净额</text><text x="465.0" y="114" text-anchor="middle" font-size="22" fill="#1f2933">+</text><rect x="482" y="70" width="120" height="70" rx="10" fill="#868e96" opacity="0.14" stroke="#868e96" stroke-width="2"/><text x="542.0" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#868e96">汇率变动</text><text x="542.0" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#868e96">影响</text><text x="644" y="114" text-anchor="middle" font-size="22" fill="#1f2933">=</text><rect x="660" y="64" width="150" height="82" rx="12" fill="#7048e8" opacity="0.16" stroke="#7048e8" stroke-width="2.5"/><text x="735" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#7048e8">现金及现金</text><text x="735" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#7048e8">等价物净增加额</text><text x="341.0" y="180" text-anchor="middle" font-size="12" fill="#868e96">三类活动净额加总（含汇率影响）后，必然等于“现金及现金等价物净增加额”</text></svg></div>
+  <div class="pit"><div class="pit-h">⚠️ 容易忽略的特殊处理</div><ul><li>汇率变动影响容易漏填，尤其存在外币现金账户时</li><li>各活动分类错误（如把投资活动现金误放入经营）会破坏净额，但总和仍等于净增加额，需靠分类逻辑自查</li></ul></div>
+</section>
+
+  <h2 class="sec-title">五、现金流量表 ↔ 资产负债表</h2>
+  <p class="sec-sub">现金口径与货币资金口径的衔接。</p>
+  
+<section class="card" id="r07">
+  <div class="card-head">
+    <span class="num">07</span>
+    <div>
+      <div class="cat">现金流量表 ↔ 资产负债表</div>
+      <h3>现金期末余额衔接</h3>
+    </div>
+    <div class="badges"><span class="badge" style="background:#e8590c1a;color:#e8590c;border:1px solid #e8590c55">现金流量表</span><span class="badge" style="background:#3b5bdb1a;color:#3b5bdb;border:1px solid #3b5bdb55">资产负债表</span></div>
+  </div>
+  <div class="formula">期末现金及现金等价物余额 ＝ 期初现金及现金等价物余额 ＋ 现金及现金等价物净增加额</div>
+  <p class="narr">现金流量表末尾的“期末现金及现金等价物余额”不是孤立数字：它等于上期末余额加上本期净增加额（见 06）。这条勾稽把现金流量表首尾串起来，也和资产负债表“货币资金”形成对照（见 08）。</p>
+  
+  
+  <div class="pit"><div class="pit-h">⚠️ 容易忽略的特殊处理</div><ul><li>期初数必须与上年期末数一致，否则整表错位</li><li>净增加额与期末余额方向不匹配（如净减少却期末更高）必为填列错误</li></ul></div>
+</section>
+  
+<section class="card" id="r08">
+  <div class="card-head">
+    <span class="num">08</span>
+    <div>
+      <div class="cat">现金流量表 ↔ 资产负债表</div>
+      <h3>现金流量表现金 vs 资产负债表货币资金</h3>
+    </div>
+    <div class="badges"><span class="badge" style="background:#e8590c1a;color:#e8590c;border:1px solid #e8590c55">现金流量表</span><span class="badge" style="background:#3b5bdb1a;color:#3b5bdb;border:1px solid #3b5bdb55">资产负债表</span></div>
+  </div>
+  <div class="formula">现金流量表「期末现金及现金等价物余额」 ≈ 资产负债表「货币资金」 − 受限存款 − 不满足现金等价物条件的投资</div>
+  <p class="narr">两者口径不同：货币资金包含一切存款，而现金流量表的“现金及现金等价物”只含期限短、流动性强、易转换、价值变动风险很小的投资。因此需剔除受限资金（冻结、承兑汇票保证金、境外不可自由兑换资金等）和 3 个月以上的定期存款。</p>
+  
+  <div class="svgwrap">
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="货币资金拆解">
+  <!-- 大块：货币资金 -->
+  <rect x="40" y="40" width="620" height="60" rx="10" fill="#3b5bdb" opacity="0.12" stroke="#3b5bdb" stroke-width="2.5"/>
+  <text x="350" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#3b5bdb">资产负债表「货币资金」</text>
+
+  <!-- 拆解 -->
+  <g font-size="12.5">
+    <rect x="60" y="130" width="180" height="56" rx="8" fill="#e8590c" opacity="0.18" stroke="#e8590c" stroke-width="2"/>
+    <text x="150" y="152" text-anchor="middle" font-weight="700" fill="#e8590c">现金及现金等价物</text>
+    <text x="150" y="172" text-anchor="middle" fill="#868e96">＝ 现金流量表期末余额</text>
+
+    <rect x="260" y="130" width="160" height="56" rx="8" fill="#868e96" opacity="0.14" stroke="#868e96" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="340" y="152" text-anchor="middle" fill="#1f2933">受限存款</text>
+    <text x="340" y="172" text-anchor="middle" fill="#868e96">冻结/保证金等</text>
+
+    <rect x="440" y="130" width="200" height="56" rx="8" fill="#868e96" opacity="0.14" stroke="#868e96" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="540" y="152" text-anchor="middle" fill="#1f2933">不满足等价物条件</text>
+    <text x="540" y="172" text-anchor="middle" fill="#868e96">如 3 个月以上定期存款</text>
+  </g>
+  <text x="350" y="210" text-anchor="middle" font-size="12" fill="#868e96">货币资金 ≠ 现金流量表现金；需剔除受限资金与不满足“期限短、流动性强、易转换、价值变动风险小”的投资。</text>
+</svg></div>
+  <div class="pit"><div class="pit-h">⚠️ 容易忽略的特殊处理</div><ul><li>银行承兑汇票保证金、信用证保证金等受限存款常被误计入现金</li><li>3 个月以上定期存款不属于现金等价物</li><li>境外子公司受外汇管制、不能自由汇回的现金需剔除</li></ul></div>
+</section>
+
+  <h2 class="sec-title">六、净利润 ↔ 经营现金流（间接法）</h2>
+  <p class="sec-sub">权责发生制与收付实现制的桥梁。</p>
+  
+<section class="card" id="r09">
+  <div class="card-head">
+    <span class="num">09</span>
+    <div>
+      <div class="cat">净利润 ↔ 经营现金流</div>
+      <h3>间接法桥梁（利润与现金的差异）</h3>
+    </div>
+    <div class="badges"><span class="badge" style="background:#2f9e441a;color:#2f9e44;border:1px solid #2f9e4455">利润表</span><span class="badge" style="background:#e8590c1a;color:#e8590c;border:1px solid #e8590c55">现金流量表</span></div>
+  </div>
+  <div class="formula">经营活动现金流量净额 ＝ 净利润 ＋ 非付现费用 − 非经营收益 ± 营运资金变动</div>
+  <p class="narr">补充资料（间接法）从净利润出发，把“赚了利润却没收到钱”或“付了钱却没进费用”的项目调回来：加回折旧、摊销、减值、资产处置损失等非付现费用；减去投资收益、公允价值变动收益、财务收益等非经营收益；再按应收、应付、存货等营运资金的变动调整。最终收敛到经营活动的真实现金净流入。</p>
+  
+  <div class="svgwrap"><svg viewBox="0 0 706 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="间接法桥"><rect x="18" y="55" width="118" height="78" rx="10" fill="#2f9e44" opacity="0.14" stroke="#2f9e44" stroke-width="2"/><text x="77.0" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#2f9e44">净利润</text><text x="146.0" y="99.0" text-anchor="middle" font-size="18" fill="#7048e8">→</text><rect x="156" y="55" width="118" height="78" rx="10" fill="#868e96" opacity="0.14" stroke="#868e96" stroke-width="2"/><text x="215.0" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#868e96">非付现费用</text><text x="215.0" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#868e96">折旧/摊销/减值/处置损失</text><text x="215.0" y="151" text-anchor="middle" font-size="15" font-weight="800" fill="#7048e8">+</text><text x="284.0" y="99.0" text-anchor="middle" font-size="18" fill="#7048e8">→</text><rect x="294" y="55" width="118" height="78" rx="10" fill="#868e96" opacity="0.14" stroke="#868e96" stroke-width="2"/><text x="353.0" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#868e96">非经营收益</text><text x="353.0" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#868e96">投资收益/公允价值变动/财务收益</text><text x="353.0" y="151" text-anchor="middle" font-size="15" font-weight="800" fill="#7048e8">−</text><text x="422.0" y="99.0" text-anchor="middle" font-size="18" fill="#7048e8">→</text><rect x="432" y="55" width="118" height="78" rx="10" fill="#868e96" opacity="0.14" stroke="#868e96" stroke-width="2"/><text x="491.0" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#868e96">营运资金变动</text><text x="491.0" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#868e96">应收↓应付↑加回；反之减去</text><text x="491.0" y="151" text-anchor="middle" font-size="15" font-weight="800" fill="#7048e8">±</text><text x="560.0" y="99.0" text-anchor="middle" font-size="18" fill="#7048e8">→</text><rect x="570" y="55" width="118" height="78" rx="10" fill="#e8590c" opacity="0.14" stroke="#e8590c" stroke-width="2"/><text x="629.0" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#e8590c">经营活动</text><text x="629.0" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#e8590c">现金流量净额</text><text x="353.0" y="180" text-anchor="middle" font-size="12" fill="#868e96">从净利润出发，调掉“不影响现金”的项目，最终收敛到经营活动的真实现金净流入</text></svg></div>
+  <div class="pit"><div class="pit-h">⚠️ 容易忽略的特殊处理</div><ul><li>递延所得税资产/负债变动需纳入非付现调整</li><li>固定资产报废损失加回、处置收益减去，方向别反</li><li>存货增加是现金流出（减），存货减少是现金流入（加）</li></ul></div>
+</section>
+
+  <h2 class="sec-title">七、交叉钩稽</h2>
+  <p class="sec-sub">收入、所得税、所有者权益变动表的综合验证。</p>
+  
+<section class="card" id="r10">
+  <div class="card-head">
+    <span class="num">10</span>
+    <div>
+      <div class="cat">交叉钩稽</div>
+      <h3>收入与应收/合同资产/预收的对照</h3>
+    </div>
+    <div class="badges"><span class="badge" style="background:#2f9e441a;color:#2f9e44;border:1px solid #2f9e4455">利润表</span><span class="badge" style="background:#3b5bdb1a;color:#3b5bdb;border:1px solid #3b5bdb55">资产负债表</span></div>
+  </div>
+  <div class="formula">营业收入 ≈ 销售商品提供劳务收到的现金 ＋（应收账款＋合同资产期末−期初） −（预收账款期末−期初） − 当期销项税额</div>
+  <p class="narr">权责发生制下的营业收入，与现金口径的“销售收现”并不相等。沿着“应收增加、预收减少”会拉大两者差距；反之缩小。这条把利润表的收入与资产负债表债权、合同资产、预收负债以及现金流量表收现连成一条线，是识别虚增收入的有力校验。</p>
+  
+  
+  <div class="pit"><div class="pit-h">⚠️ 容易忽略的特殊处理</div><ul><li>应收账款与合同资产需合并观察（新收入准则下两者并列）</li><li>含税收入需剔除销项税再与收现比较</li><li>大量应收增长而收现停滞，是收入质量预警信号</li></ul></div>
+</section>
+  
+<section class="card" id="r11">
+  <div class="card-head">
+    <span class="num">11</span>
+    <div>
+      <div class="cat">交叉钩稽</div>
+      <h3>所得税费用与应交税费/递延所得税</h3>
+    </div>
+    <div class="badges"><span class="badge" style="background:#2f9e441a;color:#2f9e44;border:1px solid #2f9e4455">利润表</span><span class="badge" style="background:#3b5bdb1a;color:#3b5bdb;border:1px solid #3b5bdb55">资产负债表</span></div>
+  </div>
+  <div class="formula">所得税费用 ＝ 当期所得税费用 ＋ 递延所得税费用；并对应 应交税费—应交所得税、递延所得税资产/负债</div>
+  <p class="narr">利润表的所得税费用由当期与递延两部分构成。当期部分形成“应交税费—应交所得税”负债，递延部分形成递延所得税资产或负债。漏提所得税费用会同时破坏 03（净利润）与 04（未分配利润）两条钩稽，是实务中最常见的“不平”根源。</p>
+  
+  
+  <div class="pit"><div class="pit-h">⚠️ 容易忽略的特殊处理</div><ul><li>所得税费用漏提→净利润虚高→未分配利润钩稽不平（见 04）</li><li>递延所得税方向与税率变动需核对，避免资产/负债错配</li></ul></div>
+</section>
+  
+<section class="card" id="r12">
+  <div class="card-head">
+    <span class="num">12</span>
+    <div>
+      <div class="cat">交叉钩稽</div>
+      <h3>所有者权益变动表的总桥接</h3>
+    </div>
+    <div class="badges"><span class="badge" style="background:#3b5bdb1a;color:#3b5bdb;border:1px solid #3b5bdb55">资产负债表</span><span class="badge" style="background:#2f9e441a;color:#2f9e44;border:1px solid #2f9e4455">利润表</span><span class="badge" style="background:#e8590c1a;color:#e8590c;border:1px solid #e8590c55">现金流量表</span></div>
+  </div>
+  <div class="formula">所有者权益期末 − 期初 ＝ 净利润 ＋ 其他综合收益 ＋ 所有者投入资本 − 向所有者分配 ＋ 权益内部结转</div>
+  <p class="narr">所有者权益变动表是三张主表的“汇总桥”：它把利润表的净利润、其他综合收益（05），以及利润分配（04 的股利、盈余公积），还有股东投入与分配，全部串成一条所有者权益的变动轨迹，期末减期初的余额变动应等于各项目加总。它同时验证了资产负债表权益合计（02）与利润表结果。</p>
+  
+  
+  <div class="pit"><div class="pit-h">⚠️ 容易忽略的特殊处理</div><ul><li>权益内部结转（如盈余公积补亏）不改变总额，但需在表中单列</li><li>向所有者分配需与 04 的宣告股利口径一致</li><li>与现金流量表“筹资活动—分配股利偿还利息”现金流出相互印证</li></ul></div>
+</section>
+
+  <h2 class="sec-title" id="summary">⚡ 易错点速记表</h2>
+  <div class="summary">
+    <table>
+      <tr><th>编号</th><th>关系</th><th>最易踩的坑</th></tr>
+      <tr><td>01</td><td>资产负债表恒等式</td><td>备抵未抵减、往来未重分类</td></tr>
+      <tr><td>04</td><td>未分配利润桥</td><td>漏提所得税、损益未结转、股利未宣告即减</td></tr>
+      <tr><td>06</td><td>现金流三块拼图</td><td>漏填汇率变动影响</td></tr>
+      <tr><td>08</td><td>现金 vs 货币资金</td><td>受限存款、3个月以上定存误计入现金</td></tr>
+      <tr><td>09</td><td>间接法桥</td><td>非付现/非经营方向调反、递延税漏调</td></tr>
+      <tr><td>10</td><td>收入与应收预收</td><td>应收猛增而收现停滞=收入质量预警</td></tr>
+      <tr><td>11</td><td>所得税费用</td><td>漏提→连环破坏 03、04</td></tr>
+    </table>
+  </div>
+
+  <div class="note">
+    <b>依据与口径说明：</b><br>
+    • 报表项目与列报格式以财政部《关于修订印发 2019 年度一般企业财务报表格式的通知》（财会〔2019〕6号）为基准，采用已执行新金融/收入/租赁准则的列报。<br>
+    • 未分配利润桥的分录连接，取自你现有《会计分录素材库》「场景八 期末结转与利润分配」，保持与你素材库措辞一致；任意盈余公积、股票股利按同一逻辑扩展。<br>
+    • 本素材为科普/教学用途，重大会计估计、跨境合并、金融工具复杂情形请结合准则原文与企业实际，并咨询执业注册会计师。<br>
+    • 配套素材：素材二《三张财务报表完整结构》（项目级公式），本篇在其之上提炼“表与表之间”的核心勾稽。
+  </div>
+</div>
+</div></div>
+<div class="modnav" data-reveal><a href="m1-structure.html" class="ghost">‹ 上一模块：① 报表结构</a><a href="index.html" class="ghost">🏠 学习地图</a><a href="m3-case.html">下一模块：③ 教学案例 ›</a></div>
+<footer>
+<div class="footer-inner">
+  <span class="f-brand"><span class="brand-mark">财</span>财务报表学习站 · FINANCIAL REPORT LEARNING</span>
+  <span class="footer-links">
+    <a href="index.html">学习地图</a>
+    <a href="m1-structure.html">① 报表结构</a>
+    <a href="m2-articulation.html">② 报表勾稽</a>
+    <a href="m3-case.html">③ 教学案例</a>
+    <a href="https://cxknojb.github.io/tan-lile-portfolio/" target="_blank" rel="noopener">返回个人简历站</a>
+  </span>
+</div>
+记账账 · 财务会计专家　|　三张报表核心勾稽关系</footer>
+<button class="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="返回顶部">↑</button>
+</body>
+</html>
