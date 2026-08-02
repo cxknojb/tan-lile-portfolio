@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按照会计类别和业务专题整理的会计分录学习与快速查询工具。">
+  <meta name="theme-color" content="#f7f8f9">
+  <title>会计分录大全｜会计学习与快速查询工具</title>
+  <link rel="stylesheet" href="styles.css?v=mobile-20260802-3">
+</head>
+<body>
+  <a class="skip-link" href="#entryLibrary">跳到分录查询</a>
+
+  <header class="topbar" id="top">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="收起分录目录">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="tl-mark" href="../" aria-label="TL，返回个人主页">TL</a>
+      <a class="site-name" href="#home">会计分录大全</a>
+    </div>
+    <div class="topbar-links">
+      <a href="../">返回个人主页</a>
+      <a href="https://github.com/cxknojb" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="会计分录目录">
+    <div class="sidebar-heading">
+      <p>ACCOUNTING ENTRY INDEX</p>
+      <strong>分类目录</strong>
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="关闭分录目录">×</button>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav" aria-label="大类与专题导航">
+      <a class="nav-home" href="#home"><span>⌂</span>首页</a>
+      <div class="nav-divider"></div>
+      <div id="categoryNav"></div>
+    </nav>
+
+    <div class="sidebar-tools">
+      <div class="search-wrap">
+        <label for="search">搜索分录</label>
+        <div class="search-field">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" autocomplete="off" placeholder="业务、专题或会计科目">
+          <button id="clearSearch" type="button" aria-label="清空搜索" hidden>×</button>
+        </div>
+        <p class="search-status" id="searchStatus" aria-live="polite">输入关键词快速定位</p>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+      <div class="sidebar-actions">
+        <button id="expandAll" type="button">＋ 展开全部</button>
+        <button id="collapseAll" type="button">− 折叠全部</button>
+      </div>
+      <a class="sidebar-home-link" href="../">TL · 返回个人主页</a>
+    </div>
+  </aside>
+  <button class="sidebar-mask" id="sidebarMask" type="button" aria-label="关闭分录目录" tabindex="-1"></button>
+
+  <main class="page-shell">
+    <section class="intro" id="home" aria-labelledby="pageTitle">
+      <div class="intro-copy">
+        <p class="eyebrow">ACCOUNTING ENTRY HANDBOOK</p>
+        <h1 id="pageTitle">会计分录大全</h1>
+        <p class="intro-lead">从经济业务出发，快速查询对应会计处理</p>
+        <p class="intro-text">按照会计类别和业务专题整理常见会计分录，用于日常复习、快速查询和知识回顾。</p>
+        <a class="primary-button" href="#entryLibrary">进入分录查询 <span>↓</span></a>
+      </div>
+
+      <div class="intro-directory" aria-labelledby="directoryTitle">
+        <div class="directory-title">
+          <div><p>CONTENT MAP</p><h2 id="directoryTitle">目录结构</h2></div>
+          <span><strong id="topicTotal">19</strong> 个专题</span>
+        </div>
+        <div class="category-overview" id="categoryOverview"></div>
+      </div>
+    </section>
+
+    <section class="library" id="entryLibrary" aria-labelledby="libraryTitle">
+      <header class="library-header">
+        <div>
+          <p class="eyebrow">QUICK REFERENCE</p>
+          <h2 id="libraryTitle">分录查询</h2>
+          <p>从左侧目录选择专题，或展开业务事项查看会计处理。</p>
+        </div>
+        <button class="inline-directory-button" id="inlineDirectoryButton" type="button">☰ 打开目录</button>
+      </header>
+      <div class="content" id="content"></div>
+    </section>
+
+    <section class="project-notes" id="projectNotes" aria-labelledby="notesTitle">
+      <div class="notes-inner">
+        <div class="notes-heading">
+          <p class="eyebrow">ABOUT THIS TOOL</p>
+          <h2 id="notesTitle">关于会计分录大全</h2>
+          <p>一个用于整理常见会计分录、帮助快速查询和复习的在线手册。</p>
+        </div>
+        <div class="notes-grid">
+          <article><span>01</span><h3>项目用途</h3><p>查询容易遗忘的会计分录，辅助 CPA 会计复习，并建立经济业务与借贷处理之间的联系。</p></article>
+          <article><span>02</span><h3>使用方式</h3><p>选择会计类别 → 进入业务专题 → 展开具体事项 → 查看会计处理。</p></article>
+          <article><span>03</span><h3>内容说明</h3><p>内容来源于个人资料整理，仅用于学习和复习，不替代正式准则、教材或企业实际会计政策。</p></article>
+        </div>
+        <footer class="notes-footer">
+          <p>设计与整理：<strong>TL · 谭理乐</strong></p>
+          <div><a href="../">返回个人主页</a><a href="https://github.com/cxknojb" target="_blank" rel="noreferrer">GitHub ↗</a><a href="#top">返回顶部 ↑</a></div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">本工具需要启用 JavaScript 才能载入分录目录和内容。</p></noscript>
+  <script src="data.js"></script>
+  <script src="semantics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
