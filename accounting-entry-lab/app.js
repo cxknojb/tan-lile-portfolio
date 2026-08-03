@@ -29,6 +29,14 @@
       .replace(/"/g, "&quot;");
   }
 
+  function collectText(value, output) {
+    const result = output || [];
+    if (typeof value === "string") result.push(value);
+    else if (Array.isArray(value)) value.forEach((item) => collectText(item, result));
+    else if (value && typeof value === "object") Object.values(value).forEach((item) => collectText(item, result));
+    return result;
+  }
+
   function categoryMeta(name) {
     return CATEGORY_META[name] || { code: "ACCOUNTING", description: "该类别下的常见会计业务处理。", color: "#6687a2", soft: "#e8eef2" };
   }
@@ -38,115 +46,71 @@
     element.style.setProperty("--cat-soft", meta.soft);
   }
 
-  function formatLedgerText(rawText) {
-    const output = [];
-    let inDirection = false;
+  function wrapNotes(plain) {
+    return String(plain).replace(/【([^】]+)】/g, '<span class="lr-note">【$1】</span>');
+  }
 
+  function formatLedgerHtml(rawText) {
     const sourceLines = String(rawText || "")
       .replace(/\r/g, "")
       .split("\n")
-      .flatMap((rawLine) => rawLine.trim().split(/\s+(?=(?:借|贷)[：:])/g));
-
+      .flatMap((rawLine) => rawLine.trim().split(/(?=(?:借|贷)[：:])/g));
+    const out = [];
+    let inDirection = false;
     sourceLines.forEach((rawLine) => {
       const line = rawLine.trim();
       if (!line) {
-        if (output.length && output[output.length - 1] !== "") output.push("");
+        out.push('<div class="lr-gap"></div>');
         inDirection = false;
         return;
       }
-
       const direction = line.match(/^(借|贷)[：:]\s*(.*)$/);
       if (direction) {
-        if (output.length && output[output.length - 1] !== "") output.push("");
-        output.push(direction[1] + "：" + direction[2]);
+        out.push(
+          '<div class="lr-line lr-dir-line">' +
+            '<span class="lr-dir">' + direction[1] + '：</span>' +
+            '<span class="lr-acc">' + wrapNotes(escapeHtml(direction[2])) + '</span>' +
+          '</div>'
+        );
         inDirection = true;
         return;
       }
-
-      const explanatoryLine = /[：:]$/.test(line) || /^(同时|期初|各期|批准前|批准后|确认收入|结转成本|盘盈|盘亏|计提|转回|处置)/.test(line);
-      if (explanatoryLine) {
-        if (output.length && output[output.length - 1] !== "") output.push("");
-        output.push(line);
+      const explanatory = /[：:]$/.test(line) || /^(同时|期初|各期|批准前|批准后|确认收入|结转成本|盘盈|盘亏|计提|转回|处置|摊销|支付|达到|报废|资本性|费用性|购买|注)/.test(line);
+      if (explanatory) {
+        out.push('<div class="lr-line lr-head">' + wrapNotes(escapeHtml(line)) + '</div>');
         inDirection = false;
         return;
       }
-
-      output.push(inDirection ? "    " + line : line);
-    });
-
-    return output.join("\n").replace(/\n{3,}/g, "\n\n").trim();
-  }
-
-  function normalizeLabel(value) {
-    return String(value || "").replace(/\s+/g, "").replace(/[()（）]/g, "").toLowerCase();
-  }
-
-  function looksLikeRowLabel(value) {
-    const text = String(value || "").trim();
-    return Boolean(text) && !text.includes("\n") && text.length <= 36 && !/(?:借|贷)[：:]/.test(text) && !text.includes("【");
-  }
-
-  function entryDisplayConfig(topicNumber, entryName) {
-    const topicConfig = (typeof ENTRY_DISPLAY_SEMANTICS !== "undefined" && ENTRY_DISPLAY_SEMANTICS[String(topicNumber)]) || {};
-    return topicConfig[entryName] || topicConfig["*"] || {};
-  }
-
-  function splitSemanticRow(row, entry, config) {
-    const cells = (row || []).map((cell) => String(cell || "").trim()).filter(Boolean);
-    let labelCount = Number.isInteger(config.labelCells) ? config.labelCells : 0;
-    if (!Number.isInteger(config.labelCells)) {
-      while (labelCount < cells.length - 1 && looksLikeRowLabel(cells[labelCount])) labelCount += 1;
-    }
-
-    const labels = cells.slice(0, labelCount).filter((label) => normalizeLabel(label) !== normalizeLabel(entry.name));
-    let columns = cells.slice(labelCount);
-    if (config.pairColumnNotes && columns.length > 2) {
-      if (columns.length === 4) {
-        columns = [columns[0] + "\n" + columns[1], columns[2] + "\n" + columns[3]];
-      } else if (columns.length === 3) {
-        const middleIsNote = /^【/.test(columns[1]);
-        const lastIsNote = /^【/.test(columns[2]);
-        if (middleIsNote) columns = [columns[0] + "\n" + columns[1], columns[2]];
-        else if (lastIsNote) columns = [columns[0], columns[1] + "\n" + columns[2]];
+      if (/^【.+】$/.test(line) || /[。.]$/.test(line)) {
+        out.push('<div class="lr-line lr-note-line">' + wrapNotes(escapeHtml(line)) + '</div>');
+        inDirection = false;
+        return;
       }
-    }
-    if (config.mergeExtraColumns && config.columns && columns.length > config.columns.length) {
-      const keep = columns.slice(0, Math.max(config.columns.length - 1, 0));
-      const tail = columns.slice(Math.max(config.columns.length - 1, 0)).join("\n");
-      columns = keep.concat(tail);
-    }
-    return { labels, columns };
+      out.push(
+        '<div class="lr-line lr-sub">' +
+          '<span class="lr-acc">' + wrapNotes(escapeHtml(line)) + '</span>' +
+        '</div>'
+      );
+      inDirection = true;
+    });
+    return out.join("");
   }
 
-  function combineSemanticRows(rows, entry, config, groupIndex) {
-    const parsed = rows.map((row) => splitSemanticRow(row, entry, config));
-    const labels = [];
-    parsed.forEach((item) => item.labels.forEach((label) => {
-      if (!labels.some((existing) => normalizeLabel(existing) === normalizeLabel(label))) labels.push(label);
-    }));
-    if (config.rowLabels && config.rowLabels[groupIndex]) labels.unshift(config.rowLabels[groupIndex]);
-
-    const width = Math.max(0, ...parsed.map((item) => item.columns.length));
-    const columns = Array.from({ length: width }, (_, columnIndex) => {
-      const parts = [];
-      parsed.forEach((item) => {
-        const value = item.columns[columnIndex];
-        if (value && !parts.some((part) => normalizeLabel(part) === normalizeLabel(value))) parts.push(value);
-      });
-      return parts.join("\n");
-    }).filter(Boolean);
-    return { labels, columns };
+  function formatNarrativeHtml(rawText) {
+    return String(rawText || "")
+      .replace(/\r/g, "")
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => '<div class="lr-line lr-narrative">' + wrapNotes(escapeHtml(line)) + '</div>')
+      .join("");
   }
 
-  function semanticRows(entry, context) {
-    const config = entryDisplayConfig(context.topic.num, entry.name);
-    const rows = entry.detail || [];
-    if (!config.rowGroups) return rows.map((row) => splitSemanticRow(row, entry, config));
-    return config.rowGroups.map((indexes, groupIndex) => combineSemanticRows(indexes.map((index) => rows[index]).filter(Boolean), entry, config, groupIndex));
+  function semanticRows(entry) {
+    return entry.rows || [];
   }
 
-  function renderLedgerRow(item, entry, context) {
-    const config = entryDisplayConfig(context.topic.num, entry.name);
+  function renderLedgerRow(item) {
     const block = document.createElement("section");
     block.className = "ledger-row";
 
@@ -157,40 +121,28 @@
       block.appendChild(path);
     }
 
-    if (config.headerOnly) {
-      const legend = document.createElement("div");
-      legend.className = "semantic-column-legend";
-      const labels = config.columnsFromContent ? item.columns : (config.columns || item.columns);
-      labels.forEach((label) => {
-        const badge = document.createElement("span");
-        badge.textContent = label;
-        legend.appendChild(badge);
-      });
-      block.appendChild(legend);
-      return block;
-    }
-
     const grid = document.createElement("div");
     grid.className = "ledger-grid";
-    grid.style.setProperty("--columns", Math.min(item.columns.length || 1, 2));
-    item.columns.forEach((column, columnIndex) => {
+    grid.style.setProperty("--columns", Math.min(item.columns.length || 1, 3));
+    item.columns.forEach((column) => {
       const columnBlock = document.createElement("div");
-      columnBlock.className = "ledger-column";
-      let header = config.columns && config.columns[columnIndex];
-      if (config.commonWhenSingle && item.columns.length === 1 && config.columns && config.columns.length > 1) header = config.commonLabel || "两种模式通用";
-      if (header) {
+      columnBlock.className = "ledger-column ledger-column--" + (column.kind || "ledger");
+      if (column.heading) {
         const heading = document.createElement("div");
         heading.className = "ledger-column-heading";
-        heading.textContent = header;
+        heading.textContent = column.heading;
         columnBlock.appendChild(heading);
       }
-      const text = document.createElement("pre");
-      text.className = "ledger-text";
-      text.textContent = formatLedgerText(column);
+      const text = document.createElement("div");
+      text.className = "ledger-text ledger-text--" + (column.kind || "ledger");
+      text.innerHTML = column.kind === "ledger" ? formatLedgerHtml(column.text) : formatNarrativeHtml(column.text);
+      if (column.notes && column.notes.length) {
+        text.innerHTML += '<div class="ledger-attached-notes">' + column.notes.map((note) => wrapNotes(escapeHtml(note))).join(" ") + '</div>';
+      }
       columnBlock.appendChild(text);
       grid.appendChild(columnBlock);
     });
-    block.appendChild(grid);
+    if (item.columns.length) block.appendChild(grid);
     return block;
   }
 
@@ -276,8 +228,8 @@
     button.addEventListener("click", () => setEntryOpen(wrapper, !wrapper.classList.contains("open")));
     wrapper.append(button, detail);
 
-    const searchText = [context.category.cat, context.topic.title, context.group.heading || "", context.group.notes || [], entry.name, entry.detail || []]
-      .flat(Infinity).join(" ").toLowerCase();
+    const searchText = collectText([context.category.cat, context.topic.title, context.group.headings || [], context.group.notes || [], entry.name, entry.rows || []])
+      .join(" ").toLowerCase();
     state.entries.push({ wrapper, button, detail, label: $(".entry-label", button), entry, context, searchText });
     return wrapper;
   }
@@ -309,13 +261,19 @@
 
         const body = document.createElement("div");
         body.className = "topic-body";
+        let previousHeadings = [];
         topic.groups.forEach((group) => {
-          if (group.heading) {
-            const heading = document.createElement("h4");
-            heading.className = "group-heading";
-            heading.textContent = group.heading;
+          const headings = group.headings || [];
+          let sharedDepth = 0;
+          while (sharedDepth < headings.length && headings[sharedDepth] === previousHeadings[sharedDepth]) sharedDepth += 1;
+          headings.slice(sharedDepth).forEach((text, offset) => {
+            const headingIndex = sharedDepth + offset;
+            const heading = document.createElement(headingIndex === 0 ? "h4" : "h5");
+            heading.className = headingIndex === 0 ? "group-heading" : "group-subheading";
+            heading.textContent = text;
             body.appendChild(heading);
-          }
+          });
+          previousHeadings = headings;
           if (group.notes && group.notes.length) {
             const note = document.createElement("p");
             note.className = "group-note";
@@ -381,15 +339,29 @@
     $$("mark[data-search-mark]").forEach((mark) => mark.replaceWith(document.createTextNode(mark.textContent)));
   }
 
+  function highlightTerm(root, term) {
+    const lower = String(term || "").toLowerCase();
+    if (!lower) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const idx = node.nodeValue.toLowerCase().indexOf(lower);
+      if (idx >= 0) {
+        const range = document.createRange();
+        try {
+          range.setStart(node, idx);
+          range.setEnd(node, idx + lower.length);
+          const mark = document.createElement("mark");
+          mark.dataset.searchMark = "";
+          range.surroundContents(mark);
+        } catch (e) { /* ignore cross-node matches */ }
+        return;
+      }
+    }
+  }
+
   function highlightText(element, term) {
-    const text = element.textContent;
-    const index = text.toLowerCase().indexOf(term.toLowerCase());
-    if (index < 0) return;
-    element.textContent = "";
-    const mark = document.createElement("mark");
-    mark.dataset.searchMark = "";
-    mark.textContent = text.slice(index, index + term.length);
-    element.append(document.createTextNode(text.slice(0, index)), mark, document.createTextNode(text.slice(index + term.length)));
+    highlightTerm(element, term);
   }
 
   function openSearchResult(item, term) {

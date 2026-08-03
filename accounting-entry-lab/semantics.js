@@ -9,7 +9,7 @@ const ENTRY_DISPLAY_SEMANTICS = {
       labelCells: 0,
       columns: ["成本模式", "公允价值模式"],
       mergeExtraColumns: true,
-      rowGroups: [[0], [1], [2, 3, 4], [5, 6]],
+      rowGroups: [[0], [1], [2], [3]],
       rowLabels: [
         "投资性房地产转为固定资产",
         "投资性房地产转为存货",
