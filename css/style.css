@@ -153,6 +153,10 @@ a:focus-visible {
   body:hover .cursor-glow {
     opacity: 1;
   }
+
+  body.in-hero .cursor-glow {
+    opacity: 0;
+  }
 }
 
 .site-header {
@@ -340,6 +344,32 @@ a:focus-visible {
   overflow: hidden;
   color: #f5f7fa;
   background: linear-gradient(135deg, #090d12 0%, #0d141c 50%, #111923 100%);
+}
+
+.hero-blackhole {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-blackhole iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 10, 15, 0.62) 0%, rgba(5, 10, 15, 0.28) 40%, transparent 66%),
+    linear-gradient(to top, rgba(5, 10, 15, 0.4) 0%, transparent 22%);
 }
 
 .hero-grid {
@@ -713,6 +743,7 @@ a:focus-visible {
   letter-spacing: 0.14em;
   white-space: nowrap;
   animation: ticker-scroll 42s linear infinite;
+  will-change: transform;
 }
 
 .ticker-group {
@@ -903,6 +934,41 @@ a:focus-visible {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.8;
+}
+
+.education-facts {
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(70, 85, 99, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.education-facts li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 14px;
+  align-items: baseline;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.education-facts li > strong {
+  color: var(--ink-soft);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+.education-facts li > span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .education-story-reverse figure {
@@ -2440,6 +2506,11 @@ a:focus-visible {
     min-height: 100svh;
   }
 
+  .hero-veil {
+    background:
+      linear-gradient(180deg, rgba(5, 10, 15, 0.18) 0%, rgba(5, 10, 15, 0.44) 46%, rgba(5, 10, 15, 0.78) 100%);
+  }
+
   .hero-layout {
     display: block;
     padding-block: 108px 96px;
@@ -2744,6 +2815,11 @@ a:focus-visible {
 
   .education-story h3 {
     font-size: 28px;
+  }
+
+  .education-facts li {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 
   .path-bridge i {

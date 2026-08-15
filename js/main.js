@@ -185,8 +185,9 @@ function animateCounters(panel) {
 function startRotatingWords() {
   if (!rotatingWord || reduceMotion.matches) return;
   const words = [
-    "周度银企对账",
-    "未匹配事项核查",
+    "多主体资金核对",
+    "差异事项核查",
+    "月末清理与档案归档",
     "财务分析与业务理解",
     "税法知识结构化"
   ];
@@ -204,6 +205,16 @@ function startRotatingWords() {
 
 function setupCursorGlow() {
   if (!cursorGlow || reduceMotion.matches || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  const heroEl = document.querySelector(".hero");
+
+  function updateGlowVisibility() {
+    const inHero = heroEl && window.scrollY < heroEl.offsetHeight * 0.85;
+    document.body.classList.toggle("in-hero", Boolean(inHero));
+  }
+
+  updateGlowVisibility();
+  window.addEventListener("scroll", updateGlowVisibility, { passive: true });
 
   let targetX = window.innerWidth / 2;
   let targetY = window.innerHeight / 2;
