@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>杜邦分析 · 地产板块行业分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+<div id="toolbar"></div>
+
+<main class="page">
+  <div class="sec-head">
+    <div class="kicker">DUPONT ANALYSIS · 2015–2025</div>
+    <h1>杜邦分析：ROE 的三层拆解</h1>
+    <p>杜邦分析法将净资产收益率（ROE）拆解为三个驱动因素：<b>ROE = 销售净利率 × 总资产周转率 × 权益乘数</b>。销售净利率反映盈利能力，总资产周转率反映营运效率，权益乘数反映财务杠杆。</p>
+  </div>
+
+  <div class="kpi-band" id="kpiBand"></div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-h"><h2>ROE 十年趋势</h2><span class="card-note">% · 净资产收益率</span></div>
+      <div class="chartbox" id="c_roe"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>销售净利率十年趋势</h2><span class="card-note">% · 盈利因子</span></div>
+      <div class="chartbox" id="c_net"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>总资产周转率十年趋势</h2><span class="card-note">次 · 营运因子</span></div>
+      <div class="chartbox" id="c_turn"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>权益乘数十年趋势</h2><span class="card-note">倍 · 杠杆因子</span></div>
+      <div class="chartbox" id="c_mult"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>三因素对比</h2><span class="card-note" id="cmpYear"></span></div>
+      <div class="chartbox" id="c_cmp"></div>
+      <div class="card-foot">当前公司 vs 对标基准的三因素（快照年）。</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>杜邦分解树</h2><span class="card-note"><select class="tsel" id="treeYear" aria-label="选择杜邦分解树年份"></select></span></div>
+      <div id="dupontTree" style="padding:12px 0"></div>
+      <div class="card-foot">每个因子下方标注「公司值 ｜ 同年行业均值」。</div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>ROE、销售净利率、总资产周转率、权益乘数来自财务指标表；对标基准虚线 = 所选基准。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: true, init: function () {
+  var D = RE.D, C = RE.C, Y = RE.YEARS, n = RE.NY - 1;
+  var code = RE.state.code, name = RE.coName(code), bmLabel = RE.benchLabel();
+  var f = D.fin[code];
+
+  document.getElementById('kpiBand').innerHTML = [
+    ['ROE', f.roe[n], '%'], ['销售净利率', f.net_margin[n], '%'],
+    ['总资产周转率', f.asset_turnover[n], '次'], ['权益乘数', f.equity_multiplier[n], '倍'],
+  ].map(function (k) { return '<div class="kpi"><div class="k-label">' + k[0] + '</div><div class="k-val">' + (k[1] == null ? '—' : k[1]) + '<span class="u">' + k[2] + '</span></div><div class="k-sub">' + name + ' · 2025</div></div>'; }).join('');
+
+  function trendCompare(id, key, unit) {
+    RE.el(id).setOption(RE.axisBase(Y, {
+      legend: { data: [name, bmLabel], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+      yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}' + unit }, splitLine: { lineStyle: { color: C.grid } } },
+      series: [
+        { name: name, type: 'line', data: f[key], symbol: 'circle', symbolSize: 5, lineStyle: { color: C.navy, width: 2.5 }, itemStyle: { color: C.navy } },
+        { name: bmLabel, type: 'line', data: RE.benchSeries(key), symbol: 'none', lineStyle: { color: C.gold, width: 1.5, type: 'dashed' }, itemStyle: { color: C.gold } },
+      ],
+    }));
+  }
+  trendCompare('c_roe', 'roe', '%');
+  trendCompare('c_net', 'net_margin', '%');
+  trendCompare('c_turn', 'asset_turnover', '次');
+  trendCompare('c_mult', 'equity_multiplier', '倍');
+
+  // 三因素对比（最新年横向条形）
+  document.getElementById('cmpYear').textContent = Y[n] + ' 年';
+  var cmp = [
+    { name: '销售净利率(%)', co: f.net_margin[n], bm: RE.benchSeries('net_margin')[n] },
+    { name: '总资产周转率(次)', co: f.asset_turnover[n], bm: RE.benchSeries('asset_turnover')[n] },
+    { name: '权益乘数(倍)', co: f.equity_multiplier[n], bm: RE.benchSeries('equity_multiplier')[n] },
+  ];
+  RE.el('c_cmp').setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#fff', borderColor: C.line, textStyle: { color: C.ink, fontSize: 12 } },
+    legend: { data: [name, bmLabel], top: 0, right: 0, itemWidth: 14, itemHeight: 8, textStyle: { color: C.soft, fontSize: 11 } },
+    grid: { left: 8, right: 16, top: 36, bottom: 8, containLabel: true },
+    xAxis: { type: 'value', splitLine: { lineStyle: { color: C.grid } }, axisLabel: { color: C.soft, fontSize: 11 } },
+    yAxis: { type: 'category', data: cmp.map(function (d) { return d.name; }), axisLine: { lineStyle: { color: C.line } }, axisLabel: { color: C.soft, fontSize: 11 } },
+    series: [
+      { name: name, type: 'bar', data: cmp.map(function (d) { return d.co; }), barWidth: '38%', itemStyle: { color: C.navy, borderRadius: [0,3,3,0] } },
+      { name: bmLabel, type: 'bar', data: cmp.map(function (d) { return d.bm; }), barWidth: '38%', itemStyle: { color: C.sand, borderRadius: [0,3,3,0] } },
+    ],
+  });
+
+  // 杜邦分解树（HTML，带年份切换 + 同年行业均值对比）
+  var treeSel = document.getElementById('treeYear');
+  treeSel.innerHTML = Y.map(function (y, i) { return '<option value="' + i + '"' + (i === n ? ' selected' : '') + '>' + y + ' 年</option>'; }).join('');
+  function fmtNum(v) { return v == null ? '—' : v; }
+  function treeNode(label, co, bm, unit, color) {
+    var bmTxt = (bm == null ? '—' : bm) + (unit || '');
+    return '<div style="background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;text-align:center;min-width:130px">'
+      + '<div style="font-size:11px;color:var(--ink-soft)">' + label + '</div>'
+      + '<div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:' + color + '">' + fmtNum(co) + (unit || '') + '</div>'
+      + '<div style="font-size:11px;color:var(--ink-faint);margin-top:2px">行业均值 ' + bmTxt + '</div>'
+      + '</div>';
+  }
+  function renderTree() {
+    var yi = +treeSel.value;
+    var bmRoe = RE.benchSeries('roe')[yi], bmNet = RE.benchSeries('net_margin')[yi],
+        bmTurn = RE.benchSeries('asset_turnover')[yi], bmMult = RE.benchSeries('equity_multiplier')[yi];
+    document.getElementById('dupontTree').innerHTML =
+      '<div style="text-align:center;margin-bottom:16px">' + treeNode('ROE', f.roe[yi], bmRoe, '%', 'var(--navy)') + '</div>'
+      + '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:stretch">'
+      + treeNode('销售净利率', f.net_margin[yi], bmNet, '%', 'var(--up)')
+      + '<span style="align-self:center;font-size:20px;color:var(--ink-faint)">×</span>'
+      + treeNode('总资产周转率', f.asset_turnover[yi], bmTurn, '次', 'var(--gold-deep)')
+      + '<span style="align-self:center;font-size:20px;color:var(--ink-faint)">×</span>'
+      + treeNode('权益乘数', f.equity_multiplier[yi], bmMult, '倍', 'var(--down)')
+      + '</div>';
+  }
+  treeSel.onchange = renderTree;
+  renderTree();
+} };
+</script>
+</body>
+</html>

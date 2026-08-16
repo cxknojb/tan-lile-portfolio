@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地产板块行业分析 · 2015–2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+
+<main class="page" style="padding:0">
+  <div class="cover">
+    <div class="rule" aria-hidden="true"></div>
+    <h1>地产板块行业分析</h1>
+    <p class="sub">A 股房地产开发与房地产服务 · 88 家上市公司 · 2015–2025 财务与估值全景</p>
+    <div class="kpis" id="coverKpis"></div>
+    <div class="cta"><a class="btn-primary" href="overview.html">进入分析</a></div>
+  </div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>数据来自 A 股地产板块上市公司年报（2015–2025）；市值为各年年末快照，PE/PB 据此计算，亏损企业 PE 为负。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: false, init: function () {
+  var D = RE.D, s = D.sector, n = RE.NY - 1;
+  var mktcap = s.mktcap[n], rev = s.sum_revenue[n], np = s.sum_np[n], cnt = D.meta.count;
+  var items = [
+    { n: (mktcap/10000).toFixed(2), u: '万亿元', l: '板块总市值（2025年末）' },
+    { n: rev ? rev.toFixed(0) : '—', u: '亿元', l: '板块总营收（2025）' },
+    { n: np ? np.toFixed(0) : '—', u: '亿元', l: '板块总归母净利（2025）' },
+    { n: cnt, u: '家', l: '地产板块上市公司' },
+  ];
+  document.getElementById('coverKpis').innerHTML = items.map(function (it) {
+    return '<div class="c-item"><div class="c-num">' + it.n + '<span style="font-size:14px;color:#93A0AB"> ' + it.u + '</span></div><div class="c-lab">' + it.l + '</div></div>';
+  }).join('');
+} };
+</script>
+</body>
+</html>

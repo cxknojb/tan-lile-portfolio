@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资产负债表 · 财报数据</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+<div id="toolbar"></div>
+
+<main class="page">
+  <div class="sec-head">
+    <div class="kicker">BALANCE SHEET</div>
+    <h1>资产负债表</h1>
+    <p>报表式清单展示，默认最近 3 年，可翻页查看更早年份。科目按「资产 / 负债 / 权益」分组，金额单位亿元。</p>
+  </div>
+
+  <div class="toolbar" style="position:static;background:none;border:none;box-shadow:none;padding:0">
+    <div class="toolbar-inner" style="padding:0 0 var(--s4) 0">
+      <div class="tgroup"><span class="tlabel">年份区间</span>
+        <button class="tsel" id="prevBtn" style="cursor:pointer">‹ 上一页</button>
+        <span id="pageLabel" style="font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums"></span>
+        <button class="tsel" id="nextBtn" style="cursor:pointer">下一页 ›</button>
+      </div>
+      <span class="tinfo" id="coInfo"></span>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="tbl" id="stTable">
+      <thead id="stHead"></thead>
+      <tbody id="stBody"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>科目数据来自上市公司资产负债表（亿元），缺失科目显示 —。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: false, init: function () {
+  var D = RE.D, C = RE.C, Y = RE.YEARS;
+  var GROUPS = [
+    { name: '资产', items: ['货币资金', '应收账款', '应收票据及应收账款', '其他应收款', '预付款项', '存货', '合同资产', '其他流动资产', '流动资产合计', '长期股权投资', '投资性房地产', '固定资产', '在建工程', '使用权资产', '无形资产', '商誉', '长期待摊费用', '递延所得税资产', '其他非流动资产', '非流动资产合计', '资产总计'] },
+    { name: '负债', items: ['短期借款', '应付账款', '应付票据及应付账款', '合同负债', '预收款项', '应付职工薪酬', '应交税费', '其他应付款', '一年内到期的非流动负债', '其他流动负债', '流动负债合计', '长期借款', '应付债券', '租赁负债', '预计负债', '递延所得税负债', '其他非流动负债', '非流动负债合计', '负债合计'] },
+    { name: '权益', items: ['实收资本(股本)', '资本公积', '盈余公积', '未分配利润', '少数股东权益', '归属于母公司股东权益合计', '股东权益合计'] },
+  ];
+  var page = 0, perPage = 3;
+
+  function render() {
+    var code = RE.state.code, name = RE.coName(code);
+    var all = D.meta.bsSubjects, bs = D.bs[code] || {};
+    document.getElementById('coInfo').textContent = name + ' · 资产负债表';
+    // 分组
+    var groups = GROUPS.map(function (g) { return { name: g.name, items: g.items.filter(function (s) { return all.indexOf(s) >= 0; }) }; });
+    var assigned = {};
+    GROUPS.forEach(function (g) { g.items.forEach(function (s) { assigned[s] = 1; }); });
+    var others = all.filter(function (s) { return !assigned[s]; });
+    if (others.length) groups.push({ name: '其他', items: others });
+    groups = groups.filter(function (g) { return g.items.length; });
+
+    // 年份分页
+    var totalPages = Math.ceil(RE.NY / perPage);
+    if (page >= totalPages) page = totalPages - 1;
+    if (page < 0) page = 0;
+    var startIdx = RE.NY - (page + 1) * perPage; if (startIdx < 0) startIdx = 0;
+    var endIdx = RE.NY - page * perPage - 1;
+    var cols = [];
+    for (var i = endIdx; i >= startIdx; i--) cols.push(i);
+
+    document.getElementById('pageLabel').textContent = Y[cols[0]] + ' – ' + Y[cols[cols.length - 1]] + ' 年（第 ' + (page + 1) + '/' + totalPages + ' 页）';
+    document.getElementById('prevBtn').disabled = page >= totalPages - 1;
+    document.getElementById('nextBtn').disabled = page <= 0;
+
+    document.getElementById('stHead').innerHTML = '<tr><th style="text-align:left">科目</th>' + cols.map(function (i) { return '<th>' + Y[i] + '</th>'; }).join('') + '</tr>';
+    document.getElementById('stBody').innerHTML = groups.map(function (g) {
+      var subHead = '<tr class="sub-h"><th colspan="' + (cols.length + 1) + '">' + g.name + '</th></tr>';
+      var rows = g.items.map(function (s) {
+        var arr = bs[s] || [];
+        return '<tr><th>' + s + '</th>' + cols.map(function (i) { return '<td>' + (arr[i] == null ? '—' : arr[i].toFixed(1)) + '</td>'; }).join('') + '</tr>';
+      }).join('');
+      return subHead + rows;
+    }).join('');
+  }
+  document.getElementById('prevBtn').onclick = function () { page++; render(); };
+  document.getElementById('nextBtn').onclick = function () { page--; render(); };
+  render();
+} };
+</script>
+</body>
+</html>

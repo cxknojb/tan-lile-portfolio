@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>权益分析 · 地产板块行业分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+<div id="toolbar"></div>
+
+<main class="page">
+  <div class="sec-head">
+    <div class="kicker">EQUITY · 2015–2025</div>
+    <h1>权益结构</h1>
+    <p>股东权益的构成：实收资本、资本公积、盈余公积、未分配利润、少数股东权益等。每张图 = 公司深蓝线 + 板块均值金虚线。</p>
+  </div>
+
+  <div class="kpi-band" id="kpiBand"></div>
+
+  <div class="grid grid-2" id="grid"></div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>科目数据来自资产负债表（亿元）；板块均值 = 88 家公司该科目算术平均。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: true, init: function () {
+  var D = RE.D, C = RE.C, Y = RE.YEARS, n = RE.NY - 1;
+  var code = RE.state.code, name = RE.coName(code), bmLabel = RE.benchLabel();
+  var bs = D.bs[code] || {};
+
+  var subjects = ['实收资本(股本)', '资本公积', '盈余公积', '未分配利润', '少数股东权益', '归属于母公司股东权益合计', '股东权益合计'];
+  document.getElementById('kpiBand').innerHTML = [
+    ['股东权益合计', bs['股东权益合计'] ? bs['股东权益合计'][n] : '—', '亿元'],
+    ['归母权益', bs['归属于母公司股东权益合计'] ? bs['归属于母公司股东权益合计'][n] : '—', '亿元'],
+    ['少数股东权益', bs['少数股东权益'] ? bs['少数股东权益'][n] : '—', '亿元'],
+  ].map(function (k) { return '<div class="kpi"><div class="k-label">' + k[0] + '</div><div class="k-val">' + k[1] + '<span class="u">' + k[2] + '</span></div><div class="k-sub">' + name + ' · 2025</div></div>'; }).join('');
+
+  var grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  subjects.forEach(function (s, idx) {
+    var d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = '<div class="card-h"><h2>' + s + '</h2><span class="card-note">亿元 · 蓝' + name + ' / 金' + bmLabel + '</span></div><div class="chartbox" id="eq_' + idx + '"></div>';
+    grid.appendChild(d);
+    var co = bs[s] || [], bm = RE.subjectBench('bs', s);
+    RE.el('eq_' + idx).setOption(RE.axisBase(Y, {
+      legend: { data: [name, bmLabel], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+      yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 10, formatter: '{value}亿' }, splitLine: { lineStyle: { color: C.grid } } },
+      series: [
+        { name: name, type: 'line', data: co, symbol: 'circle', symbolSize: 4, lineStyle: { color: C.navy, width: 2.2 }, itemStyle: { color: C.navy } },
+        { name: bmLabel, type: 'line', data: bm, symbol: 'none', lineStyle: { color: C.gold, width: 1.4, type: 'dashed' }, itemStyle: { color: C.gold } },
+      ],
+    }));
+  });
+} };
+</script>
+</body>
+</html>

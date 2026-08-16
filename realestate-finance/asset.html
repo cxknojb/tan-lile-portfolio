@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资产结构 · 地产板块行业分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+<div id="toolbar"></div>
+
+<main class="page">
+  <div class="sec-head">
+    <div class="kicker">ASSET STRUCTURE · 2015–2025</div>
+    <h1>资产结构</h1>
+    <p>资产总额与流动资产 / 非流动资产的构成，存货、货币资金、固定资产、无形资产、投资性房地产等科目明细。每张趋势图 = 公司深蓝线 + 对标基准金虚线。</p>
+  </div>
+
+  <div class="kpi-band" id="kpiBand"></div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-h"><h2>资产总额</h2><span class="card-note">亿元</span></div>
+      <div class="chartbox" id="c_total"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>流动资产 vs 非流动资产</h2><span class="card-note">100% 堆叠</span></div>
+      <div class="chartbox" id="c_split"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>资产结构</h2>
+        <span class="card-note"><select class="tsel" id="pieYear" aria-label="选择资产结构年份"></select></span></div>
+      <div class="chartbox" id="c_pie"></div>
+      <div class="card-foot">货币资金、存货、固定资产、投资性房地产占资产总额的构成。</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>关键占比趋势</h2><span class="card-note">占资产总额 %</span></div>
+      <div class="chartbox" id="c_ratio"></div>
+      <div class="card-foot">存货 / 总资产、货币资金 / 总资产、固定资产 / 总资产。</div>
+    </div>
+  </div>
+
+  <div class="sec-head"><div class="kicker">FIXED</div><h1>固定展示科目</h1></div>
+  <div class="grid grid-2" id="fixedGrid"></div>
+
+  <div class="sec-head"><div class="kicker">SELECT</div><h1>更多科目（单选，选中即出图）</h1></div>
+  <div class="grid grid-2" id="subjectGrid"></div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>科目数据来自资产负债表与资产减值折旧表（亿元）；对标基准虚线 = 所选基准（板块均值 / Top10 / Top5 / 指定公司）。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: true, init: function () {
+  var D = RE.D, C = RE.C, Y = RE.YEARS, n = RE.NY - 1;
+  var code = RE.state.code, name = RE.coName(code), bmLabel = RE.benchLabel();
+  var bs = D.bs[code] || {};
+
+  var total = bs['资产总计'] || [], cur = bs['流动资产合计'] || [], noncur = bs['非流动资产合计'] || [];
+  document.getElementById('kpiBand').innerHTML = [
+    ['资产总计', total[n], '亿元'], ['流动资产', cur[n], '亿元'], ['非流动资产', noncur[n], '亿元'],
+  ].map(function (k) { return '<div class="kpi"><div class="k-label">' + k[0] + '</div><div class="k-val">' + (k[1] == null ? '—' : k[1]) + '<span class="u">' + k[2] + '</span></div><div class="k-sub">' + name + ' · 2025</div></div>'; }).join('');
+
+  RE.el('c_total').setOption(RE.axisBase(Y, {
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}亿' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [{ type: 'bar', data: total, barWidth: '46%', itemStyle: { color: C.navy, borderRadius: [3,3,0,0] } }],
+  }));
+
+  var curPct = [], noncurPct = [];
+  for (var i = 0; i < RE.NY; i++) { var t = (cur[i] || 0) + (noncur[i] || 0); curPct.push(t ? +(cur[i] / t * 100).toFixed(1) : null); noncurPct.push(t ? +(noncur[i] / t * 100).toFixed(1) : null); }
+  RE.el('c_split').setOption(RE.axisBase(Y, {
+    legend: { data: ['流动资产', '非流动资产'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', max: 100, axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: '流动资产', type: 'bar', stack: 's', data: curPct, barWidth: '52%', itemStyle: { color: C.navy } },
+      { name: '非流动资产', type: 'bar', stack: 's', data: noncurPct, barWidth: '52%', itemStyle: { color: C.sand } },
+    ],
+  }));
+
+  // 资产结构饼图（带年份选择）
+  var money = bs['货币资金'] || [], inv = bs['存货'] || [], fix = bs['固定资产'] || [], invre = bs['投资性房地产'] || [];
+  var pieYearSel = document.getElementById('pieYear');
+  pieYearSel.innerHTML = Y.map(function (y, i) { return '<option value="' + i + '"' + (i === n ? ' selected' : '') + '>' + y + ' 年</option>'; }).join('');
+  function renderPie() {
+    var yi = +pieYearSel.value;
+    var pieData = [['存货', inv[yi]], ['货币资金', money[yi]], ['固定资产', fix[yi]], ['投资性房地产', invre[yi]]]
+      .map(function (d) { return { name: d[0], value: d[1] == null ? 0 : Math.round(d[1]) }; }).filter(function (d) { return d.value > 0; });
+    RE.el('c_pie').setOption({
+      tooltip: { trigger: 'item', formatter: '{b}: {c} 亿元 ({d}%)', backgroundColor: '#fff', borderColor: C.line, textStyle: { color: C.ink, fontSize: 12 } },
+      legend: { bottom: 0, itemWidth: 12, itemHeight: 8, textStyle: { color: C.soft, fontSize: 11 } },
+      series: [{ type: 'pie', radius: ['40%', '66%'], center: ['50%', '42%'], itemStyle: { borderColor: '#fff', borderWidth: 2 },
+        label: { color: C.ink, fontSize: 11, formatter: '{b}\n{d}%' }, data: pieData, color: [C.navy, C.gold, C.blue, C.sage] }],
+    });
+  }
+  pieYearSel.onchange = renderPie;
+  renderPie();
+
+  function pct(arr) { var o = []; for (var i = 0; i < RE.NY; i++) o.push((arr[i] != null && total[i]) ? +(arr[i] / total[i] * 100).toFixed(1) : null); return o; }
+  RE.el('c_ratio').setOption(RE.axisBase(Y, {
+    legend: { data: ['存货/总资产', '货币资金/总资产', '固定资产/总资产'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: '存货/总资产', type: 'line', data: pct(inv), smooth: true, symbol: 'none', lineStyle: { color: C.navy, width: 2.5 } },
+      { name: '货币资金/总资产', type: 'line', data: pct(money), smooth: true, symbol: 'none', lineStyle: { color: C.gold, width: 2 } },
+      { name: '固定资产/总资产', type: 'line', data: pct(fix), smooth: true, symbol: 'none', lineStyle: { color: C.blue, width: 2 } },
+    ],
+  }));
+
+  // 通用科目趋势卡（公司线 + 对标基准线）
+  function makeCard(container, title, note, chartId) {
+    var d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = '<div class="card-h"><h2>' + title + '</h2><span class="card-note">' + note + '</span></div><div class="chartbox" id="' + chartId + '"></div>';
+    container.appendChild(d);
+  }
+  function renderTrend(chartId, subject, map) {
+    var co = (map === 'depr' ? (D.depr[code] && D.depr[code][subject]) : bs[subject]) || [];
+    var bm = RE.subjectBench(map, subject);
+    RE.el(chartId).setOption(RE.axisBase(Y, {
+      legend: { data: [name, bmLabel], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+      yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 10, formatter: '{value}亿' }, splitLine: { lineStyle: { color: C.grid } } },
+      series: [
+        { name: name, type: 'line', data: co, symbol: 'circle', symbolSize: 4, lineStyle: { color: C.navy, width: 2.2 }, itemStyle: { color: C.navy } },
+        { name: bmLabel, type: 'line', data: bm, symbol: 'none', lineStyle: { color: C.gold, width: 1.4, type: 'dashed' }, itemStyle: { color: C.gold } },
+      ],
+    }));
+  }
+
+  // 固定展示科目（4 张，无下拉）——先清空容器避免切换公司时重复追加导致 id 冲突
+  document.getElementById('fixedGrid').innerHTML = '';
+  document.getElementById('subjectGrid').innerHTML = '';
+  var fixedBox = document.getElementById('fixedGrid');
+  ['应收账款', '存货', '货币资金', '预付款项'].forEach(function (s, idx) {
+    makeCard(fixedBox, s, '亿元 · 蓝' + name + ' / 金' + bmLabel, 'fx_' + idx);
+    renderTrend('fx_' + idx, s, 'bs');
+  });
+
+  // 更多科目（3 张图，单选下拉）
+  var subjectGrid = document.getElementById('subjectGrid');
+  function makeSelectCard(title, subjects, map, chartId) {
+    var d = document.createElement('div'); d.className = 'card';
+    var opts = subjects.map(function (s) { return '<option value="' + s + '">' + s + '</option>'; }).join('');
+    d.innerHTML = '<div class="card-h"><h2>' + title + '</h2><select class="tsel" aria-label="' + title + '科目选择">' + opts + '</select></div><div class="chartbox" id="' + chartId + '"></div>';
+    subjectGrid.appendChild(d);
+    var sel = d.querySelector('select');
+    sel.onchange = function () { renderTrend(chartId, sel.value, map); };
+    renderTrend(chartId, subjects[0], map);
+  }
+  makeSelectCard('流动资产科目', ['交易性金融资产(非FVTPL)', '应收票据及应收账款', '其他应收款', '合同资产', '其他流动资产'], 'bs', 'sg_cur');
+  makeSelectCard('非流动资产科目', ['长期股权投资', '投资性房地产', '固定资产', '在建工程', '使用权资产', '无形资产', '商誉', '长期待摊费用', '递延所得税资产', '其他非流动资产'], 'bs', 'sg_noncur');
+  makeSelectCard('折旧与摊销', ['资产减值损失', '信用减值损失', '资产处置收益', '公允价值变动收益', '固定资产折旧、油气资产折耗、生产性生物资产折旧', '无形资产摊销', '长期待摊费用摊销', '投资性房地产折旧摊销', '使用权资产摊销'], 'depr', 'sg_depr');
+} };
+</script>
+</body>
+</html>

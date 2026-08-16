@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>费用分析 · 地产板块行业分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+<div id="toolbar"></div>
+
+<main class="page">
+  <div class="sec-head">
+    <div class="kicker">EXPENSE · 2015–2025</div>
+    <h1>费用分析</h1>
+    <p>销售、管理、财务三费及三费率，利息费用与研发费用。</p>
+  </div>
+
+  <div class="kpi-band" id="kpiBand"></div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-h"><h2>三费规模</h2><span class="card-note">亿元 · 堆叠</span></div>
+      <div class="chartbox" id="c_fee"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>三费率</h2><span class="card-note">三费 ÷ 营业收入 %</span></div>
+      <div class="chartbox" id="c_rate"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>利息费用与利息收入</h2><span class="card-note">亿元</span></div>
+      <div class="chartbox" id="c_interest"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>研发费用</h2><span class="card-note">亿元</span></div>
+      <div class="chartbox" id="c_rd"></div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>三费 = 销售费用 + 管理费用 + 财务费用；三费率 = 三费 ÷ 营业收入。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: true, init: function () {
+  var D = RE.D, C = RE.C, Y = RE.YEARS, n = RE.NY - 1;
+  var code = RE.state.code, name = RE.coName(code), bmLabel = RE.benchLabel();
+  var is_ = D.is[code] || {}, f = D.fin[code];
+
+  var sell = is_['销售费用'] || [], admin = is_['管理费用'] || [], fin = is_['财务费用'] || [];
+  var rev = f.revenue, intExp = is_['利息费用'] || [], intInc = is_['利息收入(财务)'] || [], rd = is_['研发费用'] || [];
+
+  var sum = [], rate = [];
+  for (var i = 0; i < RE.NY; i++) {
+    var s = (sell[i] || 0) + (admin[i] || 0) + (fin[i] || 0);
+    sum.push(s || null);
+    rate.push((s && rev[i]) ? +(s / rev[i] * 100).toFixed(2) : null);
+  }
+  document.getElementById('kpiBand').innerHTML = [
+    ['销售费用', sell[n], '亿元'], ['管理费用', admin[n], '亿元'], ['财务费用', fin[n], '亿元'], ['三费率', rate[n], '%'],
+  ].map(function (k) { return '<div class="kpi"><div class="k-label">' + k[0] + '</div><div class="k-val">' + (k[1] == null ? '—' : k[1]) + '<span class="u">' + k[2] + '</span></div><div class="k-sub">' + name + ' · 2025</div></div>'; }).join('');
+
+  RE.el('c_fee').setOption(RE.axisBase(Y, {
+    legend: { data: ['销售费用', '管理费用', '财务费用'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}亿' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: '销售费用', type: 'bar', stack: 'f', data: sell, barWidth: '50%', itemStyle: { color: C.navy } },
+      { name: '管理费用', type: 'bar', stack: 'f', data: admin, barWidth: '50%', itemStyle: { color: C.gold } },
+      { name: '财务费用', type: 'bar', stack: 'f', data: fin, barWidth: '50%', itemStyle: { color: C.blue } },
+    ],
+  }));
+
+  RE.el('c_rate').setOption(RE.axisBase(Y, {
+    legend: { data: ['三费率', '销售费率', '管理费率', '财务费率'], top: 4, right: 0, itemWidth: 14, itemHeight: 8, type: 'scroll' },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: '三费率', type: 'line', data: rate, symbol: 'circle', symbolSize: 5, lineStyle: { color: C.navy, width: 2.5 } },
+      { name: '销售费率', type: 'line', data: sell.map(function (v, i) { return v && rev[i] ? +(v / rev[i] * 100).toFixed(2) : null; }), symbol: 'none', lineStyle: { color: C.gold, width: 1.6 } },
+      { name: '管理费率', type: 'line', data: admin.map(function (v, i) { return v && rev[i] ? +(v / rev[i] * 100).toFixed(2) : null; }), symbol: 'none', lineStyle: { color: C.blue, width: 1.6 } },
+      { name: '财务费率', type: 'line', data: fin.map(function (v, i) { return v && rev[i] ? +(v / rev[i] * 100).toFixed(2) : null; }), symbol: 'none', lineStyle: { color: C.sage, width: 1.6 } },
+    ],
+  }));
+
+  RE.el('c_interest').setOption(RE.axisBase(Y, {
+    legend: { data: ['利息费用', '利息收入', '利息费用均值'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}亿' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: '利息费用', type: 'line', data: intExp, symbol: 'circle', symbolSize: 5, lineStyle: { color: C.navy, width: 2.2 } },
+      { name: '利息收入', type: 'line', data: intInc, symbol: 'none', lineStyle: { color: C.gold, width: 2 } },
+      { name: '利息费用均值', type: 'line', data: RE.subjectBench('is', '利息费用'), symbol: 'none', lineStyle: { color: '#C9A227', width: 1.4, type: 'dashed' } },
+    ],
+  }));
+
+  RE.el('c_rd').setOption(RE.axisBase(Y, {
+    legend: { data: ['研发费用', '研发费用均值'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}亿' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { type: 'bar', name: '研发费用', data: rd, barWidth: '46%', itemStyle: { color: C.sage, borderRadius: [3,3,0,0] } },
+      { name: '研发费用均值', type: 'line', data: RE.subjectBench('is', '研发费用'), symbol: 'none', lineStyle: { color: C.gold, width: 1.4, type: 'dashed' } },
+    ],
+  }));
+} };
+</script>
+</body>
+</html>

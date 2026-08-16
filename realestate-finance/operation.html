@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>营运能力 · 地产板块行业分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+<div id="toolbar"></div>
+
+<main class="page">
+  <div class="sec-head">
+    <div class="kicker">OPERATION · 2015–2025</div>
+    <h1>营运能力</h1>
+    <p>资产周转效率与经营现金流质量。存货周转、应收账款周转为估算口径。</p>
+  </div>
+
+  <div class="kpi-band" id="kpiBand"></div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-h"><h2>总资产周转率</h2><span class="card-note">次 · 含对标基准虚线</span></div>
+      <div class="chartbox" id="c_turn"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>存货周转率（估算）</h2><span class="card-note">次 · 营业成本 ÷ 存货</span></div>
+      <div class="chartbox" id="c_inv"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>应收账款周转率（估算）</h2><span class="card-note">次 · 营业收入 ÷ 应收账款</span></div>
+      <div class="chartbox" id="c_recv"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>经营现金流净额</h2><span class="card-note">亿元</span></div>
+      <div class="chartbox" id="c_ocf"></div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>存货周转率 = 营业成本 ÷ 存货；应收账款周转率 = 营业收入 ÷ 应收账款（均为期末值估算）。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: true, init: function () {
+  var D = RE.D, C = RE.C, Y = RE.YEARS, n = RE.NY - 1;
+  var code = RE.state.code, name = RE.coName(code), bmLabel = RE.benchLabel();
+  var f = D.fin[code], bs = D.bs[code] || {}, is_ = D.is[code] || {}, cf = D.cf[code] || {};
+
+  var inv = bs['存货'] || [], recv = bs['应收账款'] || [];
+  var cost = is_['营业成本'] || [];
+  var invTurn = [], recvTurn = [];
+  for (var i = 0; i < RE.NY; i++) {
+    invTurn.push((cost[i] && inv[i]) ? +(cost[i] / inv[i]).toFixed(2) : null);
+    recvTurn.push((f.revenue[i] && recv[i]) ? +(f.revenue[i] / recv[i]).toFixed(1) : null);
+  }
+  var ocf = cf['经营活动产生的现金流量净额'] || [];
+
+  document.getElementById('kpiBand').innerHTML = [
+    ['总资产周转率', f.asset_turnover[n], '次'], ['存货周转率', invTurn[n], '次'],
+    ['应收周转率', recvTurn[n], '次'], ['经营现金流', ocf[n], '亿元'],
+  ].map(function (k) { return '<div class="kpi"><div class="k-label">' + k[0] + '</div><div class="k-val">' + (k[1] == null ? '—' : k[1]) + '<span class="u">' + k[2] + '</span></div><div class="k-sub">' + name + ' · 2025</div></div>'; }).join('');
+
+  RE.el('c_turn').setOption(RE.axisBase(Y, {
+    legend: { data: [name, bmLabel], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}次' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: name, type: 'line', data: f.asset_turnover, symbol: 'circle', symbolSize: 5, lineStyle: { color: C.navy, width: 2.5 }, itemStyle: { color: C.navy } },
+      { name: bmLabel, type: 'line', data: RE.benchSeries('asset_turnover'), symbol: 'none', lineStyle: { color: C.gold, width: 1.5, type: 'dashed' }, itemStyle: { color: C.gold } },
+    ],
+  }));
+
+  RE.el('c_inv').setOption(RE.axisBase(Y, {
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}次' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [{ type: 'bar', data: invTurn, barWidth: '46%', itemStyle: { color: C.blue, borderRadius: [3,3,0,0] } }],
+  }));
+
+  RE.el('c_recv').setOption(RE.axisBase(Y, {
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}次' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [{ type: 'bar', data: recvTurn, barWidth: '46%', itemStyle: { color: C.sage, borderRadius: [3,3,0,0] } }],
+  }));
+
+  RE.el('c_ocf').setOption(RE.axisBase(Y, {
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}亿' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [{ type: 'bar', data: ocf, barWidth: '46%', itemStyle: { color: function (p) { return p.value < 0 ? C.down : C.navy; }, borderRadius: [3,3,0,0] } }],
+  }));
+} };
+</script>
+</body>
+</html>

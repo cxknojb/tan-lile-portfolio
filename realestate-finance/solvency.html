@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>偿债能力 · 地产板块行业分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+<div id="toolbar"></div>
+
+<main class="page">
+  <div class="sec-head">
+    <div class="kicker">SOLVENCY · 2015–2025</div>
+    <h1>偿债能力</h1>
+    <p>资产负债率、流动比率、速动比率的水平与趋势，以及有息 / 无息负债的结构。</p>
+  </div>
+
+  <div class="kpi-band" id="kpiBand"></div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-h"><h2>资产负债率</h2><span class="card-note">% · 含对标基准虚线</span></div>
+      <div class="chartbox" id="c_debt"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>权益乘数</h2><span class="card-note">倍 · 含对标基准虚线</span></div>
+      <div class="chartbox" id="c_mult"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>流动比率与速动比率</h2><span class="card-note">倍</span></div>
+      <div class="chartbox" id="c_liq"></div>
+      <div class="card-foot">流动比率 = 流动资产 ÷ 流动负债；速动比率 = (流动资产 − 存货) ÷ 流动负债。</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>有息 vs 无息负债</h2><span class="card-note">亿元</span></div>
+      <div class="chartbox" id="c_int"></div>
+      <div class="card-foot">有息 = 短期借款 + 一年内到期非流动负债 + 长期借款 + 应付债券。</div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>流动/速动比率由资产负债表科目计算；有息负债含短期借款、一年内到期非流动负债、长期借款、应付债券。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: true, init: function () {
+  var D = RE.D, C = RE.C, Y = RE.YEARS, n = RE.NY - 1;
+  var code = RE.state.code, name = RE.coName(code), bmLabel = RE.benchLabel();
+  var f = D.fin[code], bs = D.bs[code] || {};
+
+  document.getElementById('kpiBand').innerHTML = [
+    ['资产负债率', f.debt_ratio[n], '%'], ['权益乘数', f.equity_multiplier[n], '倍'],
+    ['流动比率', (bs['流动资产合计'] && bs['流动负债合计'] ? (bs['流动资产合计'][n] / bs['流动负债合计'][n]).toFixed(2) : '—'), '倍'],
+  ].map(function (k) { return '<div class="kpi"><div class="k-label">' + k[0] + '</div><div class="k-val">' + k[1] + '<span class="u">' + k[2] + '</span></div><div class="k-sub">' + name + ' · 2025</div></div>'; }).join('');
+
+  // 资产负债率
+  RE.el('c_debt').setOption(RE.axisBase(Y, {
+    legend: { data: [name, bmLabel], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: name, type: 'line', data: f.debt_ratio, symbol: 'circle', symbolSize: 5, lineStyle: { color: C.navy, width: 2.5 }, itemStyle: { color: C.navy } },
+      { name: bmLabel, type: 'line', data: RE.benchSeries('debt_ratio'), symbol: 'none', lineStyle: { color: C.gold, width: 1.5, type: 'dashed' }, itemStyle: { color: C.gold } },
+    ],
+  }));
+
+  // 权益乘数
+  RE.el('c_mult').setOption(RE.axisBase(Y, {
+    legend: { data: [name, bmLabel], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11 }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: name, type: 'line', data: f.equity_multiplier, symbol: 'circle', symbolSize: 5, lineStyle: { color: C.navy, width: 2.5 }, itemStyle: { color: C.navy } },
+      { name: bmLabel, type: 'line', data: RE.benchSeries('equity_multiplier'), symbol: 'none', lineStyle: { color: C.gold, width: 1.5, type: 'dashed' }, itemStyle: { color: C.gold } },
+    ],
+  }));
+
+  // 流动/速动比率
+  var cur = bs['流动资产合计'] || [], liab = bs['流动负债合计'] || [], inv = bs['存货'] || [];
+  var cr = [], qr = [];
+  for (var i = 0; i < RE.NY; i++) {
+    cr.push((cur[i] && liab[i]) ? +(cur[i] / liab[i]).toFixed(2) : null);
+    qr.push((cur[i] != null && liab[i] && inv[i] != null) ? +((cur[i] - inv[i]) / liab[i]).toFixed(2) : null);
+  }
+  RE.el('c_liq').setOption(RE.axisBase(Y, {
+    legend: { data: ['流动比率', '速动比率'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11 }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: '流动比率', type: 'line', data: cr, symbol: 'circle', symbolSize: 5, lineStyle: { color: C.navy, width: 2.5 }, itemStyle: { color: C.navy } },
+      { name: '速动比率', type: 'line', data: qr, symbol: 'none', lineStyle: { color: C.gold, width: 2 }, itemStyle: { color: C.gold } },
+    ],
+  }));
+
+  // 有息/无息
+  var st = bs['短期借款'] || [], yt = bs['一年内到期的非流动负债'] || [], lt = bs['长期借款'] || [], bd = bs['应付债券'] || [];
+  var interest = [], free = [];
+  for (var j = 0; j < RE.NY; j++) {
+    var ib = (st[j] || 0) + (yt[j] || 0) + (lt[j] || 0) + (bd[j] || 0);
+    var total = bs['负债合计'] ? bs['负债合计'][j] : null;
+    interest.push(ib || null);
+    free.push(total != null ? +(total - ib).toFixed(2) : null);
+  }
+  RE.el('c_int').setOption(RE.axisBase(Y, {
+    legend: { data: ['有息负债', '无息负债'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}亿' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: '有息负债', type: 'bar', stack: 'i', data: interest, barWidth: '52%', itemStyle: { color: C.navy } },
+      { name: '无息负债', type: 'bar', stack: 'i', data: free, barWidth: '52%', itemStyle: { color: C.sand } },
+    ],
+  }));
+} };
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公司列表 · 地产板块行业分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+
+<main class="page">
+  <div class="sec-head">
+    <div class="kicker">COMPANY LIST · 88 家 A 股地产</div>
+    <h1>公司列表</h1>
+    <p>地产板块上市公司一览。选择年份查看该年数据；点击列头排序；点击公司名进入该公司「板块对标」分析页。<b style="color:var(--up)">红色名称 = ST 或曾更名的公司</b>。</p>
+  </div>
+
+  <div class="toolbar" style="position:static;background:none;border:none;box-shadow:none;padding:0">
+    <div class="toolbar-inner" style="padding:0 0 var(--s4) 0">
+      <div class="tgroup"><span class="tlabel">年份</span>
+        <select class="tsel" id="yearSel"></select>
+      </div>
+      <div class="tgroup"><span class="tlabel">搜索</span>
+        <input type="text" id="searchBox" placeholder="输入名称或代码，如 万科 / 000002" class="tsel" style="min-width:260px">
+      </div>
+      <span class="tinfo" id="countInfo"></span>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="tbl co-list" id="coTable">
+      <thead>
+        <tr>
+          <th data-k="name" style="text-align:left">公司（代码）</th>
+          <th data-k="industry">行业</th>
+          <th data-k="mktcap">总市值(亿)</th>
+          <th data-k="pe">PE</th>
+          <th data-k="pb">PB</th>
+          <th data-k="revenue">营收(亿)</th>
+          <th data-k="np">归母净利(亿)</th>
+          <th data-k="roe">ROE%</th>
+          <th data-k="gross">毛利率%</th>
+          <th data-k="debt">资产负债率%</th>
+        </tr>
+      </thead>
+      <tbody id="coBody"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>财务与估值数据按所选年份展示；市值为该年年末快照；名称以最新证券简称为准，红色标识 ST / 更名公司。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: false, init: function () {
+  var D = RE.D, Y = RE.YEARS;
+  var yearIdx = RE.NY - 1;
+  var sortKey = 'mktcap', sortDir = -1;
+
+  // 名称变更映射：code_year -> type（ST / ST(现) / 更名 / 摘帽）
+  var nameChangeMap = {};
+  (D.nameChanges || []).forEach(function (n) { nameChangeMap[n.code + '_' + n.year] = n.type; });
+
+  // 年份下拉
+  var ysel = document.getElementById('yearSel');
+  ysel.innerHTML = Y.map(function (y, i) { return '<option value="' + i + '"' + (i === yearIdx ? ' selected' : '') + '>' + y + ' 年</option>'; }).join('');
+  ysel.onchange = function () { yearIdx = +ysel.value; render(); };
+
+  function numFmt(v, d) { return v == null ? '—' : (v).toFixed(d || 1); }
+
+  function render() {
+    var kw = document.getElementById('searchBox').value.trim().toLowerCase();
+    var rows = D.companies.map(function (c) {
+      var v = D.val[c.code], f = D.fin[c.code];
+      return {
+        code: c.code, name: c.name, industry: c.industry,
+        mktcap: v.mktcap[yearIdx], pe: v.pe[yearIdx], pb: v.pb[yearIdx],
+        revenue: f.revenue[yearIdx], np: f.np[yearIdx], roe: f.roe[yearIdx],
+        gross: f.gross_margin[yearIdx], debt: f.debt_ratio[yearIdx],
+      };
+    });
+    var filtered = rows.filter(function (r) { return !kw || r.name.toLowerCase().indexOf(kw) >= 0 || r.code.indexOf(kw) >= 0; });
+    filtered.sort(function (a, b) { var x = a[sortKey], y = b[sortKey]; if (x == null) return 1; if (y == null) return -1; return (x - y) * sortDir; });
+    document.getElementById('countInfo').textContent = Y[yearIdx] + ' 年 · 共 ' + filtered.length + ' 家';
+    document.getElementById('coBody').innerHTML = filtered.map(function (r) {
+      var isCur = r.code === RE.state.code;
+      var chgType = nameChangeMap[r.code + '_' + yearIdx];
+      var isStChg = chgType === 'ST' || chgType === 'ST(现)';          // 当年戴帽
+      var isRename = chgType === '更名' || chgType === '摘帽';          // 当年名称变更（非戴帽）
+      var curSt = r.name.indexOf('ST') >= 0;                            // 当前名称含 ST（历史状态兜底）
+      var showRename = isStChg;                                          // 戴帽额外注"更名"
+      var showRed = isStChg || isRename || curSt;
+      var peTxt = r.pe == null ? '—' : (r.pe < 0 ? '<span class="neg">亏损</span>' : r.pe.toFixed(1));
+      var npTxt = r.np == null ? '—' : '<span class="' + (r.np < 0 ? 'neg' : 'pos') + '">' + r.np.toFixed(1) + '</span>';
+      var nameHtml = '<a href="benchmark.html" onclick="localStorage.setItem(\'re.code\',\'' + r.code + '\')"' + (showRed ? ' class="st-name"' : '') + '>' + r.name + '</a>';
+      var codeHtml = '<span class="code' + (showRed ? ' st-name' : '') + '">' + r.code + '</span>'
+        + (showRename ? '<span class="rename">（更名）</span>' : '');
+      return '<tr class="' + (isCur ? 'row-cur' : '') + '">'
+        + '<td class="name-cell">' + codeHtml + nameHtml + '</td>'
+        + '<td>' + r.industry.replace('房地产开发', '开发').replace('房地产服务', '服务') + '</td>'
+        + '<td>' + numFmt(r.mktcap, 1) + '</td>'
+        + '<td>' + peTxt + '</td>'
+        + '<td>' + numFmt(r.pb, 2) + '</td>'
+        + '<td>' + numFmt(r.revenue, 1) + '</td>'
+        + '<td>' + npTxt + '</td>'
+        + '<td>' + numFmt(r.roe, 1) + '</td>'
+        + '<td>' + numFmt(r.gross, 1) + '</td>'
+        + '<td>' + numFmt(r.debt, 1) + '</td>'
+        + '</tr>';
+    }).join('');
+  }
+  document.getElementById('searchBox').addEventListener('input', render);
+  document.querySelectorAll('#coTable thead th[data-k]').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var k = th.getAttribute('data-k');
+      if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = -1; }
+      render();
+    });
+  });
+  render();
+} };
+</script>
+</body>
+</html>

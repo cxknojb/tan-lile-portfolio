@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>发展能力 · 地产板块行业分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+<div id="toolbar"></div>
+
+<main class="page">
+  <div class="sec-head">
+    <div class="kicker">GROWTH · 2015–2025</div>
+    <h1>发展能力</h1>
+    <p>营收、净利润、总资产、净资产的增长轨迹与复合增长率。</p>
+  </div>
+
+  <div class="kpi-band" id="kpiBand"></div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-h"><h2>营业收入同比增长</h2><span class="card-note">%</span></div>
+      <div class="chartbox" id="c_revyoy"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>归母净利润同比增长</h2><span class="card-note">%</span></div>
+      <div class="chartbox" id="c_npyoy"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>营收与总资产规模</h2><span class="card-note">亿元</span></div>
+      <div class="chartbox" id="c_scale"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>总资产同比增长</h2><span class="card-note">%</span></div>
+      <div class="chartbox" id="c_ayoy"></div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>增长率 = 当年值 ÷ 上年值 − 1；复合增长率 = (末年 ÷ 首年)^(1/年数) − 1。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: true, init: function () {
+  var D = RE.D, C = RE.C, Y = RE.YEARS, n = RE.NY - 1;
+  var code = RE.state.code, name = RE.coName(code);
+  var f = D.fin[code], bs = D.bs[code] || {};
+  var revYoy = RE.yoy(f.revenue), npYoy = RE.yoy(f.np);
+  var assets = bs['资产总计'] || [], equity = bs['股东权益合计'] || [];
+
+  function cagr(arr) { var a = arr[0], b = arr[RE.NY - 1]; if (!a || !b) return '—'; return ((Math.pow(Math.abs(b / a), 1 / 10) - 1) * 100).toFixed(1) + '%'; }
+  document.getElementById('kpiBand').innerHTML = [
+    ['营收 10 年 CAGR', cagr(f.revenue), ''], ['净利 10 年 CAGR', cagr(f.np), ''],
+    ['总资产 10 年 CAGR', cagr(assets), ''], ['净资产 10 年 CAGR', cagr(equity), ''],
+  ].map(function (k) { return '<div class="kpi"><div class="k-label">' + k[0] + '</div><div class="k-val">' + k[1] + '</div><div class="k-sub">' + name + '</div></div>'; }).join('');
+
+  RE.el('c_revyoy').setOption(RE.axisBase(Y, {
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [{ type: 'bar', data: revYoy, barWidth: '46%', itemStyle: { color: function (p) { return p.value < 0 ? C.down : C.navy; }, borderRadius: [3,3,0,0] } }],
+  }));
+
+  RE.el('c_npyoy').setOption(RE.axisBase(Y, {
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [{ type: 'bar', data: npYoy, barWidth: '46%', itemStyle: { color: function (p) { return p.value < 0 ? C.down : C.gold; }, borderRadius: [3,3,0,0] } }],
+  }));
+
+  RE.el('c_scale').setOption(RE.axisBase(Y, {
+    legend: { data: ['营业收入', '总资产', '净资产', '行业总资产均值'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}亿' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: '营业收入', type: 'bar', data: f.revenue, barWidth: '28%', itemStyle: { color: C.navy, borderRadius: [2,2,0,0] } },
+      { name: '总资产', type: 'bar', data: assets, barWidth: '28%', itemStyle: { color: C.blue, borderRadius: [2,2,0,0] } },
+      { name: '净资产', type: 'bar', data: equity, barWidth: '28%', itemStyle: { color: C.sand, borderRadius: [2,2,0,0] } },
+      { name: '行业总资产均值', type: 'line', data: (D.benchmark.bsMean && D.benchmark.bsMean['资产总计']) || [], symbol: 'none', lineStyle: { color: C.gold, width: 1.5, type: 'dashed' }, itemStyle: { color: C.gold } },
+    ],
+  }));
+
+  RE.el('c_ayoy').setOption(RE.axisBase(Y, {
+    legend: { data: ['总资产同比', '行业总资产同比'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: '总资产同比', type: 'bar', data: RE.yoy(assets), barWidth: '46%', itemStyle: { color: function (p) { return p.value < 0 ? C.down : C.blue; }, borderRadius: [3,3,0,0] } },
+      { name: '行业总资产同比', type: 'line', data: D.benchmark.assetYoy || [], symbol: 'none', lineStyle: { color: C.gold, width: 1.5, type: 'dashed' }, itemStyle: { color: C.gold } },
+    ],
+  }));
+} };
+</script>
+</body>
+</html>

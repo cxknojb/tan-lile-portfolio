@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>盈利能力 · 地产板块行业分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+<div id="toolbar"></div>
+
+<main class="page">
+  <div class="sec-head">
+    <div class="kicker">PROFITABILITY · 2015–2025</div>
+    <h1>盈利能力</h1>
+    <p>营业收入与净利润的规模、利润率水平、盈利结构，以及与对标基准的差距。</p>
+  </div>
+
+  <div class="kpi-band" id="kpiBand"></div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-h"><h2>盈利指标历年变化</h2><span class="card-note">%</span></div>
+      <div class="chartbox" id="c_margin"></div>
+      <div class="card-foot">毛利率、净利率、ROE 三年指标（ROE 为净资产收益率）。</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>营业收入</h2><span class="card-note">亿元 · 含对标基准虚线</span></div>
+      <div class="chartbox" id="c_revenue"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>净利润</h2><span class="card-note">亿元 · 归母净利润</span></div>
+      <div class="chartbox" id="c_np"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>盈利结构</h2><span class="card-note"><select class="tsel" id="pieYear" aria-label="选择盈利结构年份"></select></span></div>
+      <div class="chartbox" id="c_pie"></div>
+      <div class="card-foot">营业利润、投资收益、营业外收支净额的构成（取绝对值，亏损年仅供参考）。</div>
+    </div>
+    <div class="card span-2">
+      <div class="card-h"><h2>营业收入同比增长</h2><span class="card-note">%</span></div>
+      <div class="chartbox" id="c_revyoy"></div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>财务数据来自上市公司年报；对标基准虚线 = 所选基准（板块均值 / Top10 / Top5 / 指定公司）。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: true, init: function () {
+  var D = RE.D, C = RE.C, Y = RE.YEARS, n = RE.NY - 1;
+  var code = RE.state.code, name = RE.coName(code), bmLabel = RE.benchLabel();
+  var f = D.fin[code];
+
+  document.getElementById('kpiBand').innerHTML = [
+    ['毛利率', f.gross_margin[n], '%'], ['净利率', f.net_margin[n], '%'],
+    ['ROE', f.roe[n], '%'], ['营业收入', f.revenue[n], '亿元'],
+  ].map(function (k) { return '<div class="kpi"><div class="k-label">' + k[0] + '</div><div class="k-val">' + (k[1] == null ? '—' : k[1]) + '<span class="u">' + k[2] + '</span></div><div class="k-sub">' + name + ' · 2025</div></div>'; }).join('');
+
+  // 盈利指标
+  RE.el('c_margin').setOption(RE.axisBase(Y, {
+    legend: { data: ['毛利率', '净利率', 'ROE', '行业ROE均值'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: '毛利率', type: 'bar', data: f.gross_margin, barWidth: '28%', itemStyle: { color: C.navy, borderRadius: [2,2,0,0] } },
+      { name: '净利率', type: 'bar', data: f.net_margin, barWidth: '28%', itemStyle: { color: C.gold, borderRadius: [2,2,0,0] } },
+      { name: 'ROE', type: 'line', data: f.roe, symbol: 'circle', symbolSize: 5, lineStyle: { color: C.sage, width: 2 }, itemStyle: { color: C.sage } },
+      { name: '行业ROE均值', type: 'line', data: RE.benchSeries('roe'), symbol: 'none', lineStyle: { color: '#C9A227', width: 1.4, type: 'dashed' }, itemStyle: { color: '#C9A227' } },
+    ],
+  }));
+
+  // 营收 + 基准
+  RE.el('c_revenue').setOption(RE.axisBase(Y, {
+    legend: { data: [name, bmLabel], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}亿' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: name, type: 'bar', data: f.revenue, barWidth: '42%', itemStyle: { color: C.navy, borderRadius: [3,3,0,0] } },
+      { name: bmLabel, type: 'line', data: RE.benchSeries('revenue'), symbol: 'none', lineStyle: { color: C.gold, width: 1.5, type: 'dashed' }, itemStyle: { color: C.gold } },
+    ],
+  }));
+
+  // 净利润（正负着色）+ 行业净利均值线
+  RE.el('c_np').setOption(RE.axisBase(Y, {
+    legend: { data: [name, '行业净利均值'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}亿' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: name, type: 'bar', data: f.np, barWidth: '46%',
+        itemStyle: { color: function (p) { return p.value < 0 ? C.down : C.navy; }, borderRadius: [3,3,0,0] } },
+      { name: '行业净利均值', type: 'line', data: RE.benchSeries('np'), symbol: 'none', lineStyle: { color: C.gold, width: 1.5, type: 'dashed' }, itemStyle: { color: C.gold } },
+    ],
+  }));
+
+  // 盈利结构饼图（带年份选择）
+  var is_ = D.is[code] || {};
+  var pieYearSel = document.getElementById('pieYear');
+  pieYearSel.innerHTML = Y.map(function (y, i) { return '<option value="' + i + '"' + (i === n ? ' selected' : '') + '>' + y + ' 年</option>'; }).join('');
+  function renderPie() {
+    var yi = +pieYearSel.value;
+    var op = is_['营业利润'] ? is_['营业利润'][yi] : null;
+    var inv = is_['投资收益'] ? is_['投资收益'][yi] : null;
+    var oi = is_['营业外收入'] ? is_['营业外收入'][yi] : null;
+    var oe = is_['营业外支出'] ? is_['营业外支出'][yi] : null;
+    var oth = (oi != null && oe != null) ? (oi - oe) : (oi != null ? oi : null);
+    var pieData = [['营业利润', op], ['投资收益', inv], ['营业外净收入', oth]]
+      .map(function (d) { return { name: d[0], value: d[1] == null ? 0 : Math.abs(d[1]) }; })
+      .filter(function (d) { return d.value > 0; });
+    if (pieData.length === 0) pieData = [{ name: '暂无数据', value: 1 }];
+    RE.el('c_pie').setOption({
+      tooltip: { trigger: 'item', formatter: '{b}: {c} 亿元 ({d}%)', backgroundColor: '#fff', borderColor: C.line, textStyle: { color: C.ink, fontSize: 12 } },
+      legend: { bottom: 0, itemWidth: 12, itemHeight: 8, textStyle: { color: C.soft, fontSize: 11 } },
+      series: [{ type: 'pie', radius: ['40%', '66%'], center: ['50%', '42%'],
+        itemStyle: { borderColor: '#fff', borderWidth: 2 }, label: { color: C.ink, fontSize: 11, formatter: '{b}\n{d}%' },
+        data: pieData, color: [C.navy, C.gold, C.blue] }],
+    });
+  }
+  pieYearSel.onchange = renderPie;
+  renderPie();
+
+  // 营收同比
+  RE.el('c_revyoy').setOption(RE.axisBase(Y, {
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [{ type: 'bar', data: RE.yoy(f.revenue), barWidth: '46%',
+      itemStyle: { color: function (p) { return p.value < 0 ? C.down : C.navy; }, borderRadius: [3,3,0,0] } }],
+  }));
+} };
+</script>
+</body>
+</html>

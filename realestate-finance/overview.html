@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>市场概况 · 地产板块行业分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+
+<main class="page">
+  <div class="sec-head">
+    <div class="kicker">MARKET OVERVIEW · 2015–2025</div>
+    <h1>市场概况：地产板块十年全景</h1>
+    <p>板块总市值、总营收、总利润的规模与增长，以及整体估值（PE/PB）水平与盈利家数变化。市值为各年年末快照。</p>
+  </div>
+
+  <div class="kpi-band" id="kpiBand"></div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-h"><h2>板块总市值趋势</h2><span class="card-note">亿元 · 连续市值公司合计</span></div>
+      <div class="chartbox" id="c_mktcap"></div>
+      <div class="card-foot">88 家连续上市地产公司年末总市值合计，2015 年约 2.16 万亿 → 2025 年约 1.06 万亿。</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>板块总营收与总归母净利</h2><span class="card-note">亿元</span></div>
+      <div class="chartbox" id="c_revnp"></div>
+      <div class="card-foot">营收稳步上升后回落；归母净利 2021 年起由正转负，板块整体亏损。</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>板块整体市盈率 PE 与市净率 PB</h2><span class="card-note">剔亏损及异常值</span></div>
+      <div class="chartbox" id="c_pepb"></div>
+      <div class="card-foot">平均 PE 剔除亏损及 &gt;200；平均 PB 剔除 &gt;10 异常。盈利公司锐减致 PE 走高的同时 PB 持续收缩。</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>盈利公司数</h2><span class="card-note">家 · 归母净利 &gt; 0</span></div>
+      <div class="chartbox" id="c_profit"></div>
+      <div class="card-foot">盈利公司从 2016 年 78 家降至 2025 年 33 家，行业大面积转亏。</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>板块业绩与利润同比增长</h2><span class="card-note">%</span></div>
+      <div class="chartbox" id="c_yoy"></div>
+      <div class="card-foot">板块总营收、总归母净利的同比增速。</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>板块市值分布</h2><span class="card-note">2025 年末 · 家</span></div>
+      <div class="chartbox" id="c_mkdist"></div>
+      <div class="card-foot">88 家公司按 2025 年末总市值分档。</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>板块市盈率公司数分布</h2><span class="card-note">2025 年末 · 剔除负值</span></div>
+      <div class="chartbox" id="c_pedist"></div>
+      <div class="card-foot">剔除亏损（PE 为负）与 PE&gt;200 的异常值后的分布。</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>行业观察</h2><span class="card-note">数据驱动</span></div>
+      <div id="insights" style="font-size:13.5px;color:var(--ink-soft);line-height:2"></div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>数据来自 A 股地产板块上市公司年报（2015–2025）；市值为各年年末快照；平均 PE 剔除亏损及 &gt;200、平均 PB 剔除 &gt;10。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: false, init: function () {
+  var D = RE.D, s = D.sector, Y = RE.YEARS, n = RE.NY - 1;
+  var fmt = function (v) { return v == null ? '—' : (Math.abs(v) >= 10000 ? (v/10000).toFixed(2)+'万亿' : (Math.abs(v)>=100 ? v.toFixed(0)+'亿' : v.toFixed(1))); };
+
+  // KPI 带
+  var kpis = [
+    ['板块总市值', (s.mktcap[n]/10000).toFixed(2), '万亿元'],
+    ['板块总营收', s.sum_revenue[n] ? s.sum_revenue[n].toFixed(0) : '—', '亿元'],
+    ['板块总归母净利', s.sum_np[n] != null ? s.sum_np[n].toFixed(0) : '—', '亿元'],
+    ['盈利公司数', s.profit_cnt[n], '家'],
+    ['平均 PE', s.avg_pe[n], '倍'],
+    ['平均 PB', s.avg_pb[n], '倍'],
+  ];
+  document.getElementById('kpiBand').innerHTML = kpis.map(function (k) {
+    return '<div class="kpi"><div class="k-label">' + k[0] + '</div><div class="k-val">' + k[1] + '<span class="u">' + k[2] + '</span></div><div class="k-sub">2025 年</div></div>';
+  }).join('');
+
+  // 总市值趋势
+  RE.el('c_mktcap').setOption(RE.axisBase(Y, {
+    series: [{ type: 'line', data: s.mktcap, smooth: true, lineStyle: { color: RE.C.navy, width: 2.5 },
+      areaStyle: { color: 'rgba(18,58,92,.10)' }, itemStyle: { color: RE.C.navy } }],
+    yAxis: { type: 'value', axisLabel: { color: RE.C.soft, fontSize: 11, formatter: '{value}亿' }, splitLine: { lineStyle: { color: RE.C.grid } } },
+  }));
+
+  // 营收 vs 净利
+  RE.el('c_revnp').setOption(RE.axisBase(Y, {
+    legend: { data: ['总营收', '总归母净利'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: RE.C.soft, fontSize: 11, formatter: '{value}亿' }, splitLine: { lineStyle: { color: RE.C.grid } } },
+    series: [
+      { name: '总营收', type: 'bar', data: s.sum_revenue, barWidth: '38%', itemStyle: { color: RE.C.navy, borderRadius: [3,3,0,0] } },
+      { name: '总归母净利', type: 'bar', data: s.sum_np, barWidth: '38%', itemStyle: { color: p => p.value < 0 ? RE.C.down : RE.C.gold } },
+    ],
+  }));
+
+  // PE + PB 双轴
+  RE.el('c_pepb').setOption(RE.axisBase(Y, {
+    legend: { data: ['平均 PE', '平均 PB'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: [
+      { type: 'value', name: 'PE', axisLabel: { color: RE.C.soft, fontSize: 11 }, splitLine: { lineStyle: { color: RE.C.grid } } },
+      { type: 'value', name: 'PB', axisLabel: { color: RE.C.soft, fontSize: 11 }, splitLine: { show: false } },
+    ],
+    series: [
+      { name: '平均 PE', type: 'line', data: s.avg_pe, smooth: true, lineStyle: { color: RE.C.gold, width: 2 }, itemStyle: { color: RE.C.gold } },
+      { name: '平均 PB', type: 'line', yAxisIndex: 1, data: s.avg_pb, smooth: true, lineStyle: { color: RE.C.navy, width: 2 }, itemStyle: { color: RE.C.navy } },
+    ],
+  }));
+
+  // 盈利公司数
+  RE.el('c_profit').setOption(RE.axisBase(Y, {
+    yAxis: { type: 'value', min: 0, axisLabel: { color: RE.C.soft, fontSize: 11 }, splitLine: { lineStyle: { color: RE.C.grid } } },
+    series: [{ type: 'bar', data: s.profit_cnt, barWidth: '46%', itemStyle: { color: RE.C.sage, borderRadius: [3,3,0,0] } }],
+  }));
+
+  // 同比
+  RE.el('c_yoy').setOption(RE.axisBase(Y, {
+    legend: { data: ['营收同比', '净利同比'], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    series: [
+      { name: '营收同比', type: 'bar', data: s.rev_yoy, barWidth: '38%', itemStyle: { color: p => p.value < 0 ? RE.C.down : RE.C.navy, borderRadius: [3,3,0,0] } },
+      { name: '净利同比', type: 'bar', data: s.np_yoy, barWidth: '38%', itemStyle: { color: p => p.value < 0 ? RE.C.down : RE.C.gold, borderRadius: [3,3,0,0] } },
+    ],
+  }));
+
+  // 市值分布
+  var mk = D.companies.map(function (c) { var v = D.val[c.code].mktcap[n]; return v == null ? 0 : v; });
+  var mkBuckets = [0, 100, 300, 500, 1000, Infinity];
+  var mkLabels = ['<100亿', '100–300亿', '300–500亿', '500–1000亿', '>1000亿'];
+  var mkCount = mkLabels.map(function (_, i) { return mk.filter(function (v) { return v >= mkBuckets[i] && v < mkBuckets[i+1]; }).length; });
+  RE.el('c_mkdist').setOption(RE.axisBase(mkLabels, {
+    yAxis: { type: 'value', minInterval: 1, axisLabel: { color: RE.C.soft, fontSize: 11 }, splitLine: { lineStyle: { color: RE.C.grid } } },
+    series: [{ type: 'bar', data: mkCount, barWidth: '52%', itemStyle: { color: RE.C.navy, borderRadius: [3,3,0,0] },
+      label: { show: true, position: 'top', color: RE.C.ink, fontSize: 11 } }],
+  }));
+
+  // PE 分布（剔负值及>200）
+  var pes = D.companies.map(function (c) { return D.val[c.code].pe[n]; }).filter(function (v) { return v != null && v > 0 && v <= 200; });
+  var peBuckets = [0, 10, 20, 30, 50, 100, 200];
+  var peLabels = ['0–10', '10–20', '20–30', '30–50', '50–100', '100–200'];
+  var peCount = peLabels.map(function (_, i) { return pes.filter(function (v) { return v > peBuckets[i] && v <= peBuckets[i+1]; }).length; });
+  RE.el('c_pedist').setOption(RE.axisBase(peLabels, {
+    yAxis: { type: 'value', minInterval: 1, axisLabel: { color: RE.C.soft, fontSize: 11 }, splitLine: { lineStyle: { color: RE.C.grid } } },
+    series: [{ type: 'bar', data: peCount, barWidth: '52%', itemStyle: { color: RE.C.gold, borderRadius: [3,3,0,0] },
+      label: { show: true, position: 'top', color: RE.C.ink, fontSize: 11 } }],
+  }));
+
+  // 观察
+  document.getElementById('insights').innerHTML = [
+    '<b style="color:var(--navy)">规模收缩</b>：板块总市值 2015 年 2.16 万亿 → 2025 年 1.06 万亿，十年近乎腰斩。',
+    '<b style="color:var(--navy)">盈利恶化</b>：盈利公司从 78 家降至 33 家，2025 年板块整体归母净利为负。',
+    '<b style="color:var(--navy)">估值分化</b>：平均 PB 由 3.60 降至 1.62，破净常态化；平均 PE 因盈利锐减而失真走高。',
+  ].join('<br>');
+} };
+</script>
+</body>
+</html>

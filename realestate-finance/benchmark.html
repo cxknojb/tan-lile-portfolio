@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>板块对标 · 地产板块行业分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>window.echarts || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="topnav"></div>
+<div id="toolbar"></div>
+
+<main class="page">
+  <div class="sec-head">
+    <div class="kicker">PEER BENCHMARK · 2015–2025</div>
+    <h1>板块对标：当前公司在行业中的位置</h1>
+    <p>将当前公司的核心指标与「对标基准」（板块均值 / 市值Top10 / 市值Top5 / 指定公司）对比，雷达展示行业分位。</p>
+  </div>
+
+  <div class="kpi-band" id="kpiBand"></div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-h"><h2>多指标雷达（行业分位）</h2><span class="card-note" id="radarYear"></span></div>
+      <div class="chartbox" id="c_radar"></div>
+      <div class="card-foot">各指标按 88 家公司中的百分位（0–100）展示，越高表示在行业中越靠前。</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>核心指标对比（快照年）</h2><span class="card-note" id="cmpYear"></span></div>
+      <div class="chartbox" id="c_cmp"></div>
+      <div class="card-foot">当前公司 vs 对标基准的各项核心指标。</div>
+    </div>
+    <div class="card span-2">
+      <div class="card-h"><h2>ROE 十年趋势对比</h2><span class="card-note">当前公司 vs 对标基准</span></div>
+      <div class="chartbox" id="c_roeTrend"></div>
+    </div>
+    <div class="card span-2">
+      <div class="card-h"><h2>指标对比表（快照年）</h2><span class="card-note">亿元 / % / 次</span></div>
+      <div class="table-wrap" style="border:none;box-shadow:none">
+        <table class="tbl" id="cmpTable"></table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="footer-inner">
+  <b>数据说明：</b>对标基准 = 板块均值 / 市值Top10 / 市值Top5 / 指定公司；分位 = 该公司指标在 88 家公司中的百分位。
+</div></footer>
+
+<script src="assets/common.js"></script>
+<script>
+window.PAGE = { showBm: true, init: function () {
+  var D = RE.D, n = RE.NY - 1, C = RE.C;
+  var code = RE.state.code, name = RE.coName(code), bmLabel = RE.benchLabel();
+  var FIN = { roe: 'ROE', gross_margin: '毛利率', net_margin: '净利率', roa: 'ROA', asset_turnover: '总资产周转率', debt_ratio: '资产负债率' };
+  var FIN_UNIT = { roe: '%', gross_margin: '%', net_margin: '%', roa: '%', asset_turnover: '次', debt_ratio: '%' };
+  var radarKeys = ['roe', 'gross_margin', 'net_margin', 'roa', 'asset_turnover', 'debt_ratio'];
+
+  // KPI
+  var f = D.fin[code], v = D.val[code];
+  var kpis = [
+    ['总市值', v.mktcap[n], '亿元'], ['营业收入', f.revenue[n], '亿元'],
+    ['归母净利', f.np[n], '亿元'], ['ROE', f.roe[n], '%'],
+  ];
+  document.getElementById('kpiBand').innerHTML = kpis.map(function (k) {
+    return '<div class="kpi"><div class="k-label">' + k[0] + '</div><div class="k-val">' + (k[1] == null ? '—' : k[1]) + '<span class="u">' + k[2] + '</span></div><div class="k-sub">' + name + ' · 2025</div></div>';
+  }).join('');
+
+  // 百分位计算
+  function rank(vals, v) { if (v == null || !vals.length) return null; var c = vals.filter(function (x) { return x <= v; }).length; return Math.round(c / vals.length * 100); }
+  var allCodes = D.companies.map(function (c) { return c.code; });
+  function pctSeries(key, idx) {
+    var vals = allCodes.map(function (c) { return D.fin[c][key][idx]; }).filter(function (x) { return x != null; });
+    var co = D.fin[code][key][idx];
+    return { co: rank(vals, co), vals: vals };
+  }
+
+  // 雷达
+  var radarIdx = n;
+  var radarData = radarKeys.map(function (k) {
+    var p = pctSeries(k, radarIdx);
+    return { name: FIN[k], max: 100, coPct: p.co };
+  });
+  document.getElementById('radarYear').textContent = RE.YEARS[radarIdx] + ' 年';
+  var coPct = radarData.map(function (d) { return d.coPct; });
+  var bmPct = radarKeys.map(function (k) {
+    var p = pctSeries(k, radarIdx);
+    var bmv = RE.benchSeries(k)[radarIdx];
+    return bmv == null ? null : rank(p.vals, bmv);
+  });
+  RE.el('c_radar').setOption({
+    legend: { data: [name, bmLabel], top: 0, right: 0, itemWidth: 14, itemHeight: 8, textStyle: { color: C.soft, fontSize: 11 } },
+    radar: { indicator: radarData.map(function (d) { return { name: d.name, max: 100 }; }), radius: '62%',
+      splitLine: { lineStyle: { color: C.line } }, axisLine: { lineStyle: { color: C.line } }, axisName: { color: C.soft, fontSize: 11 } },
+    series: [{ type: 'radar', data: [
+      { name: name, value: coPct, lineStyle: { color: C.navy, width: 2.5 }, itemStyle: { color: C.navy }, areaStyle: { color: 'rgba(18,58,92,.16)' } },
+      { name: bmLabel, value: bmPct, lineStyle: { color: C.gold, width: 1.5, type: 'dashed' }, itemStyle: { color: C.gold }, areaStyle: { color: 'rgba(184,144,47,.10)' } },
+    ] }],
+  });
+
+  // 核心指标对比（横向条形）
+  var cmpData = radarKeys.map(function (k) {
+    var coV = D.fin[code][k][n], bmV = RE.benchSeries(k)[n];
+    return { name: FIN[k], co: coV, bm: bmV, unit: FIN_UNIT[k] };
+  }).filter(function (d) { return d.co != null; });
+  RE.el('c_cmp').setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#fff', borderColor: C.line, textStyle: { color: C.ink, fontSize: 12 } },
+    legend: { data: [name, bmLabel], top: 0, right: 0, itemWidth: 14, itemHeight: 8, textStyle: { color: C.soft, fontSize: 11 } },
+    grid: { left: 8, right: 16, top: 36, bottom: 8, containLabel: true },
+    xAxis: { type: 'value', splitLine: { lineStyle: { color: C.grid } }, axisLabel: { color: C.soft, fontSize: 11 } },
+    yAxis: { type: 'category', data: cmpData.map(function (d) { return d.name; }), axisLine: { lineStyle: { color: C.line } }, axisLabel: { color: C.soft, fontSize: 11 } },
+    series: [
+      { name: name, type: 'bar', data: cmpData.map(function (d) { return d.co; }), barWidth: '38%', itemStyle: { color: C.navy, borderRadius: [0,3,3,0] } },
+      { name: bmLabel, type: 'bar', data: cmpData.map(function (d) { return d.bm; }), barWidth: '38%', itemStyle: { color: C.sand, borderRadius: [0,3,3,0] } },
+    ],
+  });
+
+  // ROE 趋势
+  RE.el('c_roeTrend').setOption(RE.axisBase(RE.YEARS, {
+    legend: { data: [name, bmLabel], top: 4, right: 0, itemWidth: 14, itemHeight: 8 },
+    yAxis: { type: 'value', axisLabel: { color: C.soft, fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: C.grid } } },
+    series: [
+      { name: name, type: 'line', data: f.roe, symbol: 'circle', symbolSize: 5, lineStyle: { color: C.navy, width: 2.5 }, itemStyle: { color: C.navy } },
+      { name: bmLabel, type: 'line', data: RE.benchSeries('roe'), symbol: 'none', lineStyle: { color: C.gold, width: 1.5, type: 'dashed' }, itemStyle: { color: C.gold } },
+    ],
+  }));
+
+  // 对比表
+  var rows = [
+    ['营业收入(亿)', f.revenue[n], RE.benchSeries('revenue')[n]],
+    ['归母净利(亿)', f.np[n], RE.benchSeries('np')[n]],
+    ['ROE%', f.roe[n], RE.benchSeries('roe')[n]],
+    ['毛利率%', f.gross_margin[n], RE.benchSeries('gross_margin')[n]],
+    ['净利率%', f.net_margin[n], RE.benchSeries('net_margin')[n]],
+    ['ROA%', f.roa[n], RE.benchSeries('roa')[n]],
+    ['总资产周转率(次)', f.asset_turnover[n], RE.benchSeries('asset_turnover')[n]],
+    ['权益乘数', f.equity_multiplier[n], RE.benchSeries('equity_multiplier')[n]],
+    ['资产负债率%', f.debt_ratio[n], RE.benchSeries('debt_ratio')[n]],
+  ];
+  document.getElementById('cmpTable').innerHTML = '<caption style="text-align:left;font-family:var(--font-display);font-size:16px;font-weight:600;padding:0 0 var(--s2)">' + RE.YEARS[n] + ' 年 · 当前公司 vs 对标基准</caption>'
+    + '<thead><tr><th style="text-align:left">指标</th><th>' + name + '</th><th>' + bmLabel + '</th><th>差值</th></tr></thead><tbody>'
+    + rows.map(function (r) {
+      var diff = (r[1] != null && r[2] != null) ? +(r[1] - r[2]).toFixed(2) : null;
+      return '<tr><th>' + r[0] + '</th><td>' + (r[1] == null ? '—' : r[1]) + '</td><td>' + (r[2] == null ? '—' : r[2]) + '</td>'
+        + '<td>' + (diff == null ? '—' : '<span class="' + (diff >= 0 ? 'pos' : 'neg') + '">' + (diff >= 0 ? '+' : '') + diff + '</span>') + '</td></tr>';
+    }).join('') + '</tbody>';
+} };
+</script>
+</body>
+</html>
